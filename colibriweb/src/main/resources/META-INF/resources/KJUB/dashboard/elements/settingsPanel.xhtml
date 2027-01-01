@@ -1,0 +1,78 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:o="http://omnifaces.org/ui" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="settingsPanel" enctype="multipart/form-data">
+
+
+		<p:panel visible="#{editor.settingsPanel.expanded}" widgetVar="#{editor.settingsPanel.clientWidgetVar}" styleClass="settingsPanel leftEditor" closable="false" style="max-height:calc(100vh - 120px);overflow-y:auto;--panel-width:340px" closeSpeed="0">
+
+			<f:facet name="header">
+				<div style="display:grid;grid-template-columns:1fr max-content;align-items:center;width:var(--panel-width)">
+					<!-- the dashboard's name as a label; its settings open with the gear in the row below -->
+					<span class="dashboardTitle ellipsis" title="#{editor.entity.name}">#{editor.entity.name}</span>
+					<h:panelGroup id="actions" layout="block" style="display:flex;align-items:center;gap:8px;">
+						<p:commandLink id="close" rendered="#{editor.viewDetail.embedded}" action="#{editor.close()}" styleClass="commandLink icon-x big" process="@this" update="@this" form="settingsEditor" title="close detail edit">
+							<span class="material-symbols-outlined">assignment_return</span>
+						</p:commandLink>
+						<ui:fragment rendered="#{not editor.viewDetail.embedded}">
+							<ui:include src="/resources/templates/common/defaultPage/body/editorUndo.xhtml" />
+						</ui:fragment>
+						<p:commandLink rendered="#{not editor.viewDetail.embedded and security.hasManagePermission()}" id="save" action="#{editor.persist}" styleClass="commandLink icon-x big" process="@this #{updates}" update="@this :settingsPanel #{updates}" form="settingsEditor" disabled="#{not security.hasManagePermission()}" title="save #{editor.config.label}">
+							<span class="material-symbols-outlined" style="#{editor.getSaveStateFilter()}">save</span>
+						</p:commandLink>
+					</h:panelGroup>
+				</div>
+				<h:panelGroup id="tools" layout="block" style="display:flex;justify-content:center;align-items:center;gap:15px;width:var(--panel-width);margin-bottom:10px;margin-top:10px;">
+					<p:commandLink type="submit" title="toggle Settings" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save #{editor.settingsEditor.expanded ? 'active' : ''}" delay="100" global="false" action="#{editor.settingsEditor.toggleExpanded()}" process="@this" update="@this">
+						<span class="material-symbols-outlined">settings</span>
+					</p:commandLink>
+					<p:commandLink type="submit" title="toggle View list" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@this" update="@form" action="#{editor.setShowViewSelector(not editor.showViewSelector)}" rendered="#{security.hasManagePermission()}">
+						<span class="material-symbols-outlined">add_chart</span>
+					</p:commandLink>
+				</h:panelGroup>
+			</f:facet>
+
+			<ui:fragment rendered="#{editor.showViewSelector}">
+				<div class="viewlist" style="overflow-x:hidden;overflow-y:hidden;width:var(--panel-width);max-height:300px;margin-bottom:20px;">
+					<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+						<ui:param name="module" value="#{editor.getViewList()}" />
+						<ui:param name="label" value="View" />
+						<ui:param name="labels" value="Views" />
+						<ui:param name="style" value="overflow-x:hidden;" />
+						<ui:param name="styleClass" value="noheader" />
+						<ui:param name="minimal" value="true" />
+						<ui:param name="icon" value="insert_chart" />
+						<ui:define name="link">
+							<h:outputText value="#{col.eval(result)}" />
+						</ui:define>
+						<ui:define name="specificPanel">
+							<p:commandButton id="create" type="button" title="create #{label}" icon="pi pi-pen-to-square" value="create" onclick="PF('createViewPanel').show(this);return false;">
+							</p:commandButton>
+						</ui:define>
+					</ui:decorate>
+				</div>
+			</ui:fragment>
+
+			<ui:include src="/KJUB/view/elements/dimensionConfig.xhtml" />
+
+
+		</p:panel>
+	</h:form>
+
+	<h:form id="createViewForm">
+		<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="createViewPanel" styleClass="fieldset" appendToBody="true">
+			<h:panelGroup id="createPanel" styleClass="labeledForm">
+				<span class="label">Cube:</span>
+				<p:selectOneMenu value="#{editor.viewSettingsEditor.cubeSelector.selection}" filter="true" filterMatchMode="contains" style="width:100%">
+					<f:selectItems value="#{editor.viewSettingsEditor.cubeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.name}" />
+					<o:selectItemsIndexConverter />
+					<p:clientValidator event="select" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+			<div class="dialogActions">
+				<p:commandButton value="Create View" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="@form" action="#{editor.createChartView(editor.viewSettingsEditor.entity)}" validateClient="true" enabledByValidateClient="true" oncomplete="colibriHideOverlayOnValidationSuccess('createViewPanel', 'createViewForm')" />
+			</div>
+		</p:overlayPanel>
+	</h:form>
+
+</ui:composition>

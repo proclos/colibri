@@ -1,0 +1,85 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+    <p:dataTable id="selectTree" value="#{treeModel}" var="metadata" scrollable="true" selectionRowMode="new" scrollHeight="100%" skipChildren="#{not selectable}" widgetVar="#{treeModel.widgetVar}" liveScroll="true" resizableColumns="true" draggableColumns="true" scrollRows="#{treeModel.blockSize}" styleClass="previewTree dimensionTree" dynamic="true" rowKey="#{metadata.getId()}" selection="#{treeModel.selectedRow}" rowIndexVar="rowIndex" rowStyleClass="#{metadata.getRowStyle()}" style="overflow-y:auto;">
+
+        <p:ajax event="sort" listener="#{treeModel.onSort}" process="@this" update="selectTree" />
+        <p:ajax event="rowSelect" listener="#{treeModel.onRowSelect}" process="@this" update="@none" />
+        <p:ajax event="rowDblselect" listener="#{treeModel.onRowDoubleClick}" process="@this" update="@none" />
+        <p:ajax event="contextMenu" update="contextMenu" />
+
+
+        <f:facet name="header">
+
+            <h:panelGroup style="display:grid;grid-gap:0px;grid-template-columns:max-content 1fr max-content;align-items: center;" styleClass="subheader" rendered="#{not headerless}">
+                <span class="ui-input-icon-right">
+                    <i class="pi pi-search-minus" onclick="PF('#{treeModel.widgetVar}_filter').jq.val('');PF('#{treeModel.widgetVar}_filter').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+                    <p:inputText id="globalFilter" widgetVar="#{treeModel.widgetVar}_filter" value="#{treeModel.treeFilter.filter}" style="width:calc(var(--filter-width,8rem))" placeholder="Search...">
+                        <p:ajax event="keyup" process="@this" update="@none" delay="300" listener="#{treeModel.treeFilter.filter()}" oncomplete="PrimeFaces.debounce(() => PF('#{treeModel.widgetVar}').filter())" />
+                        <p:focus for="globalFilter" />
+                    </p:inputText>
+                </span>
+
+                <span></span>
+
+                <h:panelGroup>
+                    <p:selectOneMenu value="#{attributeSelector.selection}" required="true" filter="true" filterMatchMode="contains" rendered="#{not empty attributeSelector}" style="width:calc(var(--attribute-width,10em))">
+                        <p:ajax process="@this" update="selectTree" />
+                        <f:selectItems value="#{attributeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.label}" />
+                        <o:selectItemsIndexConverter />
+                    </p:selectOneMenu>
+                </h:panelGroup>
+            </h:panelGroup>
+
+
+        </f:facet>
+
+        <p:columns id="columns" var="dataHeader" columnIndexVar="colIndex" value="#{treeModel.dataHeader}" filterable="false" sortable="true" field="#{metadata.get(dataHeader.name)}" sortBy="#{metadata.get(dataHeader.name)}" styleClass="#{dataHeader.style}" headerText="#{dataHeader.name}" filterMatchMode="contains" style="text-align:left;min-width:120px;width:95%;" rendered="#{dataHeader.visible}">
+            <ui:fragment rendered="#{colIndex == 0}">
+                <h:panelGroup rendered="#{metadata.getElementInfo(0).isLeaf()}">
+                    <span title="#{treeModel.eval(metadata,dataHeader)}" style="margin-left: #{metadata.getElementInfo(0).getLevel()*8}px">#{treeModel.eval(metadata,dataHeader)}</span>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{not metadata.getElementInfo(0).isLeaf() and metadata.getElementInfo(0).isExpanded()}">
+                    <h:outputText style="margin-left: #{metadata.getElementInfo(0).getLevel() *8}px;" styleClass="material-icons-outlined treeToggleIcon" value="remove" />
+                    <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{not metadata.getElementInfo(0).isLeaf() and not metadata.getElementInfo(0).isExpanded()}">
+                    <h:outputText style="margin-left: #{metadata.getElementInfo(0).getLevel() *8}px;" styleClass="material-icons-outlined treeToggleIcon" value="add_box" />
+                    <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+                </h:panelGroup>
+            </ui:fragment>
+            <ui:fragment rendered="#{colIndex gt 0}">
+                <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+            </ui:fragment>
+        </p:columns>
+
+        <p:column sortable="false" filterable="false" style="width: 55px;text-align:right;" rendered="#{showFormat}">
+            <f:facet name="header">
+                <h:outputText value="Format" />
+            </f:facet>
+            <p:selectOneMenu value="#{metadata.getElementInfo(0).measureFormatSelector.selection}" style="width:100%;height:20px;" converter="omnifaces.SelectItemsIndexConverter">
+                <f:selectItems value="#{metadata.getElementInfo(0).measureFormatSelector.selectionRoot}" var="format" itemValue="#{format}" itemLabel="#{format.getLabel(locale)}" />
+                <p:ajax event="change" process="@this" update="@none" listener="#{elementSelection.setDirty}" />
+            </p:selectOneMenu>
+        </p:column>
+
+        <p:column sortable="false" filterable="false" field="#{metadata.getElementInfo(0).selected}" style="width: 16px;padding-left:3px;padding-right:3px;padding-top:0px;padding-bottom:0px" rendered="#{selectable}">
+            <f:facet name="header">
+                <h:outputText value="" />
+            </f:facet>
+            <p:selectBooleanCheckbox value="#{metadata.getElementInfo(0).selected}" style="font-size:0.7rem">
+                <p:ajax event="change" process="@this" update="@none" />
+            </p:selectBooleanCheckbox>
+        </p:column>
+    </p:dataTable>
+
+    <p:contextMenu id="contextMenu" for="selectTree" rendered="#{selectable}">
+        <p:menuitem value="Add Element" process="selectTree" update="@parent:selection @parent:selectedCount" icon="pi pi-user" actionListener="#{elementSelection.contextToSample(0)}" />
+        <p:menuitem value="Add Children" process="selectTree" update="@parent:selection @parent:selectedCount" icon="pi pi-users" actionListener="#{elementSelection.contextToSample(1)}" />
+        <p:menuitem value="Add Leaves" process="selectTree" update="@parent:selection @parent:selectedCount" icon="pi pi-user-minus" actionListener="#{elementSelection.contextToSample(2)}" />
+        <p:menuitem value="Add Subtree" process="selectTree" update="@parent:selection @parent:selectedCount" icon="pi pi-user-plus" actionListener="#{elementSelection.contextToSample(3)}" />
+        <p:menuitem value="Show Content" process="selectTree" update="@parent:inspect @parent:iconColumn" icon="pi pi-sitemap" rendered="#{inspectable and elementSelection.inspectable}" actionListener="#{elementSelection.inspectDynamicElement()}" />
+        <p:menuitem value="Edit..." process="@this" update="@none" icon="pi pi-cog" rendered="#{not empty editor and security.hasManagePermission() and elementSelection.editable}" actionListener="#{editor.loadDynamicElement(elementSelection.getTreeModel().getSelectedDynamicId())}" />
+    </p:contextMenu>
+
+
+</ui:composition>

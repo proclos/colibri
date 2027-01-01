@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<ui:param name="panelStyle" value="#{pageName}" />
+	<h:panelGroup id="bodyContent" class="body #{scopeClass} #{pageName} #{activePage}">
+		<h:panelGroup layout="block" id="messages" styleClass="messageboxwrapper">
+			<!-- auto-updated: an error stays until the next request (the next user action) instead of until an action happens
+			     to update the box; the polls that report nothing (keep-alive, OLAP live statistics) ignore it, so it isn't cleared unread -->
+			<p:messages id="msg" globalOnly="true" display="text" closable="true" severity="error" style="z-index: 99;">
+				<p:autoUpdate />
+			</p:messages>
+		</h:panelGroup>
+		<div class="bodyContent" style="padding-bottom:30px;">
+			<div class="cockpit" style="width:100%;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,max-content);">
+
+				<div class="userInfo" style="position: relative;">
+					<ui:include src="/resources/templates/common/defaultPage/body/userinfo/userinfo.xhtml">
+						<ui:param name="panelStyle" value="#{panelStyle}" />
+					</ui:include>
+					<div class="userLogo #{scopeClass}" />
+					<p:datePicker id="dummyDatePickerAsBugWorkaroundForWidgetLoading" inline="true" style="display:none" />
+				</div>
+
+				<div class="menu" style="display:grid;grid-template-columns:auto max-content auto;grid-template-areas:'. tabs .';align-items:center;z-index:99;background-color: transparent;">
+					<ui:include src="#{empty menuPath ? '/resources/templates/common/defaultPage/body/menu/menu.xhtml' : menuPath}">
+					</ui:include>
+				</div>
+				<ui:insert name="additionalCockpit" />
+			</div>
+		</div>
+		<ui:include src="/resources/templates/common/defaultPage/body/pageFeedback.xhtml" />
+
+		<!--==========================================================-->
+		<div class="colibri_container #{not empty panelMode ? panelMode : ''} #{scopeClass}">
+			<div class="colibri_left panel #{activePage}" style="grid-area: left;">
+				<ui:insert name="left">
+					<div class="colibri_image">
+						<img src="/resources/design/img/pix/buddha_348x750.png" style="border-radius: 5px;width:348px;height:750px;" />
+					</div>
+				</ui:insert>
+			</div>
+			<div class="colibri_center #{not empty panelMode ? panelMode : ''}  #{activePage}" style="grid-area: center;z-index:1;">
+				<ui:insert name="content" />
+			</div>
+
+			<div class="colibri_right #{activePage}" style="grid-area: right;">
+				<ui:insert name="additionalPanels" />
+			</div>
+		</div>
+
+		<ui:include src="/resources/templates/common/defaultPage/body/pageScripts.xhtml" />
+	</h:panelGroup>
+
+</ui:composition>

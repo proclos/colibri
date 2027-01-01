@@ -1,0 +1,992 @@
+<project name="Climate" active="true" tags="sample, start" contactPerson="" contactOnError="">
+  <creator><![CDATA[colibri]]></creator>
+  <headers>
+    <header name="comment">
+      <comment><![CDATA[Where CO2 comes from, and what it does to the atmosphere: CO2 emissions per country, year and source since 1850, and the monthly CO2 concentration and global temperature anomaly. Sources: Global Carbon Budget via Our World in Data (CC BY 4.0), NOAA GML Mauna Loa CO2, NASA GISTEMP v4.]]></comment>
+    </header>
+  </headers>
+  <variables />
+  <connections>
+    <connection name="cube_atmosphere_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/cube_atmosphere.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="cube_emissions_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/cube_emissions.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="dim_country_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/dim_country.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="dim_measure_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/dim_measure.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="dim_month_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/dim_month.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="dim_source_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/dim_source.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="dim_year_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/climate/dim_year.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="olap" type="Olap" tags="">
+      <database>Climate</database>
+      <comment>The OLAP database Climate: cubes Emissions and Atmosphere.</comment>
+    </connection>
+  </connections>
+  <extracts>
+    <extract name="dim_country" type="File" tags="">
+      <connection nameref="dim_country_file" />
+      <comment>The country elements from dim_country.csv: element, type, parent, weight.</comment>
+    </extract>
+    <extract name="dim_measure" type="File" tags="">
+      <connection nameref="dim_measure_file" />
+      <comment>The measure elements from dim_measure.csv: element, type, parent, weight.</comment>
+    </extract>
+    <extract name="dim_month" type="File" tags="">
+      <connection nameref="dim_month_file" />
+      <comment>The month elements from dim_month.csv: element, type, parent, weight.</comment>
+    </extract>
+    <extract name="dim_source" type="File" tags="">
+      <connection nameref="dim_source_file" />
+      <comment>The source elements from dim_source.csv: element, type, parent, weight.</comment>
+    </extract>
+    <extract name="dim_year" type="File" tags="">
+      <connection nameref="dim_year_file" />
+      <query>select cast(floor(cast(element as integer) / 10) * 10 as integer) || 's' as parent, element as child, 1 as weight from "dim_year_file"
+union all
+select 'All years', cast(floor(cast(element as integer) / 10) * 10 as integer) || 's', 1 from "dim_year_file" group by 2
+order by 1, 2</query>
+      <comment>The years from dim_year.csv below their decades (1990s), the decades below All years.</comment>
+    </extract>
+    <extract name="Emissions" type="File" tags="">
+      <connection nameref="cube_emissions_file" />
+    </extract>
+    <extract name="Atmosphere" type="File" tags="">
+      <connection nameref="cube_atmosphere_file" />
+    </extract>
+  </extracts>
+  <transforms>
+    <transform name="Country" type="TreePC" tags="">
+      <sources>
+        <source nameref="dim_country" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="element" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Measure" type="TreePC" tags="">
+      <sources>
+        <source nameref="dim_measure" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="element" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Month" type="TreePC" tags="">
+      <sources>
+        <source nameref="dim_month" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="element" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Source" type="TreePC" tags="">
+      <sources>
+        <source nameref="dim_source" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="element" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Year" type="TreePC" tags="">
+      <sources>
+        <source nameref="dim_year" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+  </transforms>
+  <loads>
+    <load name="Year" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Year" />
+      <dimension name="Year" />
+      <meanings>
+        <meaning element="All years">The sum over every year: for Emissions the cumulative emissions since 1850. Meaningless in Atmosphere, whose values are levels, not amounts.</meaning>
+      </meanings>
+    </load>
+    <load name="Month" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Month" />
+      <dimension name="Month" />
+      <meanings>
+        <meaning element="Annual mean">The average of the year's twelve months (each month weighs 1/12); every year in the data has all twelve.</meaning>
+      </meanings>
+    </load>
+    <load name="Country" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Country" />
+      <dimension name="Country" />
+      <meanings>
+        <meaning element="World">All countries and international transport: the world's emissions from fossil fuels and industry (land-use change not included).</meaning>
+        <meaning element="International transport">Fuel bought for international flights and shipping (bunker fuels), which no country's own figures include.</meaning>
+        <meaning element="Kuwaiti Oil Fires (GCP)">The oil wells set on fire in Kuwait in 1991, counted apart from Kuwait by the Global Carbon Project.</meaning>
+        <meaning element="Antarctica">Fuel used at research stations in Antarctica.</meaning>
+      </meanings>
+    </load>
+    <load name="Source" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Source" />
+      <dimension name="Source" />
+      <meanings>
+        <meaning element="Cement">CO₂ released by the chemical process of making cement clinker (limestone turned into lime), not by the fuel burned for it: that fuel is in Coal, Oil and Gas.</meaning>
+        <meaning element="Flaring">Gas burned off at oil and gas wells and refineries instead of being used.</meaning>
+        <meaning element="Other industry">Industrial processes other than cement, e.g. chemicals and metals, where the data allow it.</meaning>
+        <meaning element="Not attributed">Emissions that the source data could not attribute to a fuel (one value: Kuwait 1991).</meaning>
+      </meanings>
+    </load>
+    <load name="Measure" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Measure" />
+      <dimension name="Measure" type="measure" />
+      <meanings>
+        <meaning element="CO2 (ppm)">The month's mean CO₂ concentration in the air at Mauna Loa, Hawaii, in parts per million (NOAA GML), from 1959. A level, not an amount: never add months or years up; average them.</meaning>
+        <meaning element="Temperature anomaly (C)">How much warmer (positive) or colder (negative) the month's global mean surface temperature was than the 1951–1980 average, in °C (NASA GISTEMP v4), from 1880. A level, not an amount: never add months or years up; average them.</meaning>
+      </meanings>
+    </load>
+    <load name="Emissions" type="Cube" tags="">
+      <connection nameref="olap" />
+      <source nameref="Emissions" />
+      <mode>update</mode>
+      <cube name="Emissions" failSave="true" />
+    </load>
+    <load name="Atmosphere" type="Cube" tags="">
+      <connection nameref="olap" />
+      <source nameref="Atmosphere" />
+      <mode>update</mode>
+      <cube name="Atmosphere" failSave="true" />
+    </load>
+  </loads>
+  <jobs>
+    <job name="Dimensions" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Country" />
+        <execution type="load" nameref="Year" />
+        <execution type="load" nameref="Source" />
+        <execution type="load" nameref="Month" />
+        <execution type="load" nameref="Measure" />
+      </executions>
+    </job>
+    <job name="EmissionsCube" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Emissions" />
+      </executions>
+    </job>
+    <job name="AtmosphereCube" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Atmosphere" />
+      </executions>
+    </job>
+    <job name="default" type="Standard" tags="start" manual="true" service="false">
+      <executions>
+        <execution type="job" nameref="Dimensions" />
+        <execution type="job" nameref="EmissionsCube" />
+        <execution type="job" nameref="AtmosphereCube" />
+      </executions>
+      <comment>Loads the whole Climate database from the snapshot files: the dimensions, then each cube.</comment>
+    </job>
+  </jobs>
+  <guide># Climate
+
+Where CO₂ comes from, and what it does to the atmosphere. Real data, as published by its sources (snapshot of October 2026); cite them when you show figures:
+
+- CO₂ emissions: Global Carbon Budget (Global Carbon Project), via Our World in Data, CC BY 4.0; continents: Our World in Data, CC BY 4.0.
+- CO₂ concentration: NOAA Global Monitoring Laboratory, Mauna Loa Observatory.
+- Temperature: NASA GISS Surface Temperature Analysis (GISTEMP v4).
+
+## Emissions (Country × Year × Source)
+
+- One value per country, year and source: the CO₂ emitted from fossil fuels and industry, in **million tonnes (Mt) CO₂**. 1,000 Mt are one billion tonnes (Gt). Land-use change (deforestation) is not included.
+- Additive in every dimension: continents and World are sums of their countries, All sources the sum of the sources.
+- Country: countries below their continents below World. Beside the continents, World also holds International transport (aviation and shipping fuel, which no country's figures include) and Antarctica. Kuwaiti Oil Fires (1991) is under Asia, beside Kuwait.
+- Year: 1850–2024. The decades (1990s) are sums; All years is the cumulative emissions since 1850.
+- Average yearly emissions of a decade: the dynamic elements `*1850s mean` … `*2020s mean` of Year (the 2020s so far: 2020–2024).
+- Per-capita figures are not in the cube (no population).
+
+## Atmosphere (Year × Month × Measure)
+
+- Measure `CO2 (ppm)`: the monthly mean CO₂ concentration at Mauna Loa, parts per million, 1959–2025.
+- Measure `Temperature anomaly (C)`: the global mean surface temperature's difference from the 1951–1980 average, in °C, 1880–2025.
+- **Not additive.** These are levels, not amounts: a sum over months or years means nothing.
+  - A year: Month `Annual mean`, the average of its twelve months (each weighs 1/12).
+  - A decade: the dynamic element `*1990s mean` (and so on) of Year with Month `Annual mean`: the average of the decade's years with data.
+  - Never read Year `1990s` or `All years` in this cube: they add the years up.
+
+## Questions this project answers
+
+- Who emits most, now and in total since 1850 (Country, All years)?
+- How has a country's or continent's mix of coal, oil and gas changed?
+- How much warmer was a decade than 1951–1980, and how did CO₂ in the air rise alongside emissions?</guide>
+  <olap>
+    <connection nameref="olap">
+      <dimensions>
+        <dimension name="Country" friendlyName="Country" label="Country">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Measure" friendlyName="Measure" label="Measure">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Month" friendlyName="Month" label="Month">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Source" friendlyName="Source" label="Source">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Year" friendlyName="Year" label="Year">
+          <description />
+          <accessRules />
+          <dynamicElements>
+            <dynamicElement name="1850s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1850s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398301" mode="onlyBases" value="1850s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1860s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1860s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398302" mode="onlyBases" value="1860s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1870s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1870s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398303" mode="onlyBases" value="1870s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1880s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1880s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398304" mode="onlyBases" value="1880s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1890s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1890s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398305" mode="onlyBases" value="1890s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1900s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1900s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398306" mode="onlyBases" value="1900s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1910s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1910s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398307" mode="onlyBases" value="1910s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1920s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1920s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398308" mode="onlyBases" value="1920s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1930s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1930s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398309" mode="onlyBases" value="1930s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1940s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1940s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398310" mode="onlyBases" value="1940s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1950s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1950s years: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398311" mode="onlyBases" value="1950s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1960s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1960s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398312" mode="onlyBases" value="1960s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1970s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1970s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398313" mode="onlyBases" value="1970s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1980s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1980s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398314" mode="onlyBases" value="1980s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="1990s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 1990s years: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398315" mode="onlyBases" value="1990s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="2000s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 2000s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398316" mode="onlyBases" value="2000s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="2010s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 2010s years with data: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398317" mode="onlyBases" value="2010s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="2020s mean" visible="true" open="FLEXIBLE" operation="AVG" calcConsolidates="false" levelOpen="0" orderMode="false" type="FILTER" dimension="Year">
+              <description><![CDATA[The average of the 2020s years: for Atmosphere the decade mean of a measure, for Emissions the average yearly emissions.]]></description>
+              <filters>
+                <accept id="398318" mode="onlyBases" value="2020s" operator="equal" ignoreCase="true" />
+              </filters>
+            </dynamicElement>
+          </dynamicElements>
+          <syntheticAttributes />
+        </dimension>
+      </dimensions>
+      <views>
+        <view label="start" layout="2" name="Emissions by continent" type="Emissions" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="CO₂ emissions from fossil fuels and industry per continent, million tonnes, for selected years and in total since 1850 (All years). Source: Global Carbon Budget via Our World in Data, CC BY 4.0.">
+          <filters>
+            <dimension name="Source" database="Climate">
+              <e active="true">All sources</e>
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Year" database="Climate">
+              <e>All years\1950s\1950</e>
+              <e>All years\1970s\1970</e>
+              <e>All years\1990s\1990</e>
+              <e>All years\2010s\2010</e>
+              <e>All years\2020s\2024</e>
+              <e>All years</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Country" database="Climate">
+              <e open="children">World</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Emissions by source and decade" type="Emissions" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="The world's CO₂ emissions per source (coal, oil, gas, …) and decade, million tonnes; the 2020s so far (2020–2024). Source: Global Carbon Budget via Our World in Data, CC BY 4.0.">
+          <filters>
+            <dimension name="Country" database="Climate">
+              <e active="true">World</e>
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Source" database="Climate">
+              <e open="children">All sources</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Year" database="Climate">
+              <e open="children">All years</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view label="start" layout="2" name="Warming by decade" type="Atmosphere" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.00" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Per decade the mean CO₂ concentration at Mauna Loa (ppm, from 1959) and the mean global temperature anomaly against 1951–1980 (°C): averages of the years, never sums. Sources: NOAA GML, NASA GISTEMP v4.">
+          <filters>
+            <dimension name="Month" database="Climate">
+              <e active="true">Annual mean</e>
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Measure" database="Climate">
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Year" database="Climate">
+              <e>*1880s mean</e>
+              <e>*1890s mean</e>
+              <e>*1900s mean</e>
+              <e>*1910s mean</e>
+              <e>*1920s mean</e>
+              <e>*1930s mean</e>
+              <e>*1940s mean</e>
+              <e>*1950s mean</e>
+              <e>*1960s mean</e>
+              <e>*1970s mean</e>
+              <e>*1980s mean</e>
+              <e>*1990s mean</e>
+              <e>*2000s mean</e>
+              <e>*2010s mean</e>
+              <e>*2020s mean</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+      </views>
+      <dashboards>
+        <dashboard label="start" name="Climate at a glance" immutable="false" audience="NONE" producerPage="NONE" sortOrder="0" project="Climate" connection="olap" description="Where CO₂ comes from and what it does: emissions by source and continent, CO₂ in the air, global warming. Sources: Global Carbon Budget via Our World in Data (CC BY 4.0), NOAA GML, NASA GISTEMP v4." numberFormat="#,##0" language="en">
+          <views>
+            <view name="Emissions now" type="Emissions" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="The world's CO₂ emissions from fossil fuels and industry in 2024, million tonnes. Global Carbon Budget via OWID, CC BY 4.0." connection="olap">
+              <filters>
+                <dimension name="Country" database="Climate">
+                  <e active="true">World</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Source" database="Climate">
+                  <e>All sources</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Year" database="Climate">
+                  <e>All years\2020s\2024</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="World CO₂ emissions 2024 (Mt)" sortOrder="0" id="20913" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="9" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="0" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Atmosphere now" type="Atmosphere" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.00" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="2025's annual means: CO₂ at Mauna Loa (ppm, NOAA GML) and the global temperature anomaly against 1951–1980 (°C, NASA GISTEMP v4)." connection="olap">
+              <filters>
+                <dimension name="Month" database="Climate">
+                  <e active="true">Annual mean</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Measure" database="Climate">
+                  <e>CO2 (ppm)</e>
+                  <e>Temperature anomaly (C)</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Year" database="Climate">
+                  <e>All years\2020s\2025</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="2025: CO₂ in the air and warming" sortOrder="1" id="20914" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="9" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Emissions by source" type="Emissions" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="The world's CO₂ emissions per source and year since 1950, million tonnes. Global Carbon Budget via OWID, CC BY 4.0." connection="olap">
+              <filters>
+                <dimension name="Country" database="Climate">
+                  <e active="true">World</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Source" database="Climate">
+                  <e>All sources\Coal</e>
+                  <e>All sources\Oil</e>
+                  <e>All sources\Gas</e>
+                  <e>All sources\Cement</e>
+                  <e>All sources\Flaring</e>
+                  <e>All sources\Other industry</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Year" database="Climate">
+                  <e>All years\1950s\1950</e>
+                  <e>All years\1950s\1951</e>
+                  <e>All years\1950s\1952</e>
+                  <e>All years\1950s\1953</e>
+                  <e>All years\1950s\1954</e>
+                  <e>All years\1950s\1955</e>
+                  <e>All years\1950s\1956</e>
+                  <e>All years\1950s\1957</e>
+                  <e>All years\1950s\1958</e>
+                  <e>All years\1950s\1959</e>
+                  <e>All years\1960s\1960</e>
+                  <e>All years\1960s\1961</e>
+                  <e>All years\1960s\1962</e>
+                  <e>All years\1960s\1963</e>
+                  <e>All years\1960s\1964</e>
+                  <e>All years\1960s\1965</e>
+                  <e>All years\1960s\1966</e>
+                  <e>All years\1960s\1967</e>
+                  <e>All years\1960s\1968</e>
+                  <e>All years\1960s\1969</e>
+                  <e>All years\1970s\1970</e>
+                  <e>All years\1970s\1971</e>
+                  <e>All years\1970s\1972</e>
+                  <e>All years\1970s\1973</e>
+                  <e>All years\1970s\1974</e>
+                  <e>All years\1970s\1975</e>
+                  <e>All years\1970s\1976</e>
+                  <e>All years\1970s\1977</e>
+                  <e>All years\1970s\1978</e>
+                  <e>All years\1970s\1979</e>
+                  <e>All years\1980s\1980</e>
+                  <e>All years\1980s\1981</e>
+                  <e>All years\1980s\1982</e>
+                  <e>All years\1980s\1983</e>
+                  <e>All years\1980s\1984</e>
+                  <e>All years\1980s\1985</e>
+                  <e>All years\1980s\1986</e>
+                  <e>All years\1980s\1987</e>
+                  <e>All years\1980s\1988</e>
+                  <e>All years\1980s\1989</e>
+                  <e>All years\1990s\1990</e>
+                  <e>All years\1990s\1991</e>
+                  <e>All years\1990s\1992</e>
+                  <e>All years\1990s\1993</e>
+                  <e>All years\1990s\1994</e>
+                  <e>All years\1990s\1995</e>
+                  <e>All years\1990s\1996</e>
+                  <e>All years\1990s\1997</e>
+                  <e>All years\1990s\1998</e>
+                  <e>All years\1990s\1999</e>
+                  <e>All years\2000s\2000</e>
+                  <e>All years\2000s\2001</e>
+                  <e>All years\2000s\2002</e>
+                  <e>All years\2000s\2003</e>
+                  <e>All years\2000s\2004</e>
+                  <e>All years\2000s\2005</e>
+                  <e>All years\2000s\2006</e>
+                  <e>All years\2000s\2007</e>
+                  <e>All years\2000s\2008</e>
+                  <e>All years\2000s\2009</e>
+                  <e>All years\2010s\2010</e>
+                  <e>All years\2010s\2011</e>
+                  <e>All years\2010s\2012</e>
+                  <e>All years\2010s\2013</e>
+                  <e>All years\2010s\2014</e>
+                  <e>All years\2010s\2015</e>
+                  <e>All years\2010s\2016</e>
+                  <e>All years\2010s\2017</e>
+                  <e>All years\2010s\2018</e>
+                  <e>All years\2010s\2019</e>
+                  <e>All years\2020s\2020</e>
+                  <e>All years\2020s\2021</e>
+                  <e>All years\2020s\2022</e>
+                  <e>All years\2020s\2023</e>
+                  <e>All years\2020s\2024</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="World CO₂ emissions by source, 1950–2024 (Mt)" sortOrder="2" id="20915" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="1" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Continents 2024" type="Emissions" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="CO₂ emissions 2024 per continent and international transport, million tonnes. Global Carbon Budget via OWID, CC BY 4.0." connection="olap">
+              <filters>
+                <dimension name="Source" database="Climate">
+                  <e active="true">All sources</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Year" database="Climate">
+                  <e>All years\2020s\2024</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Country" database="Climate">
+                  <e>World\Asia</e>
+                  <e>World\North America</e>
+                  <e>World\Europe</e>
+                  <e>World\Africa</e>
+                  <e>World\South America</e>
+                  <e>World\Oceania</e>
+                  <e>World\International transport</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="CO₂ emissions 2024 by continent (Mt)" sortOrder="3" id="20916" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="11" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Temperature anomaly" type="Atmosphere" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.00" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="The global mean surface temperature's difference from 1951–1980 per year, °C (annual means). NASA GISTEMP v4." connection="olap">
+              <filters>
+                <dimension name="Month" database="Climate">
+                  <e active="true">Annual mean</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Measure" database="Climate">
+                  <e>Temperature anomaly (C)</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Year" database="Climate">
+                  <e>All years\1880s\1880</e>
+                  <e>All years\1880s\1881</e>
+                  <e>All years\1880s\1882</e>
+                  <e>All years\1880s\1883</e>
+                  <e>All years\1880s\1884</e>
+                  <e>All years\1880s\1885</e>
+                  <e>All years\1880s\1886</e>
+                  <e>All years\1880s\1887</e>
+                  <e>All years\1880s\1888</e>
+                  <e>All years\1880s\1889</e>
+                  <e>All years\1890s\1890</e>
+                  <e>All years\1890s\1891</e>
+                  <e>All years\1890s\1892</e>
+                  <e>All years\1890s\1893</e>
+                  <e>All years\1890s\1894</e>
+                  <e>All years\1890s\1895</e>
+                  <e>All years\1890s\1896</e>
+                  <e>All years\1890s\1897</e>
+                  <e>All years\1890s\1898</e>
+                  <e>All years\1890s\1899</e>
+                  <e>All years\1900s\1900</e>
+                  <e>All years\1900s\1901</e>
+                  <e>All years\1900s\1902</e>
+                  <e>All years\1900s\1903</e>
+                  <e>All years\1900s\1904</e>
+                  <e>All years\1900s\1905</e>
+                  <e>All years\1900s\1906</e>
+                  <e>All years\1900s\1907</e>
+                  <e>All years\1900s\1908</e>
+                  <e>All years\1900s\1909</e>
+                  <e>All years\1910s\1910</e>
+                  <e>All years\1910s\1911</e>
+                  <e>All years\1910s\1912</e>
+                  <e>All years\1910s\1913</e>
+                  <e>All years\1910s\1914</e>
+                  <e>All years\1910s\1915</e>
+                  <e>All years\1910s\1916</e>
+                  <e>All years\1910s\1917</e>
+                  <e>All years\1910s\1918</e>
+                  <e>All years\1910s\1919</e>
+                  <e>All years\1920s\1920</e>
+                  <e>All years\1920s\1921</e>
+                  <e>All years\1920s\1922</e>
+                  <e>All years\1920s\1923</e>
+                  <e>All years\1920s\1924</e>
+                  <e>All years\1920s\1925</e>
+                  <e>All years\1920s\1926</e>
+                  <e>All years\1920s\1927</e>
+                  <e>All years\1920s\1928</e>
+                  <e>All years\1920s\1929</e>
+                  <e>All years\1930s\1930</e>
+                  <e>All years\1930s\1931</e>
+                  <e>All years\1930s\1932</e>
+                  <e>All years\1930s\1933</e>
+                  <e>All years\1930s\1934</e>
+                  <e>All years\1930s\1935</e>
+                  <e>All years\1930s\1936</e>
+                  <e>All years\1930s\1937</e>
+                  <e>All years\1930s\1938</e>
+                  <e>All years\1930s\1939</e>
+                  <e>All years\1940s\1940</e>
+                  <e>All years\1940s\1941</e>
+                  <e>All years\1940s\1942</e>
+                  <e>All years\1940s\1943</e>
+                  <e>All years\1940s\1944</e>
+                  <e>All years\1940s\1945</e>
+                  <e>All years\1940s\1946</e>
+                  <e>All years\1940s\1947</e>
+                  <e>All years\1940s\1948</e>
+                  <e>All years\1940s\1949</e>
+                  <e>All years\1950s\1950</e>
+                  <e>All years\1950s\1951</e>
+                  <e>All years\1950s\1952</e>
+                  <e>All years\1950s\1953</e>
+                  <e>All years\1950s\1954</e>
+                  <e>All years\1950s\1955</e>
+                  <e>All years\1950s\1956</e>
+                  <e>All years\1950s\1957</e>
+                  <e>All years\1950s\1958</e>
+                  <e>All years\1950s\1959</e>
+                  <e>All years\1960s\1960</e>
+                  <e>All years\1960s\1961</e>
+                  <e>All years\1960s\1962</e>
+                  <e>All years\1960s\1963</e>
+                  <e>All years\1960s\1964</e>
+                  <e>All years\1960s\1965</e>
+                  <e>All years\1960s\1966</e>
+                  <e>All years\1960s\1967</e>
+                  <e>All years\1960s\1968</e>
+                  <e>All years\1960s\1969</e>
+                  <e>All years\1970s\1970</e>
+                  <e>All years\1970s\1971</e>
+                  <e>All years\1970s\1972</e>
+                  <e>All years\1970s\1973</e>
+                  <e>All years\1970s\1974</e>
+                  <e>All years\1970s\1975</e>
+                  <e>All years\1970s\1976</e>
+                  <e>All years\1970s\1977</e>
+                  <e>All years\1970s\1978</e>
+                  <e>All years\1970s\1979</e>
+                  <e>All years\1980s\1980</e>
+                  <e>All years\1980s\1981</e>
+                  <e>All years\1980s\1982</e>
+                  <e>All years\1980s\1983</e>
+                  <e>All years\1980s\1984</e>
+                  <e>All years\1980s\1985</e>
+                  <e>All years\1980s\1986</e>
+                  <e>All years\1980s\1987</e>
+                  <e>All years\1980s\1988</e>
+                  <e>All years\1980s\1989</e>
+                  <e>All years\1990s\1990</e>
+                  <e>All years\1990s\1991</e>
+                  <e>All years\1990s\1992</e>
+                  <e>All years\1990s\1993</e>
+                  <e>All years\1990s\1994</e>
+                  <e>All years\1990s\1995</e>
+                  <e>All years\1990s\1996</e>
+                  <e>All years\1990s\1997</e>
+                  <e>All years\1990s\1998</e>
+                  <e>All years\1990s\1999</e>
+                  <e>All years\2000s\2000</e>
+                  <e>All years\2000s\2001</e>
+                  <e>All years\2000s\2002</e>
+                  <e>All years\2000s\2003</e>
+                  <e>All years\2000s\2004</e>
+                  <e>All years\2000s\2005</e>
+                  <e>All years\2000s\2006</e>
+                  <e>All years\2000s\2007</e>
+                  <e>All years\2000s\2008</e>
+                  <e>All years\2000s\2009</e>
+                  <e>All years\2010s\2010</e>
+                  <e>All years\2010s\2011</e>
+                  <e>All years\2010s\2012</e>
+                  <e>All years\2010s\2013</e>
+                  <e>All years\2010s\2014</e>
+                  <e>All years\2010s\2015</e>
+                  <e>All years\2010s\2016</e>
+                  <e>All years\2010s\2017</e>
+                  <e>All years\2010s\2018</e>
+                  <e>All years\2010s\2019</e>
+                  <e>All years\2020s\2020</e>
+                  <e>All years\2020s\2021</e>
+                  <e>All years\2020s\2022</e>
+                  <e>All years\2020s\2023</e>
+                  <e>All years\2020s\2024</e>
+                  <e>All years\2020s\2025</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Global temperature anomaly against 1951–1980 (°C)" sortOrder="4" id="20917" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="2" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="CO2 concentration" type="Atmosphere" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="The CO₂ concentration at Mauna Loa per year, ppm (annual means). NOAA GML." connection="olap">
+              <filters>
+                <dimension name="Month" database="Climate">
+                  <e active="true">Annual mean</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Measure" database="Climate">
+                  <e>CO2 (ppm)</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Year" database="Climate">
+                  <e>All years\1950s\1959</e>
+                  <e>All years\1960s\1960</e>
+                  <e>All years\1960s\1961</e>
+                  <e>All years\1960s\1962</e>
+                  <e>All years\1960s\1963</e>
+                  <e>All years\1960s\1964</e>
+                  <e>All years\1960s\1965</e>
+                  <e>All years\1960s\1966</e>
+                  <e>All years\1960s\1967</e>
+                  <e>All years\1960s\1968</e>
+                  <e>All years\1960s\1969</e>
+                  <e>All years\1970s\1970</e>
+                  <e>All years\1970s\1971</e>
+                  <e>All years\1970s\1972</e>
+                  <e>All years\1970s\1973</e>
+                  <e>All years\1970s\1974</e>
+                  <e>All years\1970s\1975</e>
+                  <e>All years\1970s\1976</e>
+                  <e>All years\1970s\1977</e>
+                  <e>All years\1970s\1978</e>
+                  <e>All years\1970s\1979</e>
+                  <e>All years\1980s\1980</e>
+                  <e>All years\1980s\1981</e>
+                  <e>All years\1980s\1982</e>
+                  <e>All years\1980s\1983</e>
+                  <e>All years\1980s\1984</e>
+                  <e>All years\1980s\1985</e>
+                  <e>All years\1980s\1986</e>
+                  <e>All years\1980s\1987</e>
+                  <e>All years\1980s\1988</e>
+                  <e>All years\1980s\1989</e>
+                  <e>All years\1990s\1990</e>
+                  <e>All years\1990s\1991</e>
+                  <e>All years\1990s\1992</e>
+                  <e>All years\1990s\1993</e>
+                  <e>All years\1990s\1994</e>
+                  <e>All years\1990s\1995</e>
+                  <e>All years\1990s\1996</e>
+                  <e>All years\1990s\1997</e>
+                  <e>All years\1990s\1998</e>
+                  <e>All years\1990s\1999</e>
+                  <e>All years\2000s\2000</e>
+                  <e>All years\2000s\2001</e>
+                  <e>All years\2000s\2002</e>
+                  <e>All years\2000s\2003</e>
+                  <e>All years\2000s\2004</e>
+                  <e>All years\2000s\2005</e>
+                  <e>All years\2000s\2006</e>
+                  <e>All years\2000s\2007</e>
+                  <e>All years\2000s\2008</e>
+                  <e>All years\2000s\2009</e>
+                  <e>All years\2010s\2010</e>
+                  <e>All years\2010s\2011</e>
+                  <e>All years\2010s\2012</e>
+                  <e>All years\2010s\2013</e>
+                  <e>All years\2010s\2014</e>
+                  <e>All years\2010s\2015</e>
+                  <e>All years\2010s\2016</e>
+                  <e>All years\2010s\2017</e>
+                  <e>All years\2010s\2018</e>
+                  <e>All years\2010s\2019</e>
+                  <e>All years\2020s\2020</e>
+                  <e>All years\2020s\2021</e>
+                  <e>All years\2020s\2022</e>
+                  <e>All years\2020s\2023</e>
+                  <e>All years\2020s\2024</e>
+                  <e>All years\2020s\2025</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="CO₂ at Mauna Loa (ppm)" sortOrder="5" id="20918" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="2" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="0" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+          </views>
+          <access />
+        </dashboard>
+      </dashboards>
+    </connection>
+  </olap>
+  <access />
+</project>

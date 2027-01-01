@@ -1,0 +1,121 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{projectModule.takeScope()}" />
+		<o:viewParam name="id" value="#{projectModule.editor.id}" />
+		<f:viewAction action="#{projectModule.takeScope()}" />
+	</f:metadata>
+
+	<!--========================================================-->
+	<!--	html-header											-->
+	<!--========================================================-->
+	<ui:define name="head">
+		<h:outputStylesheet name="etlcomponent.css" library="css/default" target="head" />
+	</ui:define>
+
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="etl projectPage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:project" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="project" />
+		<c:set var="panelMode" value="fixed fluid collapsible" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<!--====================================================-->
+		<!-- content: center-area, variable-size				-->
+		<!--====================================================-->
+
+		<ui:include src="/ETL/panels/settingsEditor.xhtml">
+			<ui:param name="module" value="#{projectModule}" />
+			<ui:param name="editor" value="#{projectModule.editor}" />
+			<ui:param name="entity" value="#{projectModule.editor.entity}" />
+			<ui:param name="content" value="/ETL/project/elements/settingsEditor/content.xhtml" />
+			<ui:param name="renderVars" value="true" />
+		</ui:include>
+
+		<ui:include src="/ETL/panels/historyPanel.xhtml">
+			<ui:param name="module" value="#{projectModule}" />
+			<ui:param name="editor" value="#{projectModule.editor}" />
+			<ui:param name="entity" value="#{projectModule.editor.entity}" />
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("project");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="left">
+		<ui:include src="/ETL/panels/settingsPanel.xhtml">
+			<ui:param name="module" value="#{projectModule}" />
+			<ui:param name="editor" value="#{projectModule.editor}" />
+			<ui:param name="content" value="/ETL/project/elements/settingsPanel/content.xhtml" />
+			<ui:param name="updates" value=":settingsEditor:config" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/ETL/panels/flowGraph.xhtml">
+			<ui:param name="editor" value="#{projectModule.editor}" />
+			<ui:param name="entity" value="#{projectModule.editor.entity}" />
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+	<ui:define name="popUps">
+		<h:form id="overlayForm" class="settingsPanel">
+			<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="actionPanel" styleClass="fieldset" style="margin-top:40px;">
+				<h:panelGroup id="newName" styleClass="labeledForm">
+					<span class="label">Clone as:</span>
+					<ui:decorate template="/layout/fieldvalidation.xhtml">
+						<p:inputText styleClass="gma-input input" value="#{projectModule.newName}" required="true" style="" placeholder="enter new name.." validator="#{projectModule.validateName}">
+							<p:clientValidator event="keyup" />
+						</p:inputText>
+					</ui:decorate>
+				</h:panelGroup>
+				<div class="dialogActions">
+					<p:commandButton value="Clone Project" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="newName" action="#{projectModule.cloneProject()}" validateClient="true" enabledByValidateClient="true" />
+				</div>
+			</p:overlayPanel>
+		</h:form>
+	</ui:define>
+</ui:composition>

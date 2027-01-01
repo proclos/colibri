@@ -1,0 +1,20 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" template="/layout/template_NoColumns.xhtml">
+
+    <ui:define name="maincontent">
+        <ui:fragment rendered="#{errorPage.showDetails}">
+            Message: #{pfExceptionHandler.message}
+            <br />
+            StackTrace:
+            <h:outputText value="#{pfExceptionHandler.formattedStackTrace}" escape="false" /> <br />
+
+            <p:button onclick="return colibriNavigateToPreviousPage();" value="Reload!" />
+        </ui:fragment>
+        <ui:fragment rendered="#{not errorPage.showDetails}">
+            <ui:param name="notAuthorized" value="#{pfExceptionHandler.type == 'io.quarkus.security.UnauthorizedException'}" />
+            <p>#{notAuthorized ? 'You are not authorized to open this page.' : 'Something went wrong. The details are in the log.'}</p>
+            <a href="/">Back to the start page</a>
+        </ui:fragment>
+
+    </ui:define>
+
+</ui:composition>

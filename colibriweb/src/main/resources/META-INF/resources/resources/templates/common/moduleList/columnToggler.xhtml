@@ -1,0 +1,28 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+    Custom column toggler — drop-in replacement for p:columnToggler to work correctly
+    with live-scrolling tables.
+
+    Required ui:param values (pass via ui:include):
+      ctModule    — bean with toggleColumnByName(String)
+      ctColumns   — column list; each item needs name, displayName, visible
+      ctTableName — the table's widgetVar (used for panel id/widgetVar and for= target)
+-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+    <p:overlayPanel id="#{ctTableName}ColumnTogglerPanel" widgetVar="#{ctTableName}ColumnTogglerPanel" for="toggler" my="right top" at="right bottom" hideEffect="fade" showEffect="fade" styleClass="ui-columntoggler">
+        <ul class="ui-columntoggler-items">
+            <ui:repeat value="#{ctColumns}" var="ctCol">
+                <li class="ui-columntoggler-item">
+                    <p:commandLink styleClass="commandLink" title="#{ctCol.displayName}" action="#{ctModule.toggleColumnByName(ctCol.name)}" process="@this" update="@form" oncomplete="PF('#{ctTableName}ColumnTogglerPanel').show()">
+                        <span class="ui-chkbox">
+                            <i class="pi #{ctCol.visible ? 'pi-check-square' : 'pi-stop'}" />
+                        </span>
+                        <label>#{ctCol.displayName}</label>
+                    </p:commandLink>
+                </li>
+            </ui:repeat>
+        </ul>
+    </p:overlayPanel>
+
+</ui:composition>

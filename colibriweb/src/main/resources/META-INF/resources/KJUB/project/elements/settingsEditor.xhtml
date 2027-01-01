@@ -1,0 +1,113 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<div>
+		<ui:insert name="popUps" />
+		<h:form id="settingsEditor">
+			<p:panel id="settingsEditorPanel" closable="false" visible="#{editor.settingsEditor.expanded}" widgetVar="#{editor.settingsEditor.clientWidgetVar}" styleClass="centralEditor settingsPanel" closeSpeed="0">
+
+
+				<f:facet name="header">
+					<h:panelGroup id="actions" layout="block" styleClass="actionBar">
+
+						<div class="panel buttonPanel" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;">
+							<ui:fragment rendered="#{not empty editor.persistedEntity.name and security.hasManagePermission()}">
+								<span class="gma-icon material-symbols-outlined" title="Clone Project" onclick="PF('cloneProjectPanel').show(this);return false;">copy_all</span>
+							</ui:fragment>
+							<h:outputText value="Project" styleClass="ui-panel-header" />
+						</div>
+
+						<div class="panel buttonPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(4,max-content);align-items:center;">
+
+						</div>
+
+						<div>
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.settingsEditor.setPanelExpanded(false)}">
+								<span class="material-symbols-outlined">close</span>
+							</p:commandLink>
+							<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{editor.persist()}" action="#{editor.settingsEditor.setPanelExpanded(false)}">
+								<span class="material-symbols-outlined">save</span>
+							</p:commandLink>
+							<colibri:helpLink topic="project-settings" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+						</div>
+
+
+					</h:panelGroup>
+
+				</f:facet>
+
+				<div style="max-height:calc(100vh - 175px);overflow-y:auto;width:100%;box-sizing:border-box;padding:0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(1,max-content) fit-content(100%) fit-content(100%);grid-template-areas:'settings' 'access' 'content';">
+
+					<h:panelGroup id="config" styleClass="inlinePanel" style="grid-area:settings;display:grid;">
+
+						<div class="editorHead">
+
+							<div class="labelGrid">
+
+								<span class="label">Name</span>
+								<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+									<p:inputText value="#{entity.name}" validator="#{module.validateName}" styleClass="gma-input input" style="width:100%" required="true">
+										<f:validateLength minimum="2" />
+										<p:ajax global="false" process="@this" update="@this @next :settingsPanel:save" event="change" />
+									</p:inputText>
+								</ui:decorate>
+
+								<span class="label">Tags</span>
+								<ui:include src="/resources/templates/common/tags/tagsInput.xhtml">
+									<ui:param name="tags" value="#{editor.tagSelection}" />
+									<ui:param name="editable" value="#{security.hasManagePermission()}" />
+								</ui:include>
+
+								<span class="label">Owner</span>
+								<p:selectOneMenu value="#{editor.entity.creator}" required="true" filter="true" filterMatchMode="contains">
+									<p:ajax process="@this" update="@this :settingPanel" />
+									<f:selectItems value="#{editor.ownerDescriptor.selectionRoot}" var="selitem" itemLabel="#{selitem.completeName}" itemValue="#{selitem}" />
+									<o:selectItemsIndexConverter />
+								</p:selectOneMenu>
+
+								<span class="label">Responsible</span>
+								<h:inputText value="#{entity.contactPerson}" styleClass="gma-input input" style="width:100%" required="false">
+									<p:ajax global="false" process="@this" event="change" />
+								</h:inputText>
+
+								<span class="label">Mail</span>
+								<h:inputText value="#{entity.contactOnError}" styleClass="gma-input input" style="width:100%" required="false">
+									<p:ajax global="false" process="@this" event="change" />
+								</h:inputText>
+
+							</div>
+
+							<div style="display:grid;">
+
+								<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" style="grid-area:2/1/-1/-1;display:grid;height:100%;">
+									<p:inputTextarea value="#{entity.description}" rows="5" styleClass="gma-input input" style="width:100%;min-height:200px;max-height: 200px;resize: none;" required="false">
+										<p:ajax global="false" process="@this" event="change" placeholder="Description..." />
+									</p:inputTextarea>
+								</ui:decorate>
+							</div>
+
+						</div>
+
+					</h:panelGroup>
+
+					<div style="height:calc(100vh - 405px);overflow:hidden;">
+
+						<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+							<ui:param name="module" value="#{editor.groupList}" />
+							<ui:param name="label" value="Access" />
+							<ui:param name="labels" value="Access" />
+							<ui:param name="embedded" value="Access" />
+							<ui:param name="readOnly" value="#{not security.hasAdminPermission()}" />
+							<ui:define name="link">
+								<h:outputText value="#{col.eval(result)}" />
+							</ui:define>
+							<ui:param name="filterGroup" value="#{editor.groupList.config.getFilterGroup('Display')}" />
+							<ui:param name="style" value="overflow-x:hidden;" />
+							<ui:define name="specificPanel" />
+						</ui:decorate>
+					</div>
+
+				</div>
+			</p:panel>
+		</h:form>
+	</div>
+</ui:composition>

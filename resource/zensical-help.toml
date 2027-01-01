@@ -1,0 +1,74 @@
+# The help site (/docs/ in the web application, every authenticated user), built by Zensical: one section per
+# scope, for the people who work in that scope. Sources: resource/doc/help.md (start page) and the scope
+# folders resource/doc/etl-components and resource/doc/kjub-help. The architecture site is the other one,
+# zensical.toml; both share the theme settings below, keep them in step.
+# Build: scripts/build-doc-site.sh, which first copies the documents into resource/doc-build/help.
+[project]
+site_name = "Colibri user guide"
+docs_dir = "doc-build/help"
+site_dir = "doc-site"
+# plain .html files: the application serves the site as static files, without directory index handling
+use_directory_urls = false
+# a wider page than the theme's default, for tables on large screens
+extra_css = ["stylesheets/extra.css"]
+
+# README.md (resource/doc/help.md) is the start page. A new document needs an entry here; files that are not
+# listed are still built and found by the search.
+nav = [
+  { "Overview" = "README.md" },
+  { "KJUB" = [
+    { "Overview" = "kjub-help/README.md" },
+    { "Home and lists" = "kjub-help/navigation.md" },
+    { "Project editor" = "kjub-help/project.md" },
+    { "View editor" = "kjub-help/view.md" },
+    { "Dashboard editor" = "kjub-help/dashboard.md" },
+    { "Dynamic elements" = "kjub-help/dynamic-elements.md" },
+    { "Attributes" = "kjub-help/attributes.md" },
+    { "Administration" = "kjub-help/admin.md" },
+    { "Access tokens" = "kjub-help/access-tokens.md" },
+    { "AI assistants" = "kjub-help/ai-assistants.md" },
+    { "Glossary and questions" = "kjub-help/glossary.md" },
+  ] },
+  { "ETL components" = [
+    { "Index" = "etl-components/README.md" },
+    { "Shared concepts" = "etl-components/common.md" },
+    { "Connections" = "etl-components/connections.md" },
+    { "Extracts" = "etl-components/extracts.md" },
+    { "Transforms" = "etl-components/transforms.md" },
+    { "Functions" = "etl-components/functions.md" },
+    { "Loads" = "etl-components/loads.md" },
+    { "Jobs, project, script APIs" = "etl-components/jobs.md" },
+  ] },
+]
+
+[project.theme]
+# no web fonts: the pages must not load anything from outside the installation
+font = false
+features = [
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+attr_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}

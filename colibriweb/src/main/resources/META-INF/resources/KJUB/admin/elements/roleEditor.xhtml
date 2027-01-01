@@ -1,0 +1,44 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<h:form id="roleEditor">
+		<p:panel id="roleEditorPanel" closable="false" rendered="#{roleModule.editor.managed}" header="Role Details" visible="#{roleModule.editor.rolePanel.expanded}" widgetVar="#{roleModule.editor.rolePanel.clientWidgetVar}" styleClass="panel rightPanel userEditor">
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{roleModule.editor.close()}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update=":roleForm" actionListener="#{roleModule.editor.persist}" action="#{roleModule.editor.rolePanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">done</span>
+				</p:commandLink>
+				<colibri:helpLink topic="admin-roles" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+			</f:facet>
+
+			<div style="width:var(--panel-width);box-sizing:border-box;padding:var(--padding);height:100%;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:max-content 1fr;grid-template-areas:'settings';">
+
+				<div id="config" class="userDataPanel" style="grid-area:settings;display:grid;--outer-padding:0;">
+					<h:outputText styleClass="headline" value="Role Data" />
+
+					<div style="box-sizing:border-box;padding:var(--padding);display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+						<span class="label">Name</span>
+						<h:outputText id="role" styleClass="gma-input input" value="#{roleModule.editor.instance.name}">
+						</h:outputText>
+
+						<span class="label">Label</span>
+						<p:inputText styleClass="input" placeholder="enter Label.." style="width:100%;" value="#{roleModule.editor.instance.label}" autocomplete="off">
+							<p:ajax global="false" process="@this" event="change" update="@this" />
+						</p:inputText>
+
+						<span class="label">Description</span>
+						<p:inputText id="title" styleClass="gma-input input" placeholder="enter Description.." style="width:100%;" value="#{roleModule.editor.instance.description}">
+							<p:ajax global="false" process="@this" event="change" update="@this" />
+						</p:inputText>
+					</div>
+
+				</div>
+
+			</div>
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

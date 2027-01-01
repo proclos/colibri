@@ -1,0 +1,30 @@
+<!DOCTYPE composition
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core"
+	xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<span class="label">Name</span>
+	<ui:decorate template="/layout/fieldvalidation.xhtml" styleClass="input" style="border:none;">
+		<p:inputText id="user" styleClass="gma-input input" placeholder="enter Name.." style="width:100%;"
+			value="#{editor.instance.name}" required="true" autocomplete="off">
+		</p:inputText>
+	</ui:decorate>
+
+	<span class="label">Label</span>
+	<ui:decorate template="/layout/fieldvalidation.xhtml" styleClass="input" style="border:none;">
+		<p:inputText styleClass="gma-input input" placeholder="enter Label.." style="width:100%;"
+			value="#{editor.instance.label}" autocomplete="off">
+		</p:inputText>
+	</ui:decorate>
+
+	<span class="label">Description</span>
+	<ui:decorate template="/layout/fieldvalidation.xhtml">
+		<p:inputText id="title" styleClass="gma-input input" placeholder="enter Description.." style="width:100%;"
+			value="#{editor.instance.description}">
+			<p:ajax global="false" process="@this" event="change" update="@this" />
+		</p:inputText>
+	</ui:decorate>
+
+
+
+</ui:composition>

@@ -1,0 +1,92 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<h:form id="groupEditor">
+		<p:panel id="groupEditorPanel" rendered="#{groupModule.editor.managed}" closable="false" header="Group Details" visible="#{groupModule.editor.groupPanel.expanded}" widgetVar="#{groupModule.editor.groupPanel.clientWidgetVar}" styleClass="panel rightPanel userEditor">
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{groupModule.editor.close()}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update=":groupForm" actionListener="#{groupModule.editor.persist}" action="#{groupModule.editor.groupPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">done</span>
+				</p:commandLink>
+				<colibri:helpLink topic="admin-groups" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+			</f:facet>
+
+			<div style="width:var(--panel-width);box-sizing:border-box;padding:var(--padding);height:100%;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(2,max-content) 1fr;grid-template-areas:'settings' 'files';">
+
+				<div id="config" class="userDataPanel" style="grid-area:settings;display:grid;--outer-padding:0;">
+					<h:outputText styleClass="headline" value="Group Data" />
+
+					<div style="box-sizing:border-box;padding:var(--padding);display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+						<span class="label">Name</span>
+						<h:outputText id="group" styleClass="gma-input input" value="#{groupModule.editor.instance.name}">
+						</h:outputText>
+
+						<span class="label">Label</span>
+						<p:inputText styleClass="input" placeholder="enter Label.." style="width:100%;" value="#{groupModule.editor.instance.label}" autocomplete="off">
+							<p:ajax global="false" process="@this" event="change" update="@this" />
+						</p:inputText>
+
+						<span class="label">Description</span>
+						<p:inputText id="title" styleClass="gma-input input" placeholder="enter Description.." style="width:100%;" value="#{groupModule.editor.instance.description}">
+							<p:ajax global="false" process="@this" event="change" update="@this" />
+						</p:inputText>
+					</div>
+
+				</div>
+
+
+
+				<div style="grid-area:files;margin-top:20px;">
+					<p:dataTable id="groupFiles" value="#{groupModule.editor.groupFiles}" var="file" scrollable="true" scrollHeight="200px" widgetVar="groupFiles" globalFilterOnly="true" filteredValue="#{groupModule.editor.filteredGroupFiles}">
+						<f:facet name="header">
+							<p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('groupFiles').filter())" style="width:10rem" placeholder="Group Files..." />
+						</f:facet>
+						<f:facet id="footer" name="footer">
+
+							<div class="" style="display:grid;grid-gap:15px;grid-template-columns:max-content 1fr max-content;align-items: center;">
+								<span />
+								<span />
+								<p:fileUpload id="groupFileUpload" listener="#{groupModule.editor.importFile}" process="@this" update="@parent:@parent" label="upload Files" mode="simple" dropZone="@this" skinSimple="true" multiple="false" auto="true" />
+
+							</div>
+						</f:facet>
+						<p:column styleClass="gma-align-left link" style="max-width:200px;width:100%;text-align:left;" field="#{file.name}" sortBy="#{file.name}" filterBy="#{file.name}">
+							<f:facet name="header">
+								<h:outputText value="File" styleClass="" />
+							</f:facet>
+							<h:commandLink value="#{file.name}" action="#{groupFileExport.download}" styleClass="ui-link">
+								<f:param name="fileId" value="#{file.id}" />
+							</h:commandLink>
+						</p:column>
+						<p:column styleClass="gma-align-right number" style="width:50px;text-align:right;" field="#{file.sizeString}" sortBy="#{file.size}">
+							<f:facet name="header">
+								<h:outputText value="Size" styleClass="" />
+							</f:facet>
+							<h:outputText value="#{file.sizeString}" styleClass="" />
+						</p:column>
+						<p:column styleClass="gma-align-center number" style="width:120px;text-align:center;" field="#{file.modificationDate}" sortBy="#{file.modificationDate}">
+							<f:facet name="header">
+								<h:outputText value="uploaded" styleClass="" />
+							</f:facet>
+							<h:outputText value="#{file.modificationDate}" converter="instantConverter">
+								<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+							</h:outputText>
+						</p:column>
+						<p:column styleClass="gma-align-center" style="width:20px;text-align:center;">
+							<p:commandLink styleClass="commandLink icon-x" style="display:inline-block;" type="submit" global="true" action="#{groupModule.editor.deleteGroupFile(file)}" process="@this" title="remove file" update="@parent:@parent">
+								<span class="material-symbols-outlined" style="">close</span>
+								<p:confirm type="popup" message="Do you want to delete #{file.name}?" />
+							</p:commandLink>
+						</p:column>
+
+					</p:dataTable>
+				</div>
+
+			</div>
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

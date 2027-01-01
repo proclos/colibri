@@ -1,0 +1,9 @@
+[Unit]
+Description=colibri: OLAP backup marker written by the nightly backup job
+
+[Path]
+PathChanged=/opt/colibri/backup/.nightly-done
+Unit=colibri-backup-olap.service
+
+[Install]
+WantedBy=paths.target

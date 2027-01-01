@@ -1,0 +1,44 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition
+	xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="jakarta.faces.facelets"
+    xmlns:f="jakarta.faces.core"
+    xmlns:h="jakarta.faces.html"
+    xmlns:p="primefaces"
+>
+<!--============================================================-->
+
+
+
+	<!--====================================================-->
+	<!-- content: center-area, variable-size				-->
+	<!--====================================================-->
+	<h:form id="contentForm" styleClass="pageContent #{scopeClass}" style="display:contents;width:100%;">
+		<div class="panel #{pageName} #{scopeClass}">
+			<div id="content" styleClass="moduleList scroll homePanel expanded" style="--data-grid:centerPanel;grid-area:centerPanel;display:grid;">
+			
+				<f:facet name="header">
+					<div class="panel header">
+						<h:outputText styleClass="headline" value="#{scopeX} Home"/>
+					</div>
+				</f:facet>
+				
+				<div>
+					<ui:insert name="favoritTables"/>
+				</div>
+			
+			</div>				
+			
+			<ui:insert name="additionalPanels"/>
+		
+		</div>
+	</h:form>
+	<!--====================================================-->
+				
+				
+	
+</ui:composition>    
+   	
+

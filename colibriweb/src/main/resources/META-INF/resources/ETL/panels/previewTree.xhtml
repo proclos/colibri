@@ -1,0 +1,92 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+    <p:dataTable id="previewTree" value="#{treeModel}" var="metadata" scrollable="true" scrollHeight="100%" allowUnsorting="true" skipChildren="false" widgetVar="#{treeModel.widgetVar}" liveScroll="true" resizableColumns="true" draggableColumns="true" scrollRows="#{treeModel.blockSize}" styleClass="previewTree" dynamic="true" rowKey="#{metadata.getId()}" selection="#{treeModel.selectedRow}" rowIndexVar="rowIndex">
+
+        <p:ajax event="rowSelect" listener="#{treeModel.onRowSelect}" process="@this" update="previewTree" />
+        <p:ajax event="rowDblselect" listener="#{treeModel.onRowDoubleClick}" process="@this" />
+        <p:ajax event="sort" listener="#{treeModel.onSort}" process="@this" update="previewTree" />
+
+        <f:facet name="header">
+
+            <div style="display:flex;flex-wrap:wrap;gap:var(--grid-gap);justify-content:space-between;align-items:center;" class="subheader">
+                <span class="ui-input-icon-right">
+                    <i class="pi pi-search-minus" onclick="PF('#{treeModel.widgetVar}_filter').jq.val('');PF('#{treeModel.widgetVar}_filter').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+                    <p:inputText id="globalFilterPreview" widgetVar="#{treeModel.widgetVar}_filter" value="#{treeModel.treeFilter.filter}" style="width:var(--filter-width,15rem)" placeholder="Search...">
+                        <p:ajax event="keyup" process="@this" update="@none" delay="300" listener="#{treeModel.treeFilter.filter()}" oncomplete="PrimeFaces.debounce(() => PF('#{treeModel.widgetVar}').filter())" />
+                        <p:focus for="globalFilterPreview" rendered="#{not noFocus}" />
+                    </p:inputText>
+                </span>
+
+                <h:panelGroup styleClass="panel buttonPanel">
+                    <h:panelGroup layout="block" styleClass="" style="display:grid;grid-gap:var(--grid-gap-filter);grid-template-columns:repeat(5,max-content);align-items:center;height:24px;" rendered="#{empty attributeSelector}">
+                        <p:commandLink id="level1" title="root level" action="#{treeModel.setOpenLevel(0)}" process="@this" update="@form" onstart="clearMessages();" styleClass="commandLink icon-x">
+                            <span class="material-symbols-outlined">looks_one</span>
+                        </p:commandLink>
+                        <p:commandLink id="level2" title="second level" action="#{treeModel.setOpenLevel(1)}" process="@this" update="@form" onstart="clearMessages();" styleClass="commandLink icon-x">
+                            <span class="material-symbols-outlined">looks_two</span>
+                        </p:commandLink>
+                        <p:commandLink id="level3" title="third level" action="#{treeModel.setOpenLevel(2)}" process="@this" update="@form" onstart="clearMessages();" styleClass="commandLink icon-x">
+                            <span class="material-symbols-outlined">looks_3</span>
+                        </p:commandLink>
+                        <p:commandLink id="level4" title="forth level" action="#{treeModel.setOpenLevel(3)}" process="@this" update="@form" onstart="clearMessages();" styleClass="commandLink icon-x">
+                            <span class="material-symbols-outlined">looks_4</span>
+                        </p:commandLink>
+                        <p:commandLink id="level5" title="fifth level" action="#{treeModel.setOpenLevel(4)}" process="@this" update="@form" onstart="clearMessages();" styleClass="commandLink icon-x">
+                            <span class="material-symbols-outlined">looks_5</span>
+                        </p:commandLink>
+                    </h:panelGroup>
+                </h:panelGroup>
+
+                <h:panelGroup styleClass="panel iconPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(3,max-content);align-items:center;" rendered="#{empty attributeSelector}">
+                    <p:commandButton id="xlsButton" process="@this" title="download xlsx" ajax="false" onclick="skipUnsavedGuard()" value="xslx" icon="pi pi-arrow-down" styleClass="button-x" rendered="#{not noExport}">
+                        <p:fileDownload value="#{treeModel.getPreviewXLSX()}" />
+                    </p:commandButton>
+                    <p:commandButton id="csvButton" type="submit" process="@this" ajax="false" onclick="skipUnsavedGuard()" value="csv" title="download csv" action="#{treeModel.createPreviewCSV()}" icon="pi pi-arrow-down" styleClass="button-x" rendered="#{not noExport}">
+                        <p:fileDownload value="#{treeModel.getPreviewCSV()}" />
+                    </p:commandButton>
+                    <p:commandButton id="toggler" type="button" icon="pi pi-align-justify" rendered="#{not noAttributeSelect}" />
+                    <ui:fragment rendered="#{not noAttributeSelect}">
+                        <ui:include src="/resources/templates/common/moduleList/columnToggler.xhtml">
+                            <ui:param name="ctModule" value="#{treeModel}" />
+                            <ui:param name="ctColumns" value="#{treeModel.dataHeader}" />
+                            <ui:param name="ctTableName" value="#{treeModel.widgetVar}" />
+                        </ui:include>
+                    </ui:fragment>
+                </h:panelGroup>
+
+                <h:panelGroup rendered="#{not empty attributeSelector}">
+                    <p:selectOneMenu value="#{attributeSelector.selection}" required="true" filter="true" filterMatchMode="contains" style="width:var(--attribute-width,10em)">
+                        <p:ajax process="@this" update="previewTree" />
+                        <f:selectItems value="#{attributeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.label}" />
+                        <o:selectItemsIndexConverter />
+                    </p:selectOneMenu>
+                </h:panelGroup>
+
+            </div>
+
+        </f:facet>
+
+        <p:columns id="columns" var="dataHeader" columnIndexVar="colIndex" value="#{treeModel.dataHeader}" filterable="false" sortable="#{not noSort}" field="#{metadata.get(dataHeader.name)}" sortBy="#{metadata.get(dataHeader.name)}" styleClass="#{dataHeader.style} #{not dataHeader.visible ? 'col-hidden' : ''}" headerText="#{dataHeader.name}" filterMatchMode="contains" style="text-align:left;min-width:120px;width:120px;">
+            <ui:fragment rendered="#{colIndex == 0}">
+                <ui:fragment rendered="#{metadata.getElementInfo(0).isLeaf()}">
+                    <span title="#{treeModel.eval(metadata,dataHeader)}" style="margin-left: #{metadata.getElementInfo(0).getLevel()*8}px">#{treeModel.eval(metadata,dataHeader)}</span>
+                </ui:fragment>
+                <ui:fragment rendered="#{not metadata.getElementInfo(0).isLeaf() and metadata.getElementInfo(0).isExpanded()}">
+                    <h:outputText style="margin-left: #{metadata.getElementInfo(0).getLevel() *8}px;" styleClass="material-icons-outlined treeToggleIcon" value="remove" />
+                    <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+                </ui:fragment>
+                <ui:fragment rendered="#{not metadata.getElementInfo(0).isLeaf() and not metadata.getElementInfo(0).isExpanded()}">
+                    <h:outputText style="margin-left: #{metadata.getElementInfo(0).getLevel() *8}px;" styleClass="material-icons-outlined treeToggleIcon" value="add_box" />
+                    <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+                </ui:fragment>
+            </ui:fragment>
+            <ui:fragment rendered="#{colIndex gt 0}">
+                <span title="#{treeModel.eval(metadata,dataHeader)}">#{treeModel.eval(metadata,dataHeader)}</span>
+            </ui:fragment>
+
+
+        </p:columns>
+
+    </p:dataTable>
+
+</ui:composition>

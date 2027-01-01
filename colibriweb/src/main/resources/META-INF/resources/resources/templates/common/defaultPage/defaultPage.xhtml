@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces">
+<f:view>
+	<h:head id="document-header">
+		<ui:insert name="pageName" />
+		<ui:include src="/resources/templates/common/defaultPage/header/commonHeader.xhtml">
+			<ui:param name="documentTitle" value="#{documentTitle}" />
+		</ui:include>
+		<!-- include specific header elements -->
+		<ui:insert name="head" />
+
+	</h:head>
+
+	<h:body styleClass="#{scopeClass} #{pageName} #{activePage}" style="margin:20px 20px 0px 20px;" id="body">
+
+		<ui:param name="menuPath" value="/resources/templates/common/defaultPage/body/menu/menu.xhtml" />
+		<ui:insert name="menuPath" />
+
+		<!-- include common header elements -->
+		<ui:include src="/resources/templates/common/defaultPage/body/commonBody.xhtml">
+			<ui:param name="menuSource" value="#{menuSource}" />
+			<ui:param name="menuPath" value="#{menuPath}" />
+			<ui:param name="panelStyle" value="#{panelStyle}" />
+			<ui:param name="olapScope" value="#{olapScope}" />
+			<ui:param name="activePage" value="#{activePage}" />
+			<ui:param name="detailPage" value="#{detailPage}" />
+			<ui:param name="scopeClass" value="#{scopeClass}" />
+
+		</ui:include>
+
+		<!-- include specific body elements -->
+
+	</h:body>
+</f:view>
+
+</html>

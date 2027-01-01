@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<element name="connection" type="c:connectiontype" />
+
+	<complexType name="propertiestype">
+		<sequence>
+			<element name="field" type="string" minOccurs="1" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="fieldstype">
+		<all>
+			<element name="subquery" type="c:querytype" minOccurs="0" maxOccurs="1" />
+			<element name="properties" type="c:propertiestype" minOccurs="1" maxOccurs="1" />
+		</all>
+	</complexType>
+
+	<complexType name="querytype">
+		<all>
+			<element name="level" type="string" minOccurs="1"
+				maxOccurs="1" />
+			<element name="fields" type="c:fieldstype" minOccurs="1"
+				maxOccurs="1" />
+		</all>
+	</complexType>
+
+	<complexType name="connectiontype">
+		<all>
+			<element name="host" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="port" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="terminationCode" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="messageFormat" type="c:messageFormat" minOccurs="0" maxOccurs="1" />
+			<element name="protocol" type="c:mqProtocol" minOccurs="0" maxOccurs="1" />
+			<element name="delimiter" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="database" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="quote" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="user" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="password" type="c:password" minOccurs="0" maxOccurs="1" />
+			<element name="ssl" type="c:mqsslmode" minOccurs="0" maxOccurs="1" />
+			<element name="declare" type="boolean" minOccurs="0" maxOccurs="1" default="false" />
+			<element name="logMessages" type="boolean" minOccurs="0" maxOccurs="1" default="false" />
+			<element name="exclusive" type="boolean" minOccurs="0" maxOccurs="1" default="false" />
+			<element name="parameters" type="c:parameters" minOccurs="0" maxOccurs="1" />
+			<element name="treeQuery" type="c:querytype" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+
+	<complexType name="parameter">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="name" type="string" use="required" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="parameters">
+		<sequence>
+			<element name="parameter" type="c:parameter" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="password">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="encrypted" type="boolean" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<simpleType name="messageFormat">
+		<restriction base="string">
+			<enumeration value="string" />
+			<enumeration value="map" />
+			<enumeration value="json" />
+		</restriction>
+	</simpleType>
+
+	<!-- as the file connections; true and false are the former values (trust, off) -->
+	<simpleType name="mqsslmode">
+		<restriction base="string">
+			<enumeration value="verify" />
+			<enumeration value="trust" />
+			<enumeration value="off" />
+			<enumeration value="true" />
+			<enumeration value="false" />
+		</restriction>
+	</simpleType>
+
+	<simpleType name="mqProtocol">
+		<restriction base="string">
+			<enumeration value="tcp" />
+			<enumeration value="amqp" />
+			<enumeration value="rabbitmq" />
+		</restriction>
+	</simpleType>
+
+
+</schema>

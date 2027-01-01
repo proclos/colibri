@@ -1,0 +1,11 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+
+	<p:autoComplete autocomplete="off" value="#{item.selection}" required="#{proxy.field.required}" widgetVar="selection#{node.index}" style="box-sizing:border-box;position:relative;display:grid;align-items:center;" completeMethod="#{item.completeText}" scrollHeight="250" onclick="if (PF('selection#{node.index}').jq.find('>:first-child').attr('aria-expanded') == 'false') PF('selection#{node.index}').search('');">
+		<p:ajax event="valueChange" process="@this" update="@this" />
+
+	</p:autoComplete>
+
+
+
+</ui:composition>

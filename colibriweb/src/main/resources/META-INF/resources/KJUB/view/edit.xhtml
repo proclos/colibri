@@ -1,0 +1,127 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+
+
+	<f:metadata>
+		<!-- before the id is applied: a user without the edit permission gets report.xhtml -->
+		<f:viewAction action="#{viewModule.reportWithoutEdit()}" immediate="true" />
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{viewModule.takeScope()}" />
+		<o:viewParam name="id" value="#{viewModule.editor.id}" />
+		<f:viewAction action="#{viewModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-header											-->
+	<!--========================================================-->
+	<ui:define name="head">
+		<h:outputStylesheet name="viewtable.css" library="css/default" target="head" />
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="view viewPage" />
+		<c:set var="scopeClass" value="KJUB" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="kjub:view" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="view" />
+		<c:set var="panelMode" value="fixed fluid" />
+
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<ui:include src="/KJUB/view/elements/settingsEditor.xhtml">
+			<ui:param name="module" value="#{viewModule}" />
+			<ui:param name="editor" value="#{viewModule.editor}" />
+			<ui:param name="entity" value="#{viewModule.editor.entity}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/view/elements/drillThrough.xhtml">
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/view/elements/planning.xhtml">
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/view/elements/dimensionEdit.xhtml">
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/resources/templates/common/defaultPage/body/unsavedGuard.xhtml">
+			<ui:param name="unsaved" value="#{viewModule.editor.hasUnsavedChanges() and security.hasManagePermission()}" />
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("view");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+	<ui:define name="left">
+		<ui:include src="/KJUB/view/elements/settingsPanel.xhtml">
+			<ui:param name="module" value="#{viewModule}" />
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+	</ui:define>
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:decorate template="/ETL/common/activeProject/activeProject.xhtml">
+			<ui:param name="componentName" value="#{viewModule.editor.entity.name}" />
+		</ui:decorate>
+	</ui:define>
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/KJUB/view/elements/viewTable.xhtml">
+			<ui:param name="editor" value="#{viewModule.editor}" />
+			<ui:param name="planning" value="#{true}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/dynamicPanel.xhtml">
+			<ui:param name="module" value="#{viewModule}" />
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/attributePanel.xhtml">
+			<ui:param name="module" value="#{viewModule}" />
+			<ui:param name="editor" value="#{viewModule.editor}" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

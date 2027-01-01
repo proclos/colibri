@@ -1,0 +1,83 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+
+	<f:metadata>
+		<f:event type="preValidate" listener="#{olapAdminEditor.takeScope()}" />
+		<f:viewAction action="#{olapAdminEditor.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="admin adminPage" />
+		<c:set var="scopeClass" value="KJUB" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="kjub:admin" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="administration" />
+
+		<c:set var="widgetVar" value="admin-" />
+
+	</ui:define>
+	<!--========================================================-->
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<h:panelGroup id="contentForm" styleClass="pageContent #{scopeClass}" style="display:contents;">
+			<ui:include src="/KJUB/admin/elements/adminEditor.xhtml">
+				<ui:param name="widgetVar" value="admin-" />
+				<ui:param name="scopeClass" value="#{scopeClass}" />
+			</ui:include>
+		</h:panelGroup>
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("admin");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+	<!--========================================================-->
+
+	<ui:define name="left">
+		<div class="colibri_image">
+			<img src="/resources/design/img/pix/lemon_348x750.png" style="border-radius: 5px;width:348px;height:750px;" />
+		</div>
+	</ui:define>
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/KJUB/admin/elements/userEditor.xhtml"></ui:include>
+		<ui:include src="/KJUB/admin/elements/groupEditor.xhtml"></ui:include>
+		<ui:include src="/KJUB/admin/elements/roleEditor.xhtml"></ui:include>
+	</ui:define>
+
+	<ui:define name="menu">
+	</ui:define>
+
+</ui:composition>

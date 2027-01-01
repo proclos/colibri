@@ -1,0 +1,132 @@
+# Every registered ETL component type with the tests that run it ("= test classes"), or the reason why none does
+# ("- reason"). ComponentTestsTest compares it with the registries and the tests: a new type needs its line here.
+# TestProject is the helper of the tests in etlcomponents, which all use its connection and its table.
+projects/default - the project itself: every test of a component runs one
+
+connections/BinaryFile = FileFormatsTest
+connections/ColibriDrill = ApplicationOlapTest
+connections/ColibriModel = ApplicationOlapComponentsTest
+connections/Db2 - no driver shipped, no server to test with; runs on the class all relational connections share
+connections/Directory = MetadataExtractTest
+connections/ExcelFile = FileFormatsTest, ExcelMultiTest
+connections/File = FileFormatsTest, ExistingFileTest
+connections/GenericDB = FileDatabasesTest
+connections/GoogleAnalytics - needs a Google account; requests, paging and errors are in GA4ClientTest and GA4ReportTest
+connections/H2 = ApplicationEtlTest
+connections/H2Memory = TestProject
+connections/Hsqldb = FileDatabasesTest
+connections/Ingres - no driver shipped, no server to test with; runs on the class all relational connections share
+connections/Jedox - deprecated; the same class as Olap, for projects written before
+connections/JsonFile = JsonExtractTest, MetadataExtractTest
+connections/Ldap = LdapTest
+connections/Lucanet - needs a server of this vendor
+connections/MariaDB = MysqlTest
+connections/Maxdb - no server and no free driver to test with; runs on the class all relational connections share
+connections/MQ = ApplicationMqTest
+connections/Mysql = MysqlTest
+connections/OData = WebServicesTest
+connections/Olap = ApplicationOlapTest, ApplicationOlapComponentsTest
+connections/OlapXmla - needs an XMLA server; the driver has its tests in the submodule joc
+connections/Oracle - no driver shipped, no server to test with
+connections/Palo - needs the legacy OLAP server; the driver has its tests in the submodule joc
+connections/Postgresql = ApplicationEtlTest
+connections/QvxFile = QvxTest
+connections/SAPED - inactive
+connections/Soap = WebServicesTest
+connections/Sqlite = FileDatabasesTest
+connections/Sqlserver = SqlserverTest
+connections/Syslog = SyslogTest
+connections/XmlFile = XmlTest, XmlTreeTest
+
+extracts/Calendar = CalendarTimeToDateTest, ApplicationOlapTest
+extracts/ConstantTable = TestProject
+extracts/ConstantTree = TreeExtractsTest
+extracts/Count = CountTest
+extracts/Cube = ApplicationExtractsTest, ApplicationOlapTest
+extracts/CubeSlice = ApplicationOlapTest
+extracts/CubeView = ApplicationOlapComponentsTest
+extracts/Dimension = ApplicationExtractsTest
+extracts/Excel = FileFormatsTest
+extracts/File = FileFormatsTest
+extracts/GoogleAnalytics = GA4ReportTest
+extracts/Json = JsonExtractTest
+extracts/JsonTree = JsonTreeExtractTest
+extracts/Ldap = LdapTest
+extracts/Metadata = MetadataExtractTest
+extracts/Relational = MysqlTest, TestProjectTest
+extracts/RelationalTable = RelationalTableTest
+extracts/Stream = SyslogTest, ApplicationMqTest
+extracts/Tree = TreeExtractsTest
+extracts/Xml = XmlTest
+extracts/XmlTree = XmlTreeTest
+
+transforms/FieldList = TreeTransformsTest
+transforms/FieldTransform = TestProjectTest, FunctionsTest
+transforms/RScript - needs an R server; R is not supported at present
+transforms/SQLTransform = SQLTransformTest
+transforms/TableAggregation = TableAggregationTest
+transforms/TableDenormalization = PivotTest
+transforms/TableJoin = ApplicationEtlTest
+transforms/TableLoop = ApplicationEtlTest
+transforms/TableNormalization = PivotTest
+transforms/TableUnion = TestProjectTest
+transforms/TableView = TableViewTest
+transforms/TreeFH = TreesTest
+transforms/TreeJoin = TreesTest
+transforms/TreeLE = TreesTest
+transforms/TreeNC = ApplicationOlapTest
+transforms/TreeNodes = TreeTransformsTest
+transforms/TreePC = TreesTest
+transforms/TreeView = TreeTransformsTest
+transforms/TreeXSLT = TreeTransformsTest
+
+functions/Aggregation = FunctionsTest
+functions/Concatenation = ApplicationEtlTest
+functions/DateDuration = ApplicationEtlTest
+functions/DateFormat = DateFormatTest
+functions/Groovy = FunctionsTest, ScriptApisTest
+functions/Hash = RowMemoryFunctionsTest
+functions/Java = ApplicationEtlTest
+functions/LastNonEmpty = RowMemoryFunctionsTest
+functions/Lookup = FunctionsTest
+functions/Map = FunctionsTest
+functions/NumberFormat = FunctionsTest
+functions/OlapData = ApplicationOlapComponentsTest
+functions/Previous = RowMemoryFunctionsTest
+functions/Random = ApplicationEtlTest
+functions/Replace = FunctionsTest
+functions/RowNumber = FunctionsTest
+functions/Selector = RowMemoryFunctionsTest
+functions/Split = FunctionsTest
+functions/SubString = FunctionsTest
+functions/UpperLower = ApplicationEtlTest
+
+loads/Cube = ApplicationOlapTest
+loads/Dimension = ApplicationOlapTest
+loads/Excel = ExcelLoadTest
+loads/ExcelMulti = ExcelMultiTest
+loads/File = FileFormatsTest, ExistingFileTest
+loads/Jasper = ApplicationEtlTest
+loads/Json = ExistingFileTest
+loads/Qvx = QvxTest
+loads/Relational = MysqlTest, FileDatabasesTest
+loads/RelationalSQL = MysqlTest
+loads/Stream = SyslogTest, ApplicationMqTest
+loads/Xml = XmlTest, ExistingFileTest
+loads/XmlTree = XmlTreeTest
+
+jobs/ExternalJob = LoopAndExternalJobTest
+jobs/Groovy = ScriptApisTest, StopTest
+jobs/Loop = LoopAndExternalJobTest
+jobs/LoopParallel = LoopParallelTest
+jobs/Parallel = FailStatusTest
+jobs/RemoteJob = ApplicationRemoteTest
+jobs/Standard = FailStatusTest
+jobs/SyncJob = ApplicationRemoteTest
+
+scriptapis/DrillthroughAPI = ApplicationOlapComponentsTest
+scriptapis/FilterAPI - filter scripts are not in use, their future is undecided
+scriptapis/FunctionAPI = ScriptApisTest
+scriptapis/JobAPI = ScriptApisTest
+scriptapis/OlapAPI = ApplicationOlapComponentsTest
+scriptapis/ProjectAPI = ApplicationOlapComponentsTest

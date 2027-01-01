@@ -1,0 +1,49 @@
+# Update proposals for dependencies. This repository is published from a private one (CONTRIBUTING.md): an accepted
+# update goes into that repository and reaches this one with the next release, as any other pull request.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # The JOC submodule (github.com/proclos/joc)
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The image's base (colibriweb/Dockerfile)
+  - package-ecosystem: docker
+    directory: /colibriweb
+    schedule:
+      interval: weekly
+
+  # The images of the quick start and the server setup templates (fluxolap, PostgreSQL, Keycloak)
+  - package-ecosystem: docker-compose
+    directories:
+      - /resource/admin/quickstart
+      - /resource/admin/server-setup
+    schedule:
+      interval: weekly
+    groups:
+      compose-images:
+        patterns: ["*"]
+
+  # Zensical, for the documentation sites
+  - package-ecosystem: pip
+    directory: /resource
+    schedule:
+      interval: weekly

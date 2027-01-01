@@ -1,0 +1,25 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions">
+
+	<ui:fragment rendered="#{not editor.xmlMode}">
+		<ui:include src="/ETL/common/componentHeader.xhtml">
+		</ui:include>
+		<ui:include src="/ETL/common/componentEditor.xhtml">
+			<ui:param name="builder" value="#{editor.getComponentController()}" />
+			<ui:param name="inputList" value="#{editor.getComponentTypedInputList()}" />
+			<ui:param name="renderHeader" value="true" />
+			<ui:param name="treeVar" value="tree" />
+			<ui:param name="fixedOptions" value="3" />
+		</ui:include>
+		<ui:include src="/ETL/load/elements/settingsEditor/meanings.xhtml">
+			<ui:param name="panel" value="#{loadModule.meanings}" />
+		</ui:include>
+	</ui:fragment>
+	<ui:fragment rendered="#{editor.xmlMode}">
+		<h:panelGroup style="display:block;width:100%">
+			<pe:monacoEditor id="xmlEditor" widgetVar="xmlProjectEditor" value="#{editor.xml}" placeholder="enter your code... (inline)" editorOptions="#{editor.editorOptions}" width="100%" height="calc(100vh - 190px - #{editor.getLogHeight()})" autoResize="true">
+				<p:ajax event="blur" process="@this" update="@none" global="false" />
+			</pe:monacoEditor>
+		</h:panelGroup>
+	</ui:fragment>
+</ui:composition>

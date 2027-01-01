@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The application's own tag files. Registered in web.xml (jakarta.faces.FACELETS_LIBRARIES). Besides the help link the
+     dashboard widgets' components (KPI cards, event list, ranking, icon, info, side panel, progress): they emit
+     a design kit's markup contract (BEM classes, custom properties and data attributes under the prefix
+     #{pageTheme.classPrefix}, ARIA): a theme with its own kit gets its kit's prefix and styles them with the kit's
+     CSS, everything else gets the neutral cw- and css/widgets-default-skin.css. -->
+<facelet-taglib xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facelettaglibrary_4_0.xsd" version="4.0">
+  <namespace>http://proclos.com/colibri</namespace>
+  <tag>
+    <description>Help icon of a panel: opens the panel's help topic (the help site, /docs/) in a new tab.</description>
+    <tag-name>helpLink</tag-name>
+    <source>tags/colibri/helpLink.xhtml</source>
+    <attribute>
+      <description>topic id, a key of help-topics.properties (HelpTopics)</description>
+      <name>topic</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>extra classes, e.g. ui-panel-titlebar-icon in a panel title bar</description>
+      <name>styleClass</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Icon from the theme's sprite.</description>
+    <tag-name>icon</tag-name>
+    <source>tags/colibri/icon.xhtml</source>
+    <attribute>
+      <description>icon name by meaning (info, sort, close, chevron-down, trend-up ...); the theme maps it to its icon (theme.properties icon.&lt;name&gt;), unmapped names are sprite ids</description>
+      <name>name</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>xs | sm | md | lg | xl</description>
+      <name>size</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>extra classes, e.g. #{pageTheme.classPrefix}icon--chevron</description>
+      <name>styleClass</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Progress bar with label and value.</description>
+    <tag-name>progress</tag-name>
+    <source>tags/colibri/progress.xhtml</source>
+    <attribute>
+      <description>0..100</description>
+      <name>value</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>label under the bar</description>
+      <name>label</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>text of the value; default value%</description>
+      <name>valueText</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>default: label</description>
+      <name>ariaLabel</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>lg</description>
+      <name>size</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Info button that opens a side panel with an explanation (a native tooltip outside the customer shell).</description>
+    <tag-name>info</tag-name>
+    <source>tags/colibri/info.xhtml</source>
+    <attribute>
+      <description>HTML id of the side panel, unique on the page</description>
+      <name>id</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>what is explained: the panel's heading and the button's accessible name</description>
+      <name>title</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>the explanation; further content as the tag body</description>
+      <name>text</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>muted last line, e.g. the state of the data</description>
+      <name>note</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Side panel (a dialog at the right edge), opened by an element with data-dialog-target="id".</description>
+    <tag-name>sidePanel</tag-name>
+    <source>tags/colibri/sidePanel.xhtml</source>
+    <attribute>
+      <description>HTML id, unique on the page</description>
+      <name>id</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <name>title</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>text paragraph; further content as the tag body</description>
+      <name>text</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>muted last line</description>
+      <name>note</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>KPI card: label, value, optional trend and info panel.</description>
+    <tag-name>kpiCard</tag-name>
+    <source>tags/colibri/kpiCard.xhtml</source>
+    <attribute>
+      <description>HTML id for the info panel; required with info</description>
+      <name>id</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <name>label</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <name>value</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>up | down | flat (no arrow)</description>
+      <name>trend</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>e.g. +6%</description>
+      <name>trendText</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>explanation, shown in the info panel</description>
+      <name>info</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>muted last line of the info panel, e.g. the state of the data</description>
+      <name>note</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Event list; the body holds colibri:eventRow elements.</description>
+    <tag-name>eventList</tag-name>
+    <source>tags/colibri/eventList.xhtml</source>
+  </tag>
+  <tag>
+    <description>One event list row; the tag body goes to the status column (badge or button).</description>
+    <tag-name>eventRow</tag-name>
+    <source>tags/colibri/eventRow.xhtml</source>
+    <attribute>
+      <name>name</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <name>meta</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>link of the title; without one the title is plain text</description>
+      <name>href</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>0..100; without one the row has no bar</description>
+      <name>value</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>default Auslastung</description>
+      <name>progressLabel</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>default value%</description>
+      <name>valueText</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>Ranking: a numbered list; the body holds colibri:rankingItem elements, one per row.</description>
+    <tag-name>ranking</tag-name>
+    <source>tags/colibri/ranking.xhtml</source>
+    <attribute>
+      <description>the bars' series colour (CSS colour)</description>
+      <name>colour</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>the bars' fill without a theme, e.g. the series colour light</description>
+      <name>fill</name>
+      <required>true</required>
+    </attribute>
+  </tag>
+  <tag>
+    <description>One line of a colibri:ranking: rank, name, attribute line, bar and value.</description>
+    <tag-name>rankingItem</tag-name>
+    <source>tags/colibri/rankingItem.xhtml</source>
+    <attribute>
+      <description>e.g. 01.</description>
+      <name>rank</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>the row's name</description>
+      <name>title</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>second, muted line, e.g. a date</description>
+      <name>meta</name>
+      <required>false</required>
+    </attribute>
+    <attribute>
+      <description>the bar's length in percent of the largest value (0: no bar)</description>
+      <name>share</name>
+      <required>true</required>
+    </attribute>
+    <attribute>
+      <description>the value as text, as the View formats it</description>
+      <name>value</name>
+      <required>false</required>
+    </attribute>
+  </tag>
+</facelet-taglib>

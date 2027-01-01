@@ -1,0 +1,61 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<h:form id="previewPanel" enctype="multipart/form-data" style="max-width: var(--panel-width)">
+		<p:panel id="previewPanelContent" visible="#{editor.previewPanel.expanded}" closable="false" widgetVar="#{editor.previewPanel.clientWidgetVar}" styleClass="previewPanel rightEditor panel">
+
+			<f:facet name="header">
+				<h:panelGroup id="cockpit" layout="block" styleClass="actionBar">
+
+					<div class="panel filterPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(4,max-content);align-items:center;padding:var(--padding);">
+						<p:commandLink id="reloadButton" title="#{editor.isRunning() ? 'calculating Preview' : 'calculate Preview'}" disabled="#{editor.isRunning()}" action="#{editor.calculatePreview()}" process="@this" update="@this @form:poll" onstart="clearMessages();" styleClass="commandLink icon-x">
+							<span class="material-symbols-outlined" style="transform:rotate(0deg);animation-name:loading;animation-duration: 1.2s;animation-iteration-count:infinite;animation-timing-function:linear;animation-play-state:#{editor.isRunning() ? 'running' : 'paused'};">refresh</span>
+						</p:commandLink>
+						<h:panelGroup layout="block" styleClass="" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;padding:var(--padding);">
+							<span class="label" style="">Sample Size:</span>
+							<p:spinner value="#{editor.dataUtil.sampleSize}" readonly="false" min="0" max="50000" size="5" stepFactor="1000" required="true" style="">
+								<p:ajax event="change" process="@this" update="@none" />
+							</p:spinner>
+						</h:panelGroup>
+						<h:panelGroup layout="block" styleClass="" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;padding:var(--padding);" rendered="#{editor.hasTreeData()}">
+							<span class="label" style="">Format:</span>
+							<p:selectOneMenu value="#{editor.dataUtil.format}" required="true" filter="true">
+								<p:ajax process="@this" update="@form" />
+								<f:selectItems value="#{editor.dataUtil.sampleFormatSelector.selectionRoot}" var="item" itemLabel="#{item}" itemValue="#{item}" />
+							</p:selectOneMenu>
+						</h:panelGroup>
+
+						<h:panelGroup layout="block" styleClass="" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;padding:var(--padding);" rendered="#{editor.dataUtil.isMetadata()}">
+							<span class="label" style="">Selektor:</span>
+							<p:selectOneMenu id="selectorSelection" value="#{editor.getMetadataSelector().selection}" style="margin-left:5px;vertical-align:middle;">
+								<f:selectItems value="#{editor.getMetadataSelector().selectionRoot}" var="item" itemLabel="#{item}" itemValue="#{item}" />
+							</p:selectOneMenu>
+						</h:panelGroup>
+					</div>
+					<div />
+
+					<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.previewPanel.setPanelExpanded(false)}">
+						<span class="material-symbols-outlined">close</span>
+					</p:commandLink>
+
+
+				</h:panelGroup>
+			</f:facet>
+			<p:poll id="poll" interval="1" listener="#{editor.checkMessages()}" global="false" process="@this" update="@form:reloadButton" autoStart="#{editor.isRunning()}" stop="#{not editor.isRunning()}" oncomplete="scrollLogs();" rendered="#{not empty editor}" onstart="return !confirmOpen();" />
+			<div class="previewPanel source">
+				<c:if test="#{not empty editor.dataUtil.storeHelper and ((not editor.hasTreeData()) or (not editor.dataUtil.format.equals('NONE')))}">
+					<ui:include src="/ETL/panels/previewTable.xhtml">
+						<ui:param name="storeHelper" value="#{editor.dataUtil.storeHelper}" />
+					</ui:include>
+				</c:if>
+				<c:if test="#{not empty editor.dataUtil.storeHelper and editor.hasTreeData() and editor.dataUtil.format.equals('NONE')}">
+					<ui:include src="/ETL/panels/previewTree.xhtml">
+						<ui:param name="treeModel" value="#{editor.dataUtil.treeModel}" />
+					</ui:include>
+				</c:if>
+
+			</div>
+		</p:panel>
+	</h:form>
+
+</ui:composition>

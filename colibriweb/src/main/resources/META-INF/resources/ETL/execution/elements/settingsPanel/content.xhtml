@@ -1,0 +1,72 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets"
+	xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="settingsPanel">
+		<p:panel visible="#{editor.settingsPanel.expanded}" widgetVar="#{editor.settingsPanel.clientWidgetVar}" styleClass="settingsPanel leftEditor"
+			closable="false">
+
+			<f:facet name="header">
+				<div style="display:grid;grid-gap:20px;grid-template-columns:1fr auto;align-items:center;">
+					<div>
+						<p:inputText readonly="true" value="#{editor.displayState.getStateString()}"
+							style="margin-left:15px;opacity:1;color:black;background:#{editor.displayState.getStatusColor()}" />
+					</div>
+					<p:commandLink id="action" action="#{module.editor.action()}" styleClass="commandLink icon-x big" process="@this #{updates}"
+						update="@this :settingsPanel #{updates}" disabled="#{!security.hasManagePermission()}" title="#{editor.getActionTitle()}">
+						<span class="material-symbols-outlined">#{editor.getActionTitle()}</span>
+					</p:commandLink>
+				</div>
+			</f:facet>
+
+			<div class="infoHead">
+				<div class="infoGrid">
+
+					<span class="label">#{module.moduleConfig.label}</span>
+					<div style="display:grid;grid-gap:3px;grid-template-columns:repeat(2,max-content);align-items:center;">
+						<p:link value="#{entity.name}" title="#{entity.name}" outcome="/ETL/#{entity.displayType.toLowerCase()}/edit.xhtml">
+							<f:param name="id" value="#{entity.component.id}" />
+						</p:link>
+						<span class="value">, #{entity.id}</span>
+					</div>
+
+					<span class="label">Type</span>
+					<span class="value">#{entity.type}</span>
+
+					<span class="label">Project</span>
+					<!-- 				<span class="value" title="#{entity.project}">#{entity.project}</span> -->
+					<h:outputText styleClass="value" value="#{entity.component.project.name}" title="#{entity.component.project.name}"
+						rendered="#{not security.hasManagePermission()}" />
+					<p:link value="#{entity.component.project.name}" title="#{entity.component.project.name}" outcome="/ETL/project/edit.xhtml"
+						rendered="#{security.hasManagePermission()}">
+						<f:param name="id" value="#{entity.component.project.id}" />
+					</p:link>
+
+					<span class="label">Start</span>
+					<h:outputText styleClass="value" value="#{entity.startDate}" converter="instantConverter">
+						<f:attribute name="pattern" value="dd.MM.yyyy, HH:mm" />
+					</h:outputText>
+
+					<span class="label">End</span>
+					<h:outputText styleClass="value" value="#{entity.stopDate}" converter="instantConverter">
+						<f:attribute name="pattern" value="dd.MM.yyyy, HH:mm" />
+					</h:outputText>
+
+					<span class="label">#Errors</span>
+					<h:outputText styleClass="value" value="#{entity.errors}" />
+
+					<span class="label">#Warnings</span>
+					<h:outputText styleClass="value" value="#{entity.warnings}" />
+
+					<span class="label">Run by</span>
+					<h:outputText styleClass="value" value="#{entity.getUserName()}, #{entity.creator.completeName}" />
+
+				</div>
+
+			</div>
+
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

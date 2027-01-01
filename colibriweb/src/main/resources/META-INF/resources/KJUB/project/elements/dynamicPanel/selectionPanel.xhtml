@@ -1,0 +1,35 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<!-- the lists shrink with the panel (minmax(0, 1fr)); no side padding, as in timespanPanel.xhtml -->
+	<div style="box-sizing:border-box;padding:var(--padding) 0;display:grid;grid-gap:5px;grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);justify-items: stretch;align-items: start;">
+		<h:panelGroup styleClass=" previewPanel">
+			<p:divider id="availableCount" align="center">
+				<span class="ui-tag">Available (#{elementSelection.treeModel.count()})</span>
+			</p:divider>
+			<div class="previewPanel dynamic">
+				<ui:include src="/KJUB/project/elements/dimensionEditor/dimensionTree.xhtml">
+					<ui:param name="treeModel" value="#{elementSelection.treeModel}" />
+					<ui:param name="attributeSelector" value="#{elementSelection.attributeTreeSelector}" />
+					<ui:param name="selectable" value="true" />
+				</ui:include>
+			</div>
+		</h:panelGroup>
+		<ui:include src="/KJUB/project/elements/dimensionEditor/iconPanel.xhtml">
+		</ui:include>
+		<h:panelGroup styleClass="previewPanel">
+			<p:divider id="selectedCount" align="center">
+				<span class="ui-tag">Selected (#{elementSelection.count()})</span>
+			</p:divider>
+			<div class="previewPanel dynamic">
+				<ui:include src="/KJUB/project/elements/dimensionEditor/dimensionTable.xhtml">
+					<ui:param name="attributeSelector" value="#{elementSelection.attributeListSelector}" />
+					<ui:param name="noSort" value="true" />
+					<ui:param name="showWeight" value="true" />
+				</ui:include>
+			</div>
+		</h:panelGroup>
+	</div>
+
+
+</ui:composition>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://colibri.proclos.com/sitemap.xml
+Sitemap: https://colibri.proclos.com/docs/sitemap.xml

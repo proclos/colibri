@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="extract" type="c:extracttype" />
+
+	<complexType name="dimensiontype">
+		<attribute name="name" type="string" use="required">
+			<annotation>
+				<appinfo>metadata.dimension.Id</appinfo>
+			</annotation>
+		</attribute>
+	</complexType>
+
+	<complexType name="metrictype">
+		<attribute name="name" type="string" use="required">
+			<annotation>
+				<appinfo>metadata.metric.Id</appinfo>
+			</annotation>
+		</attribute>
+	</complexType>
+
+	<complexType name="dimensionstype">
+		<sequence>
+			<element name="dimension" type="c:dimensiontype" minOccurs="0" maxOccurs="9">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="metricstype">
+		<sequence>
+			<element name="metric" type="c:metrictype" minOccurs="1" maxOccurs="10">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="targettype">
+		<all>
+			<element name="dimensions" type="c:dimensionstype" minOccurs="0" maxOccurs="1">
+			</element>
+			<element name="metrics" type="c:metricstype" minOccurs="1" maxOccurs="1">
+			</element>
+		</all>
+	</complexType>
+
+	<simpleType name="matchtype">
+		<restriction base="string">
+			<enumeration value="exact" />
+			<enumeration value="beginsWith" />
+			<enumeration value="endsWith" />
+			<enumeration value="contains" />
+			<enumeration value="fullRegexp" />
+			<enumeration value="partialRegexp" />
+		</restriction>
+	</simpleType>
+
+	<simpleType name="operationtype">
+		<restriction base="string">
+			<enumeration value="equal" />
+			<enumeration value="lessThan" />
+			<enumeration value="lessThanOrEqual" />
+			<enumeration value="greaterThan" />
+			<enumeration value="greaterThanOrEqual" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="stringfiltertype">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="match" type="c:matchtype" default="exact" />
+				<attribute name="caseSensitive" type="boolean" default="false" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="inlisttype">
+		<sequence>
+			<element name="value" type="string" minOccurs="1" maxOccurs="unbounded" />
+		</sequence>
+		<attribute name="caseSensitive" type="boolean" default="false" />
+	</complexType>
+
+	<complexType name="numericfiltertype">
+		<simpleContent>
+			<extension base="decimal">
+				<attribute name="operation" type="c:operationtype" default="equal" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="betweentype">
+		<attribute name="from" type="decimal" use="required" />
+		<attribute name="to" type="decimal" use="required" />
+	</complexType>
+
+	<complexType name="emptytype" />
+
+	<complexType name="filtertype">
+		<choice>
+			<element name="string" type="c:stringfiltertype" />
+			<element name="inList" type="c:inlisttype" />
+			<element name="numeric" type="c:numericfiltertype" />
+			<element name="between" type="c:betweentype" />
+			<element name="empty" type="c:emptytype" />
+		</choice>
+		<attribute name="field" type="string" use="required" />
+	</complexType>
+
+	<group name="expression">
+		<choice>
+			<element name="and" type="c:grouptype" />
+			<element name="or" type="c:grouptype" />
+			<element name="not" type="c:nottype" />
+			<element name="filter" type="c:filtertype" />
+		</choice>
+	</group>
+
+	<complexType name="grouptype">
+		<sequence>
+			<group ref="c:expression" minOccurs="1" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="nottype">
+		<group ref="c:expression" />
+	</complexType>
+
+	<complexType name="ordertype">
+		<attribute name="dimension" type="string" />
+		<attribute name="metric" type="string" />
+		<attribute name="desc" type="boolean" default="false" />
+	</complexType>
+
+	<complexType name="orderbystype">
+		<sequence>
+			<element name="orderBy" type="c:ordertype" minOccurs="1" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="extracttype">
+		<all>
+			<element name="connection" type="c:connectionref" />
+			<element name="property" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<documentation xml:lang="en"> The GA4 property id; without it, the connection's </documentation>
+				</annotation>
+			</element>
+			<element name="startDate" type="string" minOccurs="1" maxOccurs="1" default="7daysAgo"></element>
+			<element name="endDate" type="string" minOccurs="1" maxOccurs="1" default="today"></element>
+			<element name="limit" type="nonNegativeInteger" minOccurs="0" maxOccurs="1" default="10000" />
+			<element name="columns" type="c:targettype" minOccurs="1" maxOccurs="1" />
+			<element name="dimensionFilter" type="c:nottype" minOccurs="0" maxOccurs="1" />
+			<element name="metricFilter" type="c:nottype" minOccurs="0" maxOccurs="1" />
+			<element name="orderBys" type="c:orderbystype" minOccurs="0" maxOccurs="1" />
+			<element name="keepEmptyRows" type="boolean" minOccurs="0" maxOccurs="1" default="false" />
+			<element name="currencyCode" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="alias_map" type="c:aliasmap" minOccurs="0" maxOccurs="1" />
+			<element name="cache" type="c:cacheType" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+</schema>

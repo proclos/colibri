@@ -1,0 +1,11 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces" >
+	
+	<ui:fragment rendered="#{rendered}">
+		<p:link styleClass="ellipsis tabs #{activePage.toLowerCase() == name.toLowerCase() ? 'active' : ''}" outcome="#{view}" value="#{label}" style="display:inline-block;width:fit-content;max-width:100%;"/>
+	</ui:fragment>
+	  
+</ui:composition>
+
+    

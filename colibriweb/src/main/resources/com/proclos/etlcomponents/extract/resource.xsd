@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<simpleType name="cacheType">
+		<restriction base="string">
+			<enumeration value="none" />
+			<enumeration value="memory" />
+			<enumeration value="disk" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="aliastype">
+		<simpleContent>
+			<extension base="positiveInteger">
+				<attribute name="name" type="string" />
+				<attribute name="origin" type="string">
+					<annotation>
+						<appinfo>hidden</appinfo>
+					</annotation>
+				</attribute>
+				<attribute name="default" type="string" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<complexType name="aliasmap">
+		<sequence>
+			<element name="alias" type="c:aliastype" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="connectionref">
+		<attribute name="nameref" type="string" use="required">
+			<annotation>
+				<appinfo>
+					<ref>connections:/connection/@name</ref>
+				</appinfo>
+			</annotation>
+		</attribute>
+		<anyAttribute processContents="lax" />
+	</complexType>
+
+</schema>

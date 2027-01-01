@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="extract" type="c:extracttype" />
+
+	<complexType name="dimension">
+		<attribute name="name" type="string" use="required">
+			<annotation>
+				<appinfo>metadata.view.dimension.Name</appinfo>
+			</annotation>
+		</attribute>
+		<attribute name="element" type="string" use="required">
+		</attribute>
+	</complexType>
+
+	<complexType name="filter">
+		<sequence>
+			<element name="dimension" type="c:dimension" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<simpleType name="language">
+		<restriction base="string">
+			<enumeration value="de" />
+			<enumeration value="en" />
+		</restriction>
+	</simpleType>
+
+
+	<complexType name="extracttype">
+		<all>
+			<element name="view" type="string" minOccurs="1" maxOccurs="1">
+				<annotation>
+					<appinfo>metadata.view</appinfo>
+				</annotation>
+			</element>
+			<element name="filter" type="c:filter" minOccurs="0" maxOccurs="1" />
+			<element name="numberFormat" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="language" type="c:language" minOccurs="0" maxOccurs="1" />
+			<element name="ommitColumnHeader" type="boolean" minOccurs="0" maxOccurs="1"
+				default="true" />
+			<element name="ommitRowHeader" type="boolean" minOccurs="0" maxOccurs="1" />
+			<element name="cache" type="c:cacheType" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+</schema>

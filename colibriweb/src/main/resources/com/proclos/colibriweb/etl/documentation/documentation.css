@@ -1,0 +1,100 @@
+/* ETL project documentation (DocumentationHtml): the browser view and, with body.pdf, the PDF (OpenHTMLtoPDF: CSS 2.1
+   and paged media, no flex or grid there). */
+@page {
+	size: A4;
+	margin: 20mm 18mm 18mm 18mm;
+	@bottom-right {
+		content: counter(page) " / " counter(pages);
+		font-family: Roboto, Arial, sans-serif;
+		font-size: 8pt;
+		color: #777;
+	}
+}
+
+body {
+	font-family: Roboto, Arial, sans-serif;
+	font-size: 10pt;
+	line-height: 1.45;
+	color: #222;
+	background: #fff;
+	margin: 0;
+}
+
+body.screen {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 1.5rem 1rem 4rem 1rem;
+}
+
+h1 { font-size: 22pt; margin: 0.2em 0 0.4em 0; }
+h2 { font-size: 15pt; margin: 1.6em 0 0.5em 0; padding-bottom: 0.2em; border-bottom: 2px solid #cf6a00; color: #b55e00; }
+h3 { font-size: 12pt; margin: 1.3em 0 0.4em 0; }
+h4 { font-size: 10.5pt; margin: 0 0 0.25em 0; }
+p { margin: 0.3em 0; }
+a { color: #b55e00; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.title .kind { text-transform: uppercase; letter-spacing: 0.08em; color: #777; font-size: 9pt; margin: 0; }
+.title .download { margin: 0.2em 0 0 0; }
+.title .description { font-size: 11pt; margin: 0.5em 0 1em 0; }
+
+table { border-collapse: collapse; margin: 0.3em 0 0.8em 0; }
+table.facts th { text-align: left; font-weight: 500; color: #555; padding: 0.15em 1.2em 0.15em 0; vertical-align: top; }
+table.facts td { padding: 0.15em 0; }
+table.list { width: 100%; }
+table.list.counts { width: auto; }
+table.list th { text-align: left; font-weight: 500; border-bottom: 1px solid #bbb; padding: 0.25em 0.6em 0.25em 0; }
+table.list td { border-bottom: 1px solid #eee; padding: 0.25em 0.6em 0.25em 0; vertical-align: top; }
+table.list td.name, table.list td.value { white-space: nowrap; }
+table.list td.value { font-family: "Roboto Mono", monospace; font-size: 9pt; }
+table.list td.number { text-align: right; padding-left: 1.5em; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+
+.toc ol { margin: 0.2em 0; padding-left: 1.4em; }
+.toc li { margin: 0.1em 0; }
+
+.note, .none { color: #777; }
+.none { font-style: italic; }
+.detail { color: #444; }
+.tag { display: inline-block; padding: 0 0.5em; margin-right: 0.3em; border-radius: 0.7em; background: #f4f4f4; border: 1px solid #ddd; font-size: 8.5pt; }
+
+.component { margin: 0.4em 0 0.9em 0; padding: 0.5em 0.7em; border-left: 4px solid #ccc; background: #fafafa; page-break-inside: avoid; }
+.component .type { font-weight: 400; color: #666; font-size: 9pt; margin-left: 0.4em; }
+.component.connection { border-left-color: #ccebf9; }
+.component.extract { border-left-color: #abef66; }
+.component.transform { border-left-color: #d6ff97; }
+.component.load { border-left-color: #ffdc66; }
+.component.job { border-left-color: #fff57f; }
+.component:target { background: #fff3e0; }
+
+/* OpenHTMLtoPDF draws an inline SVG only as a block */
+svg { display: block; }
+
+/* graphs in the browser: a scrollable frame, zoom by the buttons (documentation.js) */
+figure.graph { margin: 0.6em 0 1.2em 0; }
+/* the graph's frame uses the window's width, not the text column's (screen only: the PDF renderer knows no calc()) */
+@media screen {
+	body.screen figure.graph { margin-left: calc(50% - 50vw + 1.5rem); margin-right: calc(50% - 50vw + 1.5rem); }
+}
+figure.graph figcaption { color: #555; margin-bottom: 0.3em; text-align: center; }
+figure.graph .zoom { margin-left: 0.8em; }
+figure.graph .zoom button { font: inherit; font-size: 8.5pt; margin-right: 0.2em; padding: 0.05em 0.5em; border: 1px solid #ccc; background: #fff; border-radius: 3px; cursor: pointer; }
+figure.graph .zoom button.active { background: #ef9a0022; border-color: #cf6a00; }
+figure.graph .frame { overflow: auto; max-height: 80vh; background: #fff; padding: 4px; }
+/* centred in the frame while it is narrower; a wider graph scrolls from its left edge */
+figure.graph .frame svg { margin: 0 auto; }
+
+/* graphs in the PDF: a page of their own (its named page rule is in the head); the block gets the page's width inline,
+   since OpenHTMLtoPDF lays the text out at the first page's width */
+.graph-page { page-break-before: always; page-break-after: always; }
+.graph-page h2 { margin-top: 0; border-bottom: none; }
+.graph-page .caption { font-size: 9pt; color: #555; margin: 0 0 4mm 0; text-align: center; }
+.graph-page svg { margin: 0 auto; }
+
+@media print {
+	figure.graph .zoom { display: none; }
+	figure.graph .frame { overflow: visible; max-height: none; border: none; }
+	figure.graph svg { max-width: 100%; height: auto; }
+	.component { background: none; }
+}

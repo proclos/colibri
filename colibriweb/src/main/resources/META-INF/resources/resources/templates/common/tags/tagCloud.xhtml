@@ -1,0 +1,16 @@
+<!-- A tag cloud: the tags on the Views or the dashboards, sized by the number of objects; a click opens the list with the
+     tag in its search. Params: kind ("view" or "dashboard"), listPage (the list's page), title. Not rendered without tags. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+	<ui:param name="cloud" value="#{tagTool.cloud(kind)}" />
+	<ui:fragment rendered="#{not empty cloud}">
+		<div class="tagCloud">
+			<span class="label">#{title}</span>
+			<ui:repeat value="#{cloud}" var="tag">
+				<h:link outcome="#{listPage}" styleClass="tagChip" style="--tag-weight:#{tag.weight()}" title="#{tag.count()} #{title}">
+					<f:param name="search" value="#{tag.name()}" />
+					#{tag.name()}
+				</h:link>
+			</ui:repeat>
+		</div>
+	</ui:fragment>
+</ui:composition>

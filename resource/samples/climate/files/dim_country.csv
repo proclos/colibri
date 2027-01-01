@@ -1,0 +1,229 @@
+element,type,parent,weight
+World,numeric,,1
+Asia,numeric,World,1
+North America,numeric,World,1
+Europe,numeric,World,1
+Africa,numeric,World,1
+South America,numeric,World,1
+Oceania,numeric,World,1
+International transport,numeric,World,1
+Afghanistan,numeric,Asia,1
+Armenia,numeric,Asia,1
+Azerbaijan,numeric,Asia,1
+Bahrain,numeric,Asia,1
+Bangladesh,numeric,Asia,1
+Bhutan,numeric,Asia,1
+Brunei,numeric,Asia,1
+Cambodia,numeric,Asia,1
+China,numeric,Asia,1
+Christmas Island,numeric,Asia,1
+East Timor,numeric,Asia,1
+Georgia,numeric,Asia,1
+Hong Kong,numeric,Asia,1
+India,numeric,Asia,1
+Indonesia,numeric,Asia,1
+Iran,numeric,Asia,1
+Iraq,numeric,Asia,1
+Israel,numeric,Asia,1
+Japan,numeric,Asia,1
+Jordan,numeric,Asia,1
+Kazakhstan,numeric,Asia,1
+Kuwait,numeric,Asia,1
+Kuwaiti Oil Fires (GCP),numeric,Asia,1
+Kyrgyzstan,numeric,Asia,1
+Laos,numeric,Asia,1
+Lebanon,numeric,Asia,1
+Macao,numeric,Asia,1
+Malaysia,numeric,Asia,1
+Maldives,numeric,Asia,1
+Mongolia,numeric,Asia,1
+Myanmar,numeric,Asia,1
+Nepal,numeric,Asia,1
+North Korea,numeric,Asia,1
+Oman,numeric,Asia,1
+Pakistan,numeric,Asia,1
+Palestine,numeric,Asia,1
+Philippines,numeric,Asia,1
+Qatar,numeric,Asia,1
+Ryukyu Islands (GCP),numeric,Asia,1
+Saudi Arabia,numeric,Asia,1
+Singapore,numeric,Asia,1
+South Korea,numeric,Asia,1
+Sri Lanka,numeric,Asia,1
+Syria,numeric,Asia,1
+Taiwan,numeric,Asia,1
+Tajikistan,numeric,Asia,1
+Thailand,numeric,Asia,1
+Turkey,numeric,Asia,1
+Turkmenistan,numeric,Asia,1
+United Arab Emirates,numeric,Asia,1
+Uzbekistan,numeric,Asia,1
+Vietnam,numeric,Asia,1
+Yemen,numeric,Asia,1
+Anguilla,numeric,North America,1
+Antigua and Barbuda,numeric,North America,1
+Aruba,numeric,North America,1
+Bahamas,numeric,North America,1
+Barbados,numeric,North America,1
+Belize,numeric,North America,1
+Bermuda,numeric,North America,1
+Bonaire Sint Eustatius and Saba,numeric,North America,1
+British Virgin Islands,numeric,North America,1
+Canada,numeric,North America,1
+Costa Rica,numeric,North America,1
+Cuba,numeric,North America,1
+Curacao,numeric,North America,1
+Dominica,numeric,North America,1
+Dominican Republic,numeric,North America,1
+El Salvador,numeric,North America,1
+Greenland,numeric,North America,1
+Grenada,numeric,North America,1
+Guatemala,numeric,North America,1
+Haiti,numeric,North America,1
+Honduras,numeric,North America,1
+Jamaica,numeric,North America,1
+Mexico,numeric,North America,1
+Montserrat,numeric,North America,1
+Nicaragua,numeric,North America,1
+Panama,numeric,North America,1
+Saint Kitts and Nevis,numeric,North America,1
+Saint Lucia,numeric,North America,1
+Saint Pierre and Miquelon,numeric,North America,1
+Saint Vincent and the Grenadines,numeric,North America,1
+Sint Maarten (Dutch part),numeric,North America,1
+Trinidad and Tobago,numeric,North America,1
+Turks and Caicos Islands,numeric,North America,1
+United States,numeric,North America,1
+Albania,numeric,Europe,1
+Andorra,numeric,Europe,1
+Austria,numeric,Europe,1
+Belarus,numeric,Europe,1
+Belgium,numeric,Europe,1
+Bosnia and Herzegovina,numeric,Europe,1
+Bulgaria,numeric,Europe,1
+Croatia,numeric,Europe,1
+Cyprus,numeric,Europe,1
+Czechia,numeric,Europe,1
+Denmark,numeric,Europe,1
+Estonia,numeric,Europe,1
+Faroe Islands,numeric,Europe,1
+Finland,numeric,Europe,1
+France,numeric,Europe,1
+Germany,numeric,Europe,1
+Greece,numeric,Europe,1
+Hungary,numeric,Europe,1
+Iceland,numeric,Europe,1
+Ireland,numeric,Europe,1
+Italy,numeric,Europe,1
+Kosovo,numeric,Europe,1
+Latvia,numeric,Europe,1
+Liechtenstein,numeric,Europe,1
+Lithuania,numeric,Europe,1
+Luxembourg,numeric,Europe,1
+Malta,numeric,Europe,1
+Moldova,numeric,Europe,1
+Montenegro,numeric,Europe,1
+Netherlands,numeric,Europe,1
+North Macedonia,numeric,Europe,1
+Norway,numeric,Europe,1
+Poland,numeric,Europe,1
+Portugal,numeric,Europe,1
+Romania,numeric,Europe,1
+Russia,numeric,Europe,1
+Serbia,numeric,Europe,1
+Slovakia,numeric,Europe,1
+Slovenia,numeric,Europe,1
+Spain,numeric,Europe,1
+Sweden,numeric,Europe,1
+Switzerland,numeric,Europe,1
+Ukraine,numeric,Europe,1
+United Kingdom,numeric,Europe,1
+Algeria,numeric,Africa,1
+Angola,numeric,Africa,1
+Benin,numeric,Africa,1
+Botswana,numeric,Africa,1
+Burkina Faso,numeric,Africa,1
+Burundi,numeric,Africa,1
+Cameroon,numeric,Africa,1
+Cape Verde,numeric,Africa,1
+Central African Republic,numeric,Africa,1
+Chad,numeric,Africa,1
+Comoros,numeric,Africa,1
+Congo,numeric,Africa,1
+Cote d'Ivoire,numeric,Africa,1
+Democratic Republic of Congo,numeric,Africa,1
+Djibouti,numeric,Africa,1
+Egypt,numeric,Africa,1
+Equatorial Guinea,numeric,Africa,1
+Eritrea,numeric,Africa,1
+Eswatini,numeric,Africa,1
+Ethiopia,numeric,Africa,1
+Gabon,numeric,Africa,1
+Gambia,numeric,Africa,1
+Ghana,numeric,Africa,1
+Guinea,numeric,Africa,1
+Guinea-Bissau,numeric,Africa,1
+Kenya,numeric,Africa,1
+Lesotho,numeric,Africa,1
+Liberia,numeric,Africa,1
+Libya,numeric,Africa,1
+Madagascar,numeric,Africa,1
+Malawi,numeric,Africa,1
+Mali,numeric,Africa,1
+Mauritania,numeric,Africa,1
+Mauritius,numeric,Africa,1
+Morocco,numeric,Africa,1
+Mozambique,numeric,Africa,1
+Namibia,numeric,Africa,1
+Niger,numeric,Africa,1
+Nigeria,numeric,Africa,1
+Rwanda,numeric,Africa,1
+Saint Helena,numeric,Africa,1
+Sao Tome and Principe,numeric,Africa,1
+Senegal,numeric,Africa,1
+Seychelles,numeric,Africa,1
+Sierra Leone,numeric,Africa,1
+Somalia,numeric,Africa,1
+South Africa,numeric,Africa,1
+South Sudan,numeric,Africa,1
+Sudan,numeric,Africa,1
+Tanzania,numeric,Africa,1
+Togo,numeric,Africa,1
+Tunisia,numeric,Africa,1
+Uganda,numeric,Africa,1
+Zambia,numeric,Africa,1
+Zimbabwe,numeric,Africa,1
+Argentina,numeric,South America,1
+Bolivia,numeric,South America,1
+Brazil,numeric,South America,1
+Chile,numeric,South America,1
+Colombia,numeric,South America,1
+Ecuador,numeric,South America,1
+Guyana,numeric,South America,1
+Paraguay,numeric,South America,1
+Peru,numeric,South America,1
+Suriname,numeric,South America,1
+Uruguay,numeric,South America,1
+Venezuela,numeric,South America,1
+Australia,numeric,Oceania,1
+Cook Islands,numeric,Oceania,1
+Fiji,numeric,Oceania,1
+French Polynesia,numeric,Oceania,1
+Kiribati,numeric,Oceania,1
+Marshall Islands,numeric,Oceania,1
+Micronesia (country),numeric,Oceania,1
+Nauru,numeric,Oceania,1
+New Caledonia,numeric,Oceania,1
+New Zealand,numeric,Oceania,1
+Niue,numeric,Oceania,1
+Palau,numeric,Oceania,1
+Papua New Guinea,numeric,Oceania,1
+Samoa,numeric,Oceania,1
+Solomon Islands,numeric,Oceania,1
+Tonga,numeric,Oceania,1
+Tuvalu,numeric,Oceania,1
+Vanuatu,numeric,Oceania,1
+Wallis and Futuna,numeric,Oceania,1
+International aviation,numeric,International transport,1
+International shipping,numeric,International transport,1
+Antarctica,numeric,World,1

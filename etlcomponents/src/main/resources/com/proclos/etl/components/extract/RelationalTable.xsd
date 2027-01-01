@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="extract" type="c:extracttype" />
+
+	<simpleType name="aggregatetype">
+		<restriction base="string">
+			<enumeration value="sum" />
+			<enumeration value="min" />
+			<enumeration value="max" />
+			<enumeration value="avg" />
+			<enumeration value="count" />
+			<enumeration value="sum_distinct" />
+			<enumeration value="avg_distinct" />
+			<enumeration value="count_distinct" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="columntype">
+		<attribute name="name" type="string" use="required" />
+	</complexType>
+
+	<complexType name="columnstype">
+		<sequence>
+			<element name="column" type="c:columntype" minOccurs="1"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="measuretype">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="aggregate" type="c:aggregatetype" use="required" />
+	</complexType>
+
+	<complexType name="measurestype">
+		<sequence>
+			<element name="measure" type="c:measuretype" minOccurs="1"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="tabletype">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="schema" type="string" />
+		<attribute name="distinct" type="boolean" use="optional" default="false" />
+	</complexType>
+
+	<simpleType name="operator">
+		<restriction base="string">
+			<enumeration value="Equals" />
+			<enumeration value="Not equals" />
+			<enumeration value="Less than" />
+			<enumeration value="Less or equal" />
+			<enumeration value="Greater than" />
+			<enumeration value="Greater or equal" />
+			<enumeration value="Like" />
+			<enumeration value="IN" />
+			<enumeration value="Not IN" />
+			<enumeration value="Is Null" />
+			<enumeration value="Is Not Null" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="filteroperator">
+		<attribute name="operator" type="c:operator" use="required" />
+		<attribute name="value" type="string" use="optional" />
+	</complexType>
+
+	<complexType name="filterstype">
+		<sequence>
+			<element name="filter" type="c:filterquery" minOccurs="1"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="filterquery">
+		<sequence>
+			<element name="condition" type="c:filteroperator" minOccurs="1"
+				maxOccurs="1" />
+		</sequence>
+		<attribute name="name" type="string" use="required" />
+	</complexType>
+
+	<complexType name="havingfilterstype">
+		<sequence>
+			<element name="filter" type="c:havingfilterquery" minOccurs="1"
+				maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="havingfilterquery">
+		<sequence>
+			<element name="condition" type="c:filteroperator" minOccurs="1"
+				maxOccurs="1" />
+		</sequence>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="aggregate" type="c:aggregatetype" use="required" />
+	</complexType>
+
+
+	<simpleType name="sortertype">
+		<restriction base="string">
+			<enumeration value="asc" />
+			<enumeration value="desc" />
+			<enumeration value="none" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="sorterlinetype">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="order" type="c:sortertype" default="asc" />
+	</complexType>
+
+	<complexType name="sorterstype">
+		<sequence>
+			<element name="sorter" type="c:sorterlinetype" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="extracttype">
+		<all>
+			<element name="connection" type="c:connectionref" />
+			<element name="table" type="c:tabletype" minOccurs="1" maxOccurs="1" />
+			<element name="columns" type="c:columnstype" minOccurs="0" maxOccurs="1" />
+			<element name="measures" type="c:measurestype" minOccurs="0" maxOccurs="1" />
+			<element name="filters" type="c:filterstype" minOccurs="0" maxOccurs="1" />
+			<element name="filterslogic" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="havingFilters" type="c:havingfilterstype" minOccurs="0" maxOccurs="1" />
+			<element name="havingFilterslogic" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="sorters" type="c:sorterstype" minOccurs="0" maxOccurs="1" />
+			<element name="query" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>script.sql</appinfo>
+				</annotation>
+			</element>
+			<element name="quote" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="alias_map" type="c:aliasmap" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="cache" type="c:cacheType" minOccurs="0"
+				maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+
+</schema>

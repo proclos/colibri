@@ -1,0 +1,98 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+	<f:metadata>
+		<f:event type="preValidate" listener="#{dashboardModule.takeScope()}" />
+		<f:viewAction action="#{dashboardModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="dashboard moduleListPage" />
+		<c:set var="scopeClass" value="KJUB" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="kjub:analytics" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="dashboard" />
+		<c:set var="widgetVar" value="dashboard-" />
+
+	</ui:define>
+
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<ui:include src="/resources/templates/common/moduleList/moduleListPage.xhtml">
+			<ui:param name="module" value="#{dashboardModule.getList()}" />
+			<ui:param name="labels" value="Analytics" />
+			<ui:param name="target" value="#{dashboardModule}" />
+			<ui:param name="helpTopic" value="dashboard-list" />
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("dashoboard");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+	<!--========================================================-->
+	<!-- specificPanel for createButtons						-->
+	<!--========================================================-->
+	<ui:define name="specificPanel">
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Panel										-->
+	<!--========================================================-->
+	<ui:define name="additionalPanels">
+
+	</ui:define>
+	<!--========================================================-->
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+	<!--========================================================-->
+
+	<ui:define name="left">
+		<div class="colibri_image">
+			<img src="/resources/design/img/pix/lemon_348x750.png" style="border-radius: 5px;width:348px;height:750px;" />
+		</div>
+	</ui:define>
+
+</ui:composition>

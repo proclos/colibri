@@ -1,0 +1,14 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+
+    <ui:repeat var="filterGroup" value="#{module.availableFilterGroups}">
+        <h:panelGroup layout="block" style="display:contents;">
+            <h:outputText value="#{filterGroup.name}" styleClass="label ellipsis" style="opacity:1.0;" />
+            <p:selectOneMenu value="#{filterGroup.value}" hideNoSelectionOption="true" style="width:100px;">
+                <p:ajax process="@this" update="@this" oncomplete="PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+                <f:selectItems value="#{filterGroup.selector.selectionRoot}" />
+            </p:selectOneMenu>
+        </h:panelGroup>
+    </ui:repeat>
+
+</ui:composition>

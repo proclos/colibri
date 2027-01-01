@@ -1,0 +1,18 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough" xmlns:colibri="http://proclos.com/colibri">
+<li class="#{pageTheme.classPrefix}event-list__row" style="--#{pageTheme.classPrefix}progress-value: #{empty value ? 0 : value}">
+  <ui:fragment rendered="#{not empty href}">
+  <a class="#{pageTheme.classPrefix}event-list__title" href="#{href}">
+    <span class="#{pageTheme.classPrefix}event-list__name">#{name}</span>
+    <span class="#{pageTheme.classPrefix}event-list__meta">#{meta}</span>
+  </a>
+  </ui:fragment>
+  <ui:fragment rendered="#{empty href}">
+  <div class="#{pageTheme.classPrefix}event-list__title">
+    <span class="#{pageTheme.classPrefix}event-list__name">#{name}</span>
+    <span class="#{pageTheme.classPrefix}event-list__meta">#{meta}</span>
+  </div>
+  </ui:fragment>
+  <ui:fragment rendered="#{not empty value}"><colibri:progress value="#{value}" label="#{empty progressLabel ? 'Auslastung' : progressLabel}" valueText="#{valueText}"/></ui:fragment>
+  <div class="#{pageTheme.classPrefix}event-list__status"><ui:insert/></div>
+</li>
+</ui:composition>

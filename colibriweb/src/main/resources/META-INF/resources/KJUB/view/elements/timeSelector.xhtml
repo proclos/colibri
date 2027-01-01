@@ -1,0 +1,28 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:panelGroup layout="block" styleClass="timeSelector #{styleClass}">
+        <h:panelGroup layout="block" style="grid-column:1/-1;display:grid;align-items:center;justify-content:center; grid-template-columns: repeat(4, 1fr);">
+            <p:commandLink type="submit" styleClass="commandLink" style="margin-left:auto; margin-right:auto;" title="Yesterday" delay="100" global="true" action="#{dim.onCalendarCommand(Presets.PRESET1D)}" process="@this" update="@this">
+                <span class="ellipsis" style="color:var(--scope-color)">-1 Day</span>
+            </p:commandLink>
+            <p:commandLink type="submit" styleClass="commandLink" style="margin-left:auto; margin-right:auto;" title="Last 7 Days" delay="100" global="true" action="#{dim.onCalendarCommand(Presets.PRESET7D)}" process="@this" update="@this">
+                <span class="ellipsis" style="color:var(--scope-color)">-7 Days</span>
+            </p:commandLink>
+            <p:commandLink type="submit" styleClass="commandLink" style="margin-left:auto; margin-right:auto;" title="Last 30 Days" delay="100" global="true" action="#{dim.onCalendarCommand(Presets.PRESET30D)}" process="@this" update="@this">
+                <span class="ellipsis" style="color:var(--scope-color)">-30 Days</span>
+            </p:commandLink>
+            <p:commandLink type="submit" styleClass="commandLink" style="margin-left:auto; margin-right:auto;" title="Last Full Month " delay="100" global="true" action="#{dim.onCalendarCommand(Presets.PRESET1FM)}" process="@this" update="@this">
+                <span class="ellipsis" style="color:var(--scope-color)">-1 FM</span>
+            </p:commandLink>
+        </h:panelGroup>
+        <p:outputLabel value="Start" for="startDate" />
+        <p:datePicker id="startDate" value="#{dim.startDate}" pattern="dd.MM.yyyy" yearNavigator="true" placeholder="[dd.MM.yyyy]" inputStyle="width:100%" focusOnSelect="true" hideOnDateTimeSelect="true" locale="en_GB" />
+        <p:outputLabel value="End" for="endDate" />
+        <p:datePicker id="endDate" value="#{dim.endDate}" pattern="dd.MM.yyyy" yearNavigator="true" placeholder="[dd.MM.yyyy]" inputStyle="width:100%" focusOnSelect="true" hideOnDateTimeSelect="true" locale="en_GB" />
+        <h:panelGroup layout="block" style="grid-column: 1/-1; display:flex;justify-content:center;padding-top:5px;">
+            <p:commandButton value="Apply" actionListener="#{dim.onCalendarCommand(null)}" process="startDate endDate @this" update="@this" styleClass="button-x" />
+        </h:panelGroup>
+    </h:panelGroup>
+
+</ui:composition>

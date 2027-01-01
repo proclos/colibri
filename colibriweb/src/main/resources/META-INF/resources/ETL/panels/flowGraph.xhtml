@@ -1,0 +1,28 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:outputStylesheet name="flowgraph.css" library="css/default" target="head" />
+	<h:form id="flowGraph">
+		<p:panel closable="false" visible="#{editor.flowGraphPanel.expanded and editor.instance.isPersisted()}" widgetVar="#{editor.flowGraphPanel.clientWidgetVar}" data-animationMode="width" styleClass="flowGraphPanel rightEditor">
+
+			<f:facet name="header" styleClass="header">
+				<h:outputText id="header" value="#{headerPrefix}Flow Graph" styleClass="headline" />
+			</f:facet>
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.flowGraphPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+			</f:facet>
+
+			<h:panelGroup rendered="#{editor.instance.isPersisted()}" style="display:block;box-sizing:border-box;padding:var(--padding);width:100%;height:calc(100vh - 180px);overflow:auto;" id="flowGraphSelectionPanelContent">
+				<h:outputText value="#{editor.getFlowGraph()}" escape="false" />
+			</h:panelGroup>
+
+		</p:panel>
+	</h:form>
+
+
+
+
+</ui:composition>

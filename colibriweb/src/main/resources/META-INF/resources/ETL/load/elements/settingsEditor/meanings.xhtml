@@ -1,0 +1,93 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The DimensionLoad's meanings (MeaningsPanel; plan ai-mcp-integration §7.6): a meaning beside each element the source delivers. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<p:outputPanel id="meanings" styleClass="meaningsPanel" rendered="#{panel.available}">
+		<div class="meaningsHead">
+			<p:commandLink action="#{panel.toggle()}" process="@this" update="meanings" styleClass="commandLink button-x iconText" global="true"
+				title="What the elements mean, for people and AI models reading the cube: written as the attribute #_meaning_">
+				<span class="gma-icon material-symbols-outlined">#{panel.expanded ? 'expand_less' : 'expand_more'}</span>
+				<span>Meanings</span>
+			</p:commandLink>
+			<h:outputText rendered="#{panel.read}" styleClass="meaningsCount"
+				value="#{panel.meaningCount} of #{panel.elementCount} elements have a meaning#{panel.truncated ? ' (first elements of the source only)' : ''}" />
+		</div>
+
+		<ui:fragment rendered="#{panel.expanded}">
+			<p:messages id="meaningsMessages" showDetail="false" closable="true" />
+
+			<div class="meaningsBar">
+				<p:inputText value="#{panel.filter}" placeholder="filter elements, meanings, attributes" styleClass="gma-input input">
+					<p:ajax event="keyup" delay="400" process="@this" update="meaningsTable" global="false" />
+				</p:inputText>
+				<p:selectBooleanCheckbox value="#{panel.onlyWithMeaning}" itemLabel="only with a meaning or suggestion">
+					<p:ajax process="@this" update="meaningsTable" global="false" />
+				</p:selectBooleanCheckbox>
+				<p:commandLink action="#{panel.read()}" process="@this" update="meanings" styleClass="commandLink button-x" global="true"
+					title="Read the elements of the load's source again">
+					<span>Read source</span>
+				</p:commandLink>
+				<p:commandLink action="#{panel.suggest()}" process="meanings" update="meanings" styleClass="commandLink button-x" global="true"
+					rendered="#{panel.modelConfigured}" title="Ask #{panel.modelName} which shown elements without a meaning have opaque names, and what they mean">
+					<span>Suggest</span>
+				</p:commandLink>
+				<p:commandLink action="#{panel.acceptAll()}" process="meanings" update="meanings" styleClass="commandLink button-x" global="false"
+					rendered="#{panel.suggestionCount > 0}">
+					<span>Accept all shown</span>
+				</p:commandLink>
+				<p:commandLink action="#{panel.rejectAll()}" process="meanings" update="meanings" styleClass="commandLink button-x" global="false"
+					rendered="#{panel.suggestionCount > 0}">
+					<span>Reject all shown</span>
+				</p:commandLink>
+				<p:commandLink action="#{panel.apply()}" process="meanings" update="@form" styleClass="commandLink button-x active" global="true"
+					rendered="#{security.hasManagePermission()}" title="Put the meanings into the load; save the load to keep them">
+					<span>Put into load</span>
+				</p:commandLink>
+			</div>
+
+			<p:dataTable id="meaningsTable" value="#{panel.visibleRows}" var="row" rowKey="#{row.element}" styleClass="meaningsTable"
+				paginator="true" rows="50" paginatorAlwaysVisible="false" paginatorPosition="bottom" emptyMessage="No elements.">
+				<p:column headerText="Element" styleClass="meaningsElement">
+					<div>#{row.element}</div>
+					<div class="meaningsContext">#{row.context}</div>
+				</p:column>
+				<p:column headerText="Meaning">
+					<p:inputTextarea value="#{row.meaning}" rows="1" autoResize="true" styleClass="gma-input input meaningsInput" readonly="#{not security.hasManagePermission()}">
+						<p:ajax event="change" process="@this" global="false" />
+					</p:inputTextarea>
+					<h:panelGroup rendered="#{not empty row.fromSource}" layout="block" styleClass="meaningsFromSource">
+						<h:outputText value="from the source: #{row.fromSource}" />
+					</h:panelGroup>
+					<h:panelGroup rendered="#{not empty row.suggestion}" layout="block" styleClass="meaningsSuggestion">
+						<span class="meaningsSuggestionText">Suggestion (#{row.confidence}): #{row.suggestion}</span>
+						<p:commandLink action="#{panel.accept(row)}" process="@this" update="meanings" styleClass="commandLink button-x" global="false">
+							<span>Accept</span>
+						</p:commandLink>
+						<p:commandLink action="#{panel.reject(row)}" process="@this" update="meanings" styleClass="commandLink button-x" global="false">
+							<span>Reject</span>
+						</p:commandLink>
+					</h:panelGroup>
+					<h:panelGroup rendered="#{row.unclear}" layout="block" styleClass="meaningsSuggestion meaningsUnclear">
+						<span>The model finds this name opaque but cannot tell what it means: please describe it.</span>
+						<p:commandLink action="#{panel.reject(row)}" process="@this" update="meanings" styleClass="commandLink button-x" global="false">
+							<span>Dismiss</span>
+						</p:commandLink>
+					</h:panelGroup>
+				</p:column>
+			</p:dataTable>
+
+			<h:panelGroup rendered="#{not empty panel.orphans}" layout="block" styleClass="meaningsOrphans">
+				<div>Meanings of elements the source no longer delivers (renamed or deleted): untick to drop them.</div>
+				<ui:repeat value="#{panel.orphans}" var="o">
+					<div class="meaningsOrphan">
+						<p:selectBooleanCheckbox value="#{o.keep}">
+							<p:ajax process="@this" global="false" />
+						</p:selectBooleanCheckbox>
+						<span class="meaningsElement">#{o.element}</span>
+						<span>#{o.meaning}</span>
+					</div>
+				</ui:repeat>
+			</h:panelGroup>
+		</ui:fragment>
+	</p:outputPanel>
+</ui:composition>

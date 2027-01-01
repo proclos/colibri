@@ -1,0 +1,172 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+
+	<h:form id="attributePanel" enctype="multipart/form-data">
+		<p:panel rendered="#{editor.selectedSyntheticAttribute.managed}" visible="#{editor.attributePanel.expanded}" widgetVar="#{editor.attributePanel.clientWidgetVar}" styleClass="settingsPanel centralEditor detailEditor" closable="false" style="height:calc(100vh - 120px);overflow-y:auto;" closeSpeed="0" toggleSpeed="0">
+
+
+			<ui:param name="dimension" value="#{editor.selectedDimension}" />
+			<ui:param name="attribute" value="#{editor.selectedSyntheticAttribute}" />
+
+			<f:facet name="header">
+
+				<h:panelGroup id="actions" layout="block" styleClass="actionBar">
+
+					<div class="panel buttonPanel" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;">
+						<ui:fragment rendered="#{not empty attribute.persistedEntity.name and security.hasManagePermission()}">
+							<span class="gma-icon material-symbols-outlined" title="Clone Attribute" onclick="PF('cloneAttributePanel').show(this);return false;">copy_all</span>
+						</ui:fragment>
+						<h:outputText value="Composite Attribute" styleClass="ui-panel-header" />
+					</div>
+
+					<div />
+
+					<h:panelGroup style="display:grid;grid-gap:0px;grid-template-columns:repeat(3,max-content);align-items:center;">
+						<colibri:helpLink topic="attributes" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+						<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{attribute.persist()}" action="#{editor.attributePanel.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">save</span>
+						</p:commandLink>
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{editor.attributePanel.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">close</span>
+						</p:commandLink>
+
+
+					</h:panelGroup>
+				</h:panelGroup>
+			</f:facet>
+
+
+			<div class="editorHead">
+				<div style="box-sizing:border-box;display:grid;grid-gap:10px;grid-template-columns: max-content 1fr;grid-template-rows:1fr;align-items:baseline;">
+
+					<h:outputText value="Name" styleClass="label" />
+					<ui:decorate id="name" styleClass="fieldvalidation" template="/layout/fieldvalidation.xhtml">
+						<p:inputText id="nameField" styleClass="gma-input input name" style="width:100%;" value="#{attribute.entity.name}" placeholder="generated..." required="true" readonly="false" validator="#{attribute.validateName}">
+						</p:inputText>
+					</ui:decorate>
+
+					<h:outputText value="Tag" styleClass="label" />
+					<ui:include src="/resources/templates/common/tags/tagsInput.xhtml">
+						<ui:param name="tags" value="#{attribute.tagSelection}" />
+						<ui:param name="editable" value="#{security.hasManagePermission()}" />
+					</ui:include>
+
+				</div>
+				<div style="display:grid;">
+					<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" style="grid-area:2/1/-1/-1;display:grid;height:100%;">
+						<p:inputTextarea value="#{attribute.entity.description}" rows="3" styleClass="gma-input input" style="width:100%;min-height:61px;max-height:61px;resize:none;overflow:auto">
+							<p:ajax global="false" process="@this" event="change" placeholder="enter description.." />
+						</p:inputTextarea>
+					</ui:decorate>
+				</div>
+			</div>
+
+			<p:divider align="center" styleClass="topDivider">
+				<span class="ui-tag">Define</span>
+			</p:divider>
+
+			<p:dataTable id="attributeEdit" value="#{attribute.attributeEdit.items}" var="ts" skipChildren="false" widgetVar="attributeEdit" resizableColumns="true" styleClass="previewTable" dynamic="true" rowKey="#{ts.getId()}" draggableRows="true" style="width:100%">
+
+				<f:facet name="header">
+					<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr max-content;align-items: center;" class="subheader">
+						<div>
+							<p:commandButton id="create" type="submit" title="create" icon="pi pi-pen-to-square" actionListener="#{attribute.attributeEdit.create()}" disabled="#{not attribute.attributeEdit.canCreateNewItem()}" process="@this" update="attributeEdit" value="create">
+							</p:commandButton>
+						</div>
+						<span />
+
+						<span class="panel iconPanel" style="display:grid;grid-gap:0px;grid-template-columns:repeat(2,max-content);align-items:center;">
+							<p:commandLink action="#{attribute.toggleMultiColumn}" process="@this" update="@parent:@parent" styleClass="commandLink button-x #{attribute.entity.multiColumn ? 'active' : ''} iconText" >
+								<span class="">MultiColumn</span>
+								<h:outputText styleClass="gma-icon material-symbols-outlined" value="check_box" rendered="#{attribute.entity.multiColumn}" />
+								<h:outputText styleClass="gma-icon material-symbols-outlined" value="check_box_outline_blank" rendered="#{not attribute.entity.multiColumn}" />
+							</p:commandLink>
+							<ui:fragment rendered="#{not attribute.entity.multiColumn}">
+								<span style="display:grid;grid-gap:5px 5px;grid-template-columns:repeat(2,max-content);align-items:center;margin-left:10px;">
+									<span class="label">Delimiter</span>
+									<p:inputText value="#{attribute.entity.delimiter}" styleClass="gma-input input" maxlength="5" style="" placeholder="-">
+										<p:ajax event="change" process="@this" update="@this" listener="#{attribute.onDelimiterChanged}" global="false" />
+									</p:inputText>
+								</span>
+							</ui:fragment>
+						</span>
+
+					</div>
+				</f:facet>
+
+				<p:ajax event="rowReorder" listener="#{attribute.onRowReorder}" process="@this" update="@this" />
+
+				<p:column headerText="Attribute" field="#{ts.value}" width="34%">
+					<p:selectOneMenu value="#{ts.value}" placeholder="none" style="--outer-padding:0;width:100%;box-sizing:border-box;min-width:250px">
+						<p:ajax process="@this" update="@none" listener="#{attribute.updatePreview()}" />
+						<f:selectItem itemLabel="Element" itemValue="#{null}" noSelectionOption="true" />
+						<f:selectItems value="#{ts.attributeSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+					</p:selectOneMenu>
+				</p:column>
+
+				<p:column headerText="Display" field="#{ts.label}" width="26%">
+					<p:inputText styleClass="gma-input input" value="#{ts.label}" required="false" style="width:100%">
+						<p:ajax global="false" process="@this" update="@this" event="change" listener="#{attribute.updatePreview()}" />
+					</p:inputText>
+				</p:column>
+
+				<p:column headerText="Date Input Format" field="#{ts.dateInputFormat}" width="18%">
+					<p:autoComplete autocomplete="off" value="#{ts.dateInputFormat}" widgetVar="dateInput#{ts.id}" completeMethod="#{attribute.completeDateFormat}" scrollHeight="250" onclick="if (PF('dateInput#{ts.id}').jq.find('>:first-child').attr('aria-expanded') == 'false') {this.value='';PF('dateInput#{ts.id}').search('');}">
+						<p:ajax event="change" process="@this" update="@this" listener="#{attribute.updatePreview()}" />
+					</p:autoComplete>
+				</p:column>
+
+				<p:column headerText="Date Output Format" field="#{ts.dateOutputFormat}" width="18%">
+					<p:autoComplete autocomplete="off" value="#{ts.dateOutputFormat}" widgetVar="dateOutput#{ts.id}" completeMethod="#{attribute.completeDateFormat}" scrollHeight="250" onclick="if (PF('dateOutput#{ts.id}').jq.find('>:first-child').attr('aria-expanded') == 'false') {this.value='';PF('dateOutput#{ts.id}').search('');}">
+						<p:ajax event="change" process="@this" update="@this" listener="#{attribute.updatePreview()}" />
+					</p:autoComplete>
+				</p:column>
+
+				<p:column headerText="" width="30px" style="padding:0px">
+					<p:commandLink global="false" title="delete" action="#{attribute.attributeEdit.delete(ts)}" process="@this" update="attributeEdit" disabled="#{not attribute.attributeEdit.canDeleteItem()}" styleClass="commandLink icon-x" style="">
+						<span class="material-symbols-outlined" style="font-size: 24px;padding-left:2px;">delete</span>
+					</p:commandLink>
+				</p:column>
+
+			</p:dataTable>
+
+			<p:divider align="center">
+				<span class="ui-tag">Preview</span>
+			</p:divider>
+
+			<h:panelGroup id="previewContainer" layout="block">
+				<ui:fragment rendered="#{attribute.treeModelInitialized}">
+					<div class="previewPanel attribute" id="previewWrapper">
+						<ui:include src="/ETL/panels/previewTree.xhtml">
+							<ui:param name="treeModel" value="#{attribute.treeModel}" />
+						</ui:include>
+					</div>
+				</ui:fragment>
+			</h:panelGroup>
+
+		</p:panel>
+	</h:form>
+
+	<h:form id="cloneAttributeForm" class="settingsPanel">
+		<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="cloneAttributePanel" styleClass="fieldset" appendToBody="true">
+			<p:ajax event="show" process="@this" update="newName" />
+			<h:panelGroup id="newName" styleClass="labeledForm">
+				<span class="label">Clone as:</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:inputText styleClass="gma-input input" value="#{editor.selectedSyntheticAttribute.cloneName}" required="true" style="" placeholder="enter new name.." validator="#{editor.selectedSyntheticAttribute.validateClone}">
+						<p:clientValidator event="keyup" />
+					</p:inputText>
+				</ui:decorate>
+			</h:panelGroup>
+			<div class="dialogActions">
+				<p:commandButton value="Clone Attribute" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="newName" action="#{editor.cloneSyntheticAttribute()}" validateClient="true" enabledByValidateClient="true" />
+			</div>
+		</p:overlayPanel>
+	</h:form>
+
+
+
+
+
+</ui:composition>

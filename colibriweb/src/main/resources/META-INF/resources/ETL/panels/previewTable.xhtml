@@ -1,0 +1,53 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+    <!-- A second request: an update of the count within the table's own filter request is skipped, the table is rendered anyway. -->
+    <p:remoteCommand name="updatePreviewCount" process="@none" update="preview:resultCount" global="false" />
+
+    <p:dataTable id="preview" value="#{storeHelper}" var="metadata" scrollable="true" scrollHeight="100%" globalFilterOnly="#{not storeHelper.columnFilters}" skipChildren="true" widgetVar="previewTable" liveScroll="true" resizableColumns="true" draggableColumns="true" scrollRows="100" styleClass="previewTable" dynamic="true" rowKey="#{metadata.getId()}" sortMode="multiple">
+
+        <p:ajax event="filter" oncomplete="updatePreviewCount()" />
+
+        <f:facet name="header">
+
+            <div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr max-content;align-items: center;" class="subheader">
+                <div>
+                    <span class="ui-input-icon-right">
+                        <i class="pi pi-search-minus" onclick="PF('globalFilter').jq.val('');PF('globalFilter').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+                        <p:inputText id="globalFilter" widgetVar="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('previewTable').filter())" style="width:15rem" placeholder="Search..." />
+                    </span>
+                    <p:toggleSwitch id="manualToggle" value="#{storeHelper.columnFilters}" style="margin-left:10px;vertical-align: middle;" widgetVar="filterToggle">
+                        <p:ajax process="@this" update="@form" />
+                    </p:toggleSwitch>
+                </div>
+                <h:panelGroup id="resultCount" styleClass="headline">#{storeHelper.filteredData.size()} Results</h:panelGroup>
+
+                <span class="panel iconPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(3,max-content);align-items:center;">
+                    <p:commandButton id="xlsButton" process="@this" title="download xlsx" ajax="false" onclick="skipUnsavedGuard()" value="xslx" icon="pi pi-arrow-down" styleClass="button-x">
+                        <p:fileDownload value="#{storeHelper.getPreviewXLSX()}" />
+                    </p:commandButton>
+                    <p:commandButton id="csvButton" type="submit" process="@this" ajax="false" onclick="skipUnsavedGuard()" value="csv" title="download csv" icon="pi pi-arrow-down" styleClass="button-x">
+                        <p:fileDownload value="#{storeHelper.getPreviewCSV()}" />
+                    </p:commandButton>
+                    <p:commandButton id="toggler" type="button" icon="pi pi-align-justify" />
+                    <ui:include src="/resources/templates/common/moduleList/columnToggler.xhtml">
+                        <ui:param name="ctModule" value="#{storeHelper}" />
+                        <ui:param name="ctColumns" value="#{storeHelper.dataHeader}" />
+                        <ui:param name="ctTableName" value="previewTable" />
+                    </ui:include>
+                </span>
+
+            </div>
+
+        </f:facet>
+
+        <p:columns id="columns" var="dataHeader" value="#{storeHelper.dataHeader}" filterable="true" filterBy="#{metadata.get(dataHeader.name)}" sortable="true" field="#{dataHeader.name}" sortBy="#{metadata.get(dataHeader.name)}" styleClass="#{dataHeader.style} #{not dataHeader.visible ? 'col-hidden' : ''}" headerText="#{dataHeader.name}" filterMatchMode="contains">
+
+            <span>#{storeHelper.eval(metadata,dataHeader)}</span>
+
+        </p:columns>
+
+    </p:dataTable>
+
+
+</ui:composition>

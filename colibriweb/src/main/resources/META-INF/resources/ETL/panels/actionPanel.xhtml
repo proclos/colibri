@@ -1,0 +1,150 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+    <h:form id="overlayForm" class="settingsPanel">
+        <p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="actionPanel" styleClass="fieldset" appendToBody="true">
+            <h:panelGroup id="actionPanel" class="panel" style="display:grid;--outer-padding:0;width:100%;height:fit-content;box-sizing:border-box;grid-template-columns:1fr;">
+                <p:fieldset legend="Mode">
+                    <div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr max-content 1fr;align-items:center;">
+
+                        <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isModeCopy() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:max-content;justify-self:left;width:120px" action="#{editor.cloneHelper.setMode(1)}" process="@this" update="actionPanel">
+                            <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isModeCopy()
+                                ? 'check_box' : 'check_box_outline_blank'}</span>
+                            <span class="">copy</span>
+                        </p:commandLink>
+
+                        <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isModeMove() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:max-content;width:120px" action="#{editor.cloneHelper.setMode(2)}" process="@this" update="actionPanel">
+                            <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isModeMove()
+                                ? 'check_box' : 'check_box_outline_blank'}</span>
+                            <span class="">rename</span>
+                        </p:commandLink>
+
+                        <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isModeDelete() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:max-content;justify-self:right;width:120px" action="#{editor.cloneHelper.setMode(3)}" process="@this" update="actionPanel">
+                            <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isModeDelete()
+                                ? 'check_box' : 'check_box_outline_blank'}</span>
+                            <span class="">delete</span>
+                        </p:commandLink>
+
+                    </div>
+
+                </p:fieldset>
+
+                <p:fieldset legend="Target" rendered="#{editor.cloneHelper.isModeCopy()}">
+                    <h:panelGroup styleClass="fieldset" layout="block" style="grid-column:1/-1;display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr;align-items:center;">
+
+                        <div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr max-content 1fr;align-items:center;">
+
+                            <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isTargetCurrent() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:max-content;justify-self:left;width:120px" action="#{editor.cloneHelper.setTarget(1)}" process="@this" update="actionPanel">
+                                <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isTargetCurrent()
+                                    ? 'check_box' : 'check_box_outline_blank'}</span>
+                                <span class="">current project</span>
+                            </p:commandLink>
+
+                            <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isTargetExisting() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:120px" action="#{editor.cloneHelper.setTarget(2)}" process="@this" update="actionPanel">
+                                <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isTargetExisting()
+                                    ? 'check_box' : 'check_box_outline_blank'}</span>
+                                <span class="">other project</span>
+                            </p:commandLink>
+
+                            <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isTargetNew() ? 'active' : ''}" style="cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;width:max-content;justify-self:right;width:120px" action="#{editor.cloneHelper.setTarget(3)}" process="@this" update="actionPanel">
+                                <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isTargetNew()
+                                    ? 'check_box' : 'check_box_outline_blank'}</span>
+                                <span class="">new project</span>
+                            </p:commandLink>
+
+                        </div>
+
+                        <ui:fragment rendered="#{editor.cloneHelper.isModeCopy() and not editor.cloneHelper.isTargetCurrent()}">
+                            <div style="grid-column:1/-1;box-sizing:border-box;padding:10px 0px 10px 0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+
+                                <ui:fragment rendered="#{editor.cloneHelper.isTargetNew()}">
+                                    <span class="label">Project Name</span>
+                                    <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                                        <p:inputText id="project" value="#{editor.cloneHelper.newProjectName}" styleClass="gma-input input" style="width:100%;" required="true" placeholder="enter new Project Name.." validator="#{editor.cloneHelper.validateProjectName}">
+                                            <p:ajax global="false" process="@this" update="@this @next" />
+                                            <p:clientValidator event="keyup" />
+                                        </p:inputText>
+                                    </ui:decorate>
+                                </ui:fragment>
+
+                                <ui:fragment rendered="#{editor.cloneHelper.isTargetExisting()}">
+                                    <span class="label">Choose Project</span>
+                                    <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                                        <p:selectOneMenu value="#{editor.cloneHelper.targetProject}" required="true" filter="true" filterMatchMode="contains" style="width:100%">
+                                            <p:ajax process="@this" update="actionPanel" />
+                                            <f:selectItems value="#{editor.cloneHelper.projectSelector.selectionRoot}" var="item" itemLabel="#{item.name}" itemValue="#{item}" />
+                                            <o:selectItemsIndexConverter />
+                                        </p:selectOneMenu>
+                                    </ui:decorate>
+                                </ui:fragment>
+
+                            </div>
+
+                            <ui:fragment rendered="#{not editor.cloneHelper.isTargetCurrent()}">
+                                <div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr max-content;align-items:center;">
+                                    <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isWithDependencies() ? 'active' : ''}" style="width:max-content;cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;" action="#{editor.cloneHelper.setWithDependencies(not editor.cloneHelper.isWithDependencies())}" process="@this" update="actionPanel">
+                                        <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isWithDependencies()
+                                            ? 'check_box' : 'check_box_outline_blank'}</span>
+                                        <span class="">with dependencies</span>
+                                    </p:commandLink>
+                                </div>
+                            </ui:fragment>
+
+                        </ui:fragment>
+                    </h:panelGroup>
+                </p:fieldset>
+                <p:fieldset legend="#{editor.entity.componentTypeName}">
+                    <h:panelGroup styleClass="fieldset" layout="block" style="grid-column:1/-1;display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr;align-items:center;">
+
+                        <ui:fragment rendered="#{not editor.cloneHelper.isModeDelete()}">
+                            <div style="box-sizing:border-box;padding:0px 0px 10px 0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+
+                                <span class="label">New Name</span>
+                                <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                                    <p:inputText id="componentName" value="#{editor.cloneHelper.newComponentName}" styleClass="gma-input input" style="width:100%;" required="true" placeholder="enter new Name.." validator="#{editor.cloneHelper.validateComponentName}" widgetVar="#{componentName}">
+                                        <p:ajax global="false" process="@this" update="@this @next" />
+                                        <p:clientValidator event="keyup" />
+                                    </p:inputText>
+                                </ui:decorate>
+                                <p:focus for="componentName" />
+                            </div>
+
+                            <div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr max-content;align-items:center;">
+
+                                <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isOverwrite() ? 'active' : ''}" style="width:max-content;cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;width:120px" action="#{editor.cloneHelper.setOverwrite(not editor.cloneHelper.isOverwrite())}" rendered="#{editor.cloneHelper.target != 3}" process="@this" update="actionPanel">
+                                    <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isOverwrite()
+                                        ? 'check_box' : 'check_box_outline_blank'}</span>
+                                    <span class="">overwrite</span>
+                                </p:commandLink>
+
+                                <span />
+
+                                <ui:fragment rendered="#{editor.cloneHelper.isModeMove()}">
+                                    <p:commandLink styleClass="commandLink button-x #{editor.cloneHelper.isUpdateDependencies() ? 'active' : ''}" style="width:max-content;cursor:pointer;display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;" action="#{editor.cloneHelper.setUpdateDependencies(not editor.cloneHelper.isUpdateDependencies())}" process="@this" update="actionPanel">
+                                        <span class="gma-icon material-symbols-outlined">#{editor.cloneHelper.isUpdateDependencies()
+                                            ? 'check_box' : 'check_box_outline_blank'}</span>
+                                        <span class="">update dependants</span>
+                                    </p:commandLink>
+                                </ui:fragment>
+                            </div>
+                        </ui:fragment>
+
+                        <ui:fragment rendered="#{editor.cloneHelper.isModeDelete()}">
+                            <div style="display:grid;grid-gap:5px;grid-template-columns:max-content 1fr;align-items:center;">
+                                <h:outputText styleClass="label" value="Delete #{editor.entity.componentTypeName}:" />
+                                <h:outputText styleClass="label" value="#{editor.entity.name}" />
+                            </div>
+                        </ui:fragment>
+                    </h:panelGroup>
+
+                </p:fieldset>
+
+            </h:panelGroup>
+            <div style="display:block;padding-top:10px;text-align:center;">
+                <p:commandButton value="apply" type="submit" styleClass="ui-confirm-popup-yes" actionListener="#{editor.executeInstanceAction()}" icon="pi pi-check" process="actionPanel" update="actionPanel" validateClient="true" enabledByValidateClient="true" />
+                <p:defaultCommand target="@previous" />
+            </div>
+        </p:overlayPanel>
+
+    </h:form>
+</ui:composition>

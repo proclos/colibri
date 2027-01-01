@@ -1,0 +1,186 @@
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:colibri="http://proclos.com/colibri">
+	<!--============================================================-->
+
+
+	<!--========================================================-->
+	<!--  userinfo, placed on top of page						-->
+	<!--========================================================-->
+	<ui:fragment rendered="#{not identity.anonymous}">
+
+
+		<h:form id="userInfoForm" style="display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;" enctype="multipart/form-data">
+			<span />
+			<span />
+			<h:panelGroup id="accountInfoBox" layout="block" style="display:grid;grid-gap:10px;grid-auto-flow:column;grid-auto-columns:max-content;align-items:center;">
+				<ui:fragment rendered="#{undoBar.available}">
+					<ui:include src="/resources/templates/common/defaultPage/body/userinfo/recentChanges.xhtml" />
+				</ui:fragment>
+				<h:outputLabel styleClass="label" for="accountButton" value="#{userSession.getCurrentUser().username}" />
+				<p:commandButton id="accountButton" type="button" icon="pi pi-user" widgetVar="accountButton" onclick="PF('myAccountEditor').show(this);return false;" />
+				<p:overlayPanel id="myAccountEditor" style="width:500px" widgetVar="myAccountEditor" showCloseIcon="true" styleClass="myAccountEditor panel" dynamic="true" modal="true">
+
+					<p:ajax event="show" process="@this" update="userFiles" listener="#{userSession.getUserEditor().clear()}" />
+					<p:ajax event="show" process="@this" update="accessTokens" listener="#{accessTokenPanel.reset()}" />
+
+
+					<ui:param name="updates" value=":head" />
+					<ui:param name="editor" value="#{userSession.getUserEditor()}" />
+					<ui:param name="instance" value="#{userSession.getUserEditor().instance}" />
+
+					<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr;grid-template-rows:1fr;box-sizing:border-box;padding:var(--padding);">
+						<div class="header">
+							<h:outputText styleClass="headline" value="User #{userSession.getCurrentUser().username}" />
+						</div>
+						<div class="divider" />
+						<div class="panel userData" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+
+							<span class="label">Title</span>
+							<h:outputText styleClass="gma-input input" value="#{instance.title}">
+							</h:outputText>
+
+							<span class="label">First Name</span>
+							<h:outputText styleClass="gma-input input" value="#{instance.firstname}">
+							</h:outputText>
+
+							<span class="label">Last Name</span>
+							<h:outputText styleClass="gma-input input" value="#{instance.lastname}">
+							</h:outputText>
+
+							<span class="label">E-Mail</span>
+							<h:outputText styleClass="gma-input input" value="#{instance.email}">
+							</h:outputText>
+
+							<span class="label" title="#{taskController.versionDate}">@#{taskController.hostname}: </span>
+							<h:outputText styleClass="gma-input input" value="#{taskController.hostIP}" />
+
+						</div>
+
+						<!-- access tokens (API keys) for clients such as the spreadsheet connector; KJUB users only -->
+						<h:panelGroup id="accessTokens" layout="block" styleClass="panel accessTokens">
+							<ui:fragment rendered="#{accessTokenPanel.available}">
+								<div class="accessTokens__head">
+									<span class="label">Access tokens</span>
+									<colibri:helpLink topic="access-tokens" styleClass="commandLink icon-x" />
+								</div>
+								<ui:fragment rendered="#{not empty accessTokenPanel.createdKey}">
+									<div class="accessTokens__created">
+										<span>Key for "#{accessTokenPanel.createdName}". Copy it now: it is shown only once.</span>
+										<div class="accessTokens__key">
+											<input type="text" readonly="readonly" value="#{accessTokenPanel.createdKey}" id="accessTokenKey" onclick="this.select()" />
+											<p:commandButton type="button" icon="pi pi-copy" title="copy" onclick="navigator.clipboard.writeText(document.getElementById('accessTokenKey').value)" />
+										</div>
+									</div>
+								</ui:fragment>
+								<ui:repeat value="#{accessTokenPanel.tokens}" var="token">
+									<div class="accessTokens__row #{accessTokenPanel.state(token) ne 'valid' ? 'gone' : ''}">
+										<span title="colibri_pat_#{token.prefix}…">#{token.name}</span>
+										<h:outputText value="#{accessTokenPanel.state(token) eq 'valid' ? 'until' : accessTokenPanel.state(token)}" styleClass="accessTokens__state" />
+										<h:outputText value="#{token.expiresAt}" converter="instantConverter" title="expires">
+											<f:attribute name="pattern" value="dd.MM.yyyy" />
+										</h:outputText>
+										<h:outputText value="never used" rendered="#{empty token.lastUsedAt}" styleClass="accessTokens__state" />
+										<h:panelGroup rendered="#{not empty token.lastUsedAt}" title="last used">
+											<span class="accessTokens__state">used </span>
+											<h:outputText value="#{token.lastUsedAt}" converter="instantConverter">
+												<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+											</h:outputText>
+										</h:panelGroup>
+										<p:commandLink styleClass="commandLink icon-x" action="#{accessTokenPanel.revoke(token)}" process="@this" update="@form:accessTokens" rendered="#{accessTokenPanel.state(token) eq 'valid'}" title="revoke: the key stops working at once">
+											<p:confirm type="popup" message="Revoke this token? Programs using it stop working." />
+											<span class="material-symbols-outlined">close</span>
+										</p:commandLink>
+									</div>
+								</ui:repeat>
+								<div class="accessTokens__new">
+									<p:inputText value="#{accessTokenPanel.name}" placeholder="name, e.g. Calc laptop" />
+									<p:selectOneMenu value="#{accessTokenPanel.expiryDays}">
+										<f:selectItems value="#{accessTokenPanel.expiryOptions}" var="d" itemValue="#{d}" itemLabel="#{d} days" />
+									</p:selectOneMenu>
+									<p:commandButton value="create" icon="pi pi-key" action="#{accessTokenPanel.create()}" process="@parent" update="@form:accessTokens" />
+								</div>
+								<h:panelGroup layout="block" styleClass="accessTokens__connector" rendered="#{accessTokenPanel.libreOfficeConnectorAvailable}">
+									<span class="accessTokens__state">Spreadsheet connector:</span>
+									<p:commandLink ajax="false" title="the Colibri connector for LibreOffice Calc: install it with Tools → Extension Manager → Add…">
+										<span class="pi pi-download" />
+										<span>LibreOffice (fluxolap.oxt)</span>
+										<p:fileDownload value="#{accessTokenPanel.libreOfficeConnector}" />
+									</p:commandLink>
+								</h:panelGroup>
+							</ui:fragment>
+						</h:panelGroup>
+
+						<p:dataTable id="userFiles" value="#{editor.userFiles}" var="file" scrollable="true" scrollHeight="200px" widgetVar="userFiles" globalFilterOnly="true" filteredValue="#{editor.filteredUserFiles}" style="position:relative;max-height:100%;height:max-content;width:100%;max-width:100%;box-sizing:border-box;">
+							<f:facet name="header">
+								<p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('userFiles').filter())" style="width:10rem" placeholder="User Files..." />
+							</f:facet>
+							<f:facet id="footer" name="footer">
+
+								<div class="" style="display:grid;grid-gap:15px;grid-template-columns:max-content 1fr max-content;align-items: center;">
+
+									<p:commandButton value="Logout" action="#{logoutHandler.logout()}" icon="pi pi-sign-out" process="@this" update="" />
+									<span />
+									<p:fileUpload id="userFileUpload" listener="#{editor.importFile}" process="@this" update="@parent:@parent" label="upload Files" mode="simple" dropZone="@this" skinSimple="true" multiple="false" auto="true" />
+
+								</div>
+							</f:facet>
+
+
+
+							<p:column styleClass="gma-align-left link" style="max-width:200px;width:100%;text-align:left;" field="#{file.name}" sortBy="#{file.name}" filterBy="#{file.name}">
+								<f:facet name="header">
+									<h:outputText value="File" styleClass="" />
+								</f:facet>
+								<h:commandLink value="#{file.name}" action="#{userFileExport.download}" styleClass="ui-link">
+									<f:param name="fileId" value="#{file.id}" />
+								</h:commandLink>
+							</p:column>
+							<p:column styleClass="gma-align-right number" style="width:50px;text-align:right;" field="#{file.sizeString}" sortBy="#{file.size}">
+								<f:facet name="header">
+									<h:outputText value="Size" styleClass="" />
+								</f:facet>
+								<h:outputText value="#{file.sizeString}" styleClass="" />
+							</p:column>
+							<p:column styleClass="gma-align-center number" style="width:120px;text-align:center;" field="#{file.modificationDate}" sortBy="#{file.modificationDate}">
+								<f:facet name="header">
+									<h:outputText value="uploaded" styleClass="" />
+								</f:facet>
+								<h:outputText value="#{file.modificationDate}" converter="instantConverter">
+									<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+								</h:outputText>
+							</p:column>
+							<p:column styleClass="gma-align-center" style="width:20px;text-align:center;">
+								<p:commandLink styleClass="commandLink icon-x" style="display:inline-block;" type="submit" global="true" action="#{editor.deleteUserFile(file)}" process="@this" title="remove file" update="@parent:@parent">
+									<span class="material-symbols-outlined" style="">close</span>
+									<p:confirm type="popup" message="Do you want to delete #{file.name}?" />
+								</p:commandLink>
+							</p:column>
+
+						</p:dataTable>
+					</div>
+				</p:overlayPanel>
+
+				<h:panelGroup styleClass="scopePanel" layout="block" rendered="#{userSession.availableScopes.size() gt 1}">
+
+					<ui:repeat var="scope" value="#{userSession.availableScopes}">
+
+						<p:commandLink styleClass="commandLink button-x #{userSession.currentScope eq scope ? 'active' : ''}" action="#{userSession.redirectToScope(scope)}" ajax="false">
+							<span>#{scope.label.toUpperCase()}</span>
+						</p:commandLink>
+
+					</ui:repeat>
+
+				</h:panelGroup>
+
+
+			</h:panelGroup>
+
+			<p:poll id="poll" widgetVar="keepAlivePoll" interval="60" ignoreAutoUpdate="true" listener="#{taskController.getHostIP()}" global="false" process="@this" update="@this" autoStart="true" />
+
+		</h:form>
+
+	</ui:fragment>
+	<!--========================================================-->
+
+</ui:composition>
+<!--============================================================-->

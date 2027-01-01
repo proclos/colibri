@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modules xmlns="http://schemas.opensmc.proclos.com/modules"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://schemas.opensmc.proclos.com/modules ../modules.xsd">
+	<scope
+		name="etl"
+		default="true"
+		defaultModule="project"
+		adminRole="etladmin"
+		customerAdminRole="etlmanager"
+		userRole="etluser"
+		guestRole="etlobserver"
+		landingPage="/ETL/home/home.xhtml"
+	>
+		<module name="project" label="Project" navigable="true" administrable="false">
+			<submodules>
+				<module name="fetchInterval" label="Job Interval" navigable="false"
+					administrable="true">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="all">
+							</item>
+							<item name="active">
+								<default>true</default>
+								<condition>active = true</condition>
+							</item>
+							<item name="inactive">
+								<condition>active = false</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="name" mode="asc"></order>
+						<order name="label"></order>
+						<order name="description"></order>
+						<order name="creationDate"></order>
+						<order name="modificationDate"></order>
+					</sorterDefinition>
+				</module>
+
+				<module name="cellFormat" label="Number Format" navigable="false"
+					administrable="true" editor="numberFormatEditor">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="all">
+							</item>
+							<item name="active">
+								<default>true</default>
+								<condition>active = true</condition>
+							</item>
+							<item name="inactive">
+								<condition>active = false</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="creationDate"></order>
+						<order name="modificationDate"></order>
+					</sorterDefinition>
+				</module>
+				<module name="variable" label="Variable" navigable="false" administrable="true"
+					editor="variableEditor">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="all">
+							</item>
+							<item name="active">
+								<default>true</default>
+								<condition>active = true</condition>
+							</item>
+							<item name="inactive">
+								<condition>active = false</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="name" mode="asc"></order>
+						<order name="label"></order>
+						<order name="description"></order>
+						<order name="creationDate"></order>
+						<order name="modificationDate"></order>
+					</sorterDefinition>
+				</module>
+			</submodules>
+			<filterDefinition>
+				<selectonemenu name="ETL">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="yes">
+						<condition><![CDATA[id in (select p.id from Component c join c.project p where c.dType < 100 and c.type != 'Olap')]]></condition>
+					</item>
+					<item name="no">
+						<condition><![CDATA[id not in (select p.id from Component c join c.project p where c.dType < 100 and c.type != 'Olap')]]></condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="viewQuantity"></order>
+				<order name="connectionQuantity"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="connection" label="Connection" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Type" field="type">
+					<item name="all">
+						<default>true</default>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="type"></order>
+				<order name="projectName" />
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="extract" label="Extract" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Type" field="type">
+					<item name="all">
+						<default>true</default>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="type"></order>
+				<order name="projectName"></order>
+				<order name="connection"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+
+		<module name="transform" label="Transform" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Type" field="type">
+					<item name="all">
+						<default>true</default>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="type"></order>
+				<order name="projectName"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="load" label="Load" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Type" field="type">
+					<item name="all">
+						<default>true</default>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="type"></order>
+				<order name="projectName"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="job" label="Job" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Clearance">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="pending">
+						<condition>pendingClearance = true</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Type" field="type">
+					<item name="all">
+						<default>true</default>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="type"></order>
+				<order name="projectName"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="execution" label="Execution" navigable="true" administrable="false">
+			<submodules>
+				<module name="executionMessage" label="Messages" navigable="false"
+					administrable="false">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="All">
+							</item>
+							<item name="Errors">
+								<condition>intType &lt; 201</condition>
+							</item>
+							<item name="Warnings">
+								<condition>intType &lt; 301</condition>
+								<default>true</default>
+							</item>
+							<item name="Info">
+								<condition>intType &lt; 401</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="timestamp" label="Time" mode="desc"></order>
+					</sorterDefinition>
+				</module>
+				<module name="executionDetail" label="Details" navigable="false"
+					administrable="false">
+					<filterDefinition>
+						<selectonemenu name="Scope">
+							<item name="All">
+								<default>true</default>
+							</item>
+							<item name="Extracts">
+								<condition><![CDATA[scope = 'extracts']]></condition>
+							</item>
+							<item name="Transforms">
+								<condition><![CDATA[scope = 'transforms']]></condition>
+							</item>
+							<item name="Loads">
+								<condition><![CDATA[scope = 'loads']]></condition>
+							</item>
+						</selectonemenu>
+						<selectonemenu name="Type" field="type">
+							<item name="all">
+								<default>true</default>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="runtime" label="Time" mode="desc"></order>
+					</sorterDefinition>
+				</module>
+			</submodules>
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+						<default>true</default>
+					</item>
+					<item name="Active">
+						<condition>stopDate is null</condition>
+					</item>
+					<item name="Errors">
+						<condition>errors != 0</condition>
+					</item>
+					<item name="Warnings">
+						<condition>warnings != 0 or errors != 0</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>component.project.active = true or component.project.id = #{empty currentProject.project ? 'component.project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>component.project.id = #{empty currentProject.project ? 'component.project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Component">
+					<item name="All">
+					</item>
+					<item name="Job">
+						<default>true</default>
+						<condition>component.dType = 5</condition>
+					</item>
+					<item name="Service">
+						<condition>component.dType = 5 and component.isService = true</condition>
+					</item>
+					<item name="Load">
+						<condition>component.dType = 4</condition>
+					</item>
+					<item name="Source">
+						<condition>component.dType = 2 or component.dType = 3</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="startDate" mode="desc"></order>
+				<order name="stopDate"></order>
+				<order name="status"></order>
+				<order name="modificationDate"></order>
+				<order name="creationDate"></order>
+				<order name="name"></order>
+			</sorterDefinition>
+		</module>
+		<module name="store" label="Store" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="All">
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>active = true and project.active = true</condition>
+					</item>
+					<item name="Inactive">
+						<condition>active = false or project.active = false</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Project">
+					<item name="All">
+						<condition>project.active = true or project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+					<item name="Active">
+						<default>true</default>
+						<condition>project.id = #{empty currentProject.project ? 'project.id' : currentProject.project.id}</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+		</module>
+
+		<module name="account" label="User" navigable="false" administrable="false">
+			<submodules>
+				<module name="role" label="User Roles" navigable="false" administrable="false">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="all">
+							</item>
+							<item name="active">
+								<default>true</default>
+								<condition>active = true</condition>
+							</item>
+							<item name="inactive">
+								<condition>active = false</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="name" mode="asc"></order>
+						<order name="label"></order>
+						<order name="description"></order>
+						<order name="scope"></order>
+						<order name="creationDate"></order>
+						<order name="creator"></order>
+						<order name="creatorName"></order>
+						<order name="modificationDate"></order>
+						<order name="modificator"></order>
+						<order name="modificatorName"></order>
+						<order name="id"></order>
+					</sorterDefinition>
+				</module>
+				<module name="group" label="User Groups" navigable="false" administrable="false">
+					<filterDefinition>
+						<selectonemenu name="Status">
+							<item name="all">
+							</item>
+							<item name="active">
+								<default>true</default>
+								<condition>active = true</condition>
+							</item>
+							<item name="inactive">
+								<condition>active = false</condition>
+							</item>
+						</selectonemenu>
+					</filterDefinition>
+					<sorterDefinition>
+						<order name="name" mode="asc"></order>
+						<order name="label"></order>
+						<order name="description"></order>
+						<order name="creationDate"></order>
+						<order name="creator"></order>
+						<order name="creatorName"></order>
+						<order name="modificationDate"></order>
+						<order name="modificator"></order>
+						<order name="modificatorName"></order>
+						<order name="id"></order>
+					</sorterDefinition>
+				</module>
+			</submodules>
+			<filterDefinition>
+				<selectonemenu name="Status">
+					<item name="all">
+					</item>
+					<item name="active">
+						<default>true</default>
+						<condition>active = true</condition>
+					</item>
+					<item name="inactive">
+						<condition>active = false</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="username" mode="asc"></order>
+				<order name="completeName"></order>
+				<order name="title"></order>
+				<order name="firstname"></order>
+				<order name="lastname"></order>
+				<order name="email"></order>
+				<order name="jobtitle"></order>
+				<order name="creationDate"></order>
+				<order name="modificationDate"></order>
+				<order name="id"></order>
+				<order name="groupQuantity"></order>
+				<order name="roleQuantity"></order>
+			</sorterDefinition>
+		</module>
+
+	</scope>
+</modules>

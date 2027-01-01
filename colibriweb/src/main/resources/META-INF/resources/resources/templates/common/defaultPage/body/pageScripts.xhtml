@@ -1,0 +1,52 @@
+<!-- Enter-key guard and the DataTable row-click patch. Shared by the default page (commonBody.xhtml) and the portal theme shells. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+		<script type="text/javascript">
+			$(document).on("keydown", "input", function (event) {
+				if (event.key == "Enter") {
+					event.preventDefault();
+				}
+			});
+
+			if (PrimeFaces.widget.DataTable) {
+				PrimeFaces.widget.DataTable.prototype.bindRowEvents = function () {
+					var $this = this,
+						hasDoubleClickBehavior = this.hasBehavior('rowDblselect');
+
+					this.bindRowHover(this.rowSelector);
+
+					this.tbody.off('click.dataTable mousedown.dataTable', this.rowSelector).on('mousedown.dataTable', this.rowSelector, null, function (e) {
+						$this.mousedownOnRow = true;
+					})
+						.on('click.dataTable', this.rowSelector, null, function (e) {
+							if (hasDoubleClickBehavior) {
+								// GitHub #2061 must delay to see if double click so we do not fire 2 row clicks and a dlbclick
+								$this.doubleClick = this; // store current row clicked
+								clearInterval($this.clickTimer);
+								$this.clickTimer = setInterval(function () {
+									if ($this.doubleClick) {
+										$this.onRowClick(e, $this.doubleClick);
+										$this.mousedownOnRow = false;
+										$this.doubleClick = null;
+									}
+									clearInterval($this.clickTimer);
+								}, 200);
+							} else {
+								$this.onRowClick(e, this);
+								$this.mousedownOnRow = false;
+							}
+						});
+
+					//double click
+					if (hasDoubleClickBehavior) {
+						this.tbody.off('dblclick.dataTable', this.rowSelector).on('dblclick.dataTable', this.rowSelector, null, function (e) {
+							$this.doubleClick = null;
+							$this.onRowClick(e, this, true);
+							$this.onRowDblclick(e, $(this));
+						});
+					};
+
+					this.bindSelectionKeyEvents();
+				};
+			}
+		</script>
+</ui:composition>

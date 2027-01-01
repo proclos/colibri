@@ -1,0 +1,22 @@
+<!-- "Undo last save" and "Redo" beside an editor's Save (EditorUndo). Param: editor. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html">
+	<ui:param name="undoState" value="#{editorUndo.of(editor.instance)}" />
+	<h:panelGroup styleClass="editorUndo #{editor.hasUnsavedChanges() ? 'unsaved' : ''}" rendered="#{undoBar.available and editor.managed}">
+		<ui:fragment rendered="#{not empty undoState.redoId}">
+			<button type="button" class="editorUndo__button" title="#{undoState.redoTitle}" aria-label="#{undoState.redoTitle}" onclick="undoBar.run(this, #{undoState.redoId}, true);">
+				<span class="material-symbols-outlined" aria-hidden="true">redo</span>
+			</button>
+		</ui:fragment>
+		<ui:fragment rendered="#{undoState.undoable}">
+			<button type="button" class="editorUndo__button" title="#{undoState.undoTitle}" aria-label="#{undoState.undoTitle}" data-question="#{undoState.undoQuestion}" onclick="undoBar.run(this, #{undoState.undoId}, false);">
+				<span class="material-symbols-outlined" aria-hidden="true">undo</span>
+			</button>
+		</ui:fragment>
+		<ui:fragment rendered="#{not undoState.undoable}">
+			<!-- aria-disabled, not disabled: the title with the reason still shows -->
+			<button type="button" class="editorUndo__button disabled" aria-disabled="true" title="#{undoState.undoTitle}" aria-label="#{undoState.undoTitle}">
+				<span class="material-symbols-outlined" aria-hidden="true">undo</span>
+			</button>
+		</ui:fragment>
+	</h:panelGroup>
+</ui:composition>

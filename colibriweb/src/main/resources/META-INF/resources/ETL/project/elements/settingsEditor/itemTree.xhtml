@@ -1,0 +1,80 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<div style="display:grid;grid-gap:5px;grid-template-columns:max-content 1fr max-content;align-items:center;" class="subheader">
+		<h:outputText styleClass="headline" value="#{headline}" />
+		<span />
+		<p:commandLink global="true" styleClass="commandLink button-x" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;padding-right:10px" actionListener="#{editComponent.create()}" update="root" process="@this" disabled="#{not editComponent.canCreateNewItem()}" rendered="#{not empty editComponent}">
+			<span class="gma-icon material-symbols-outlined">new_window</span>
+			<span>#{label}</span>
+		</p:commandLink>
+	</div>
+	<p:outputPanel id="root" mode="native" styleClass="componentTree">
+		<o:tree value="#{editComponent.itemTree}" var="data" varNode="node" rendered="#{rendered}" style="width:100%;height:fit-content;max-height:100%;" styleClass="editorTree compactLeaves">
+			<o:treeNode>
+				<o:treeNodeItem>
+					<ui:fragment rendered="#{data.type eq 'default'}">
+						<p:outputPanel id="itemNode" style="display:grid;grid-gap:0px;grid-template-columns:1fr max-content;align-items:center;width:100%">
+							<div style="padding-top:5px;grid-gap:5px;display:grid;grid-template-columns:max-content 1fr;align-items:center;">
+								<p:commandLink styleClass="commandLink icon-x" process="@this" update="root" rendered="#{not data.expanded}" action="#{data.setExpanded(true)}" global="false">
+									<span class="material-symbols-outlined">add_box</span>
+								</p:commandLink>
+								<p:commandLink styleClass="commandLink icon-x" process="@this" update="root" rendered="#{data.expanded}" action="#{data.setExpanded(false)}" global="false">
+									<span class="material-symbols-outlined">indeterminate_check_box</span>
+								</p:commandLink>
+								<p:outputLabel for="@parent" value="#{label} #{data.item.description}" onclick="$(this).prev().click();">
+								</p:outputLabel>
+							</div>
+
+							<div style="display:grid;grid-gap:0px;grid-template-columns:max-content;align-items:center;">
+
+								<p:commandLink immediate="true" global="false" title="delete" action="#{editComponent.delete(data.item)}" process="@this" update="root" disabled="#{not editComponent.canDeleteItem()}" styleClass="commandLink icon-x" style="padding-right:10px">
+									<span class="material-symbols-outlined">delete</span>
+								</p:commandLink>
+							</div>
+
+							<ui:fragment rendered="#{data.expanded}">
+								<div style="grid-column:1/-1;">
+									<o:treeInsertChildren />
+								</div>
+							</ui:fragment>
+							<p:draggable for="itemNode" opacity="0.5" revert="true" snap="true" snapMode="both" snapTolerance="21" axis="y" containment="parent" scope="variable-editor-item" />
+							<p:droppable for="itemNode" revert="true" scope="variable-editor-item" activeStyleClass="activeDrop" tolerance="pointer">
+								<p:ajax listener="#{editComponent.onItemDrop}" update="root" />
+							</p:droppable>
+						</p:outputPanel>
+					</ui:fragment>
+
+					<ui:fragment rendered="#{data.type eq 'editor'}">
+
+						<div style="box-sizing:border-box;border:none;padding:5px;display:grid;grid-gap:5px 20px;grid-template-columns:max-content 1fr max-content 1fr;align-items:center;back" class="group1">
+
+							<span class="label">Name*</span>
+							<p:inputText value="#{data.item.selection.name}" placeholder="enter name.." styleClass="gma-input input" required="true" style="width:100%;">
+								<p:ajax process="@this" update="@parent:@parent" global="false" />
+							</p:inputText>
+
+							<span class="label" style="">comment</span>
+							<p:inputText value="#{data.item.selection.comment}" styleClass="gma-input input" placeholder="enter comment.." required="false" readonly="false" style="width:100%">
+								<p:ajax process="@this" global="false" />
+							</p:inputText>
+
+							<span class="label">Value</span>
+							<p:inputText required="false" placeholder="enter value.." value="#{data.item.selection.value}" styleClass="gma-input input" style="width:100%;grid-column:2/-1;">
+								<p:ajax process="@this" update="@parent:@parent" global="false" />
+							</p:inputText>
+
+						</div>
+
+					</ui:fragment>
+
+					<ui:fragment rendered="#{data.type eq 'noItems'}">
+						<h:outputText value="no #{label} found.." styleClass="" style="grid-column:1/-1;opacity:0.6;" />
+					</ui:fragment>
+				</o:treeNodeItem>
+			</o:treeNode>
+		</o:tree>
+	</p:outputPanel>
+
+
+</ui:composition>

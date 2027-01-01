@@ -1,0 +1,25 @@
+<!-- The bar after a save or delete with Undo, and after an undo with Redo (UndoBar, component.js undoBar). Empty for users who may not manage. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<h:form id="undoForm">
+		<p:remoteCommand name="undoBarRun" action="#{undoBar.run()}" process="@this" update="@this" />
+		<p:remoteCommand name="undoBarClose" action="#{undoBar.close()}" process="@this" update="@none" global="false" ignoreAutoUpdate="true" />
+	</h:form>
+	<!-- the region stays when its content is replaced: a screen reader then reads the new text -->
+	<div role="status" class="undoBarRegion">
+		<h:panelGroup id="undoBar">
+			<p:autoUpdate />
+			<ui:fragment rendered="#{undoBar.visible}">
+				<div class="undoBar" data-remaining="#{undoBar.remaining}" data-at="#{undoBar.at}">
+					<span class="undoBar__text">#{undoBar.text}</span>
+					<ui:fragment rendered="#{not empty undoBar.change}">
+						<button type="button" class="undoBar__action" onclick="undoBar.run(this, #{undoBar.change}, #{undoBar.redo});">#{undoBar.redo ? 'Redo' : 'Undo'}</button>
+					</ui:fragment>
+					<button type="button" class="undoBar__close" aria-label="Close" onclick="undoBar.close();">
+						<span class="material-symbols-outlined" aria-hidden="true">close</span>
+					</button>
+				</div>
+				<script>undoBar.show();</script>
+			</ui:fragment>
+		</h:panelGroup>
+	</div>
+</ui:composition>

@@ -1,0 +1,1910 @@
+.ETL {
+  --padding: 0px;
+  --animation-speed: 0.3s;
+  --border-width: 0px;
+  --scope-color-bg: #ef9a0022;
+  --scope-color-light: #ef9a00aa;
+  --scope-color: #cf6a00;
+  --scope-color-dark: #b55e00;
+  --scope-textcolor: #555;
+  --scope-bg-gray: #f4f4f4;
+  --border-color: var(--scope-bg-gray);
+  --border-radius: 0px;
+  --grid-gap: 0px;
+  --border-style: solid;
+  --resize-bar-size: 10px;
+  --background: white;
+  --icon-font-size: 24px;
+  --connection-color: #ccebf9;
+  --extract-color: #abef66;
+  --transform-color: #d6ff97;
+  --load-color: #ffdc66;
+  --job-color: #fff57f;
+  --project-color: #ffb466;
+  --primary-color: var(--scope-color);
+}
+
+.KJUB {
+  --padding: 0px;
+  --animation-speed: 0.3s;
+  --border-width: 0px;
+  --scope-color-bg: #ef9a0022;
+  --scope-color: #1118af;
+  --scope-color-light: #2440c4; /* close to the base colour, but opaque and less violet than its 75% (portal.css: lighter) */
+  --scope-color-dark: #1118af;
+  --scope-textcolor: #555;
+  --scope-bg-gray: #f4f4f4;
+  --border-color: var(--scope-bg-gray);
+  --border-radius: 0px;
+  --grid-gap: 0px;
+  --border-style: solid;
+  --resize-bar-size: 10px;
+  --background: white;
+  --icon-font-size: 24px;
+  --row-color: #ccebf9;
+  --column-color: #abef66;
+  --filter-color: #fff57f;
+  --primary-color: var(--scope-color-light);
+}
+
+.ui-growl.ui-widget {
+  top: 95px;
+}
+
+.ui-growl-title {
+  color: black;
+}
+
+.ui-growl-message p {
+  color: black;
+  background: green;
+}
+
+.ui-widget-overlay {
+  background: none;
+}
+
+.ajaxPopUp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: none;
+}
+
+.ajaxPopUp:not(.ajax-show) {
+  background: transparent !important;
+}
+
+.ajaxPopUp .ajaxModal {
+  grid-area: 1/1/-1/-1;
+  background: rgba(0, 0, 0, 0.0);
+  transition: background 0.3s
+}
+
+.ajaxPopUp.ajax-show .ajaxModal {
+  /*background: rgba(0,0,0,0.2);*/
+}
+
+.ajaxPopUp .ajaxContent {
+  grid-area: 2 / 2 / 3 / 3;
+  width: 100px;
+  height: 75px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: max-content 1fr;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: white;
+  border-radius: 10px;
+  border-color: var(--scope-color);
+  border-width: 1px;
+  border-style: solid;
+  padding: 5px;
+}
+
+.ajaxPopUp.ajax-show {
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  grid-template-rows: 1fr max-content 1fr;
+}
+
+.align-items-center {
+  align-items: center !important;
+}
+
+.justify-content-between {
+  justify-content: space-between !important;
+}
+
+.flex {
+  display: flex !important;
+}
+
+.ellipsis {
+  display: inline-block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.icon-txt {
+  color: var(--icon-color);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+}
+
+.icon-txt::after {
+  content: var(--materialSymbole);
+}
+
+
+.headline,
+.label,
+.value,
+.link,
+.gma-text,
+.gma-text.ui-widget,
+.commandLink.button-x>* {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  font-size: var(--font-size);
+  font-style: var(--font-style);
+  font-weight: var(--font-weight);
+  text-decoration: var(--text-decoration);
+}
+
+.commandLink.icon-x>*,
+.commandLink.button-x>.gma-icon {
+  color: var(--icon-color);
+  font-size: var(--icon-font-size);
+  font-style: normal;
+  font-weight: var(--icon-font-weight);
+  text-decoration: none;
+}
+
+.commandLink.icon-x.favorite>* {
+  color: goldenrod;
+}
+
+.commandLink.button-x.active>* {
+  color: var(--text-color-active);
+  text-decoration: var(--text-decoration);
+  border-color: var(--border-color-active);
+}
+
+.divider {
+  margin-bottom: 10px;
+  border-top: solid;
+  border-width: 1px;
+  width: 98%;
+  border-color: #eee;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.cockpit .userLogo.ETL {
+  background: url(/resources/design/img/logos/colibri_124x117.png);
+  height: 117px;
+  z-index: 2;
+  left: 0px;
+  top: 0px;
+  transform: scale(0.75);
+  transform-origin: 0px 0px;
+  width: 124px;
+  margin-left: -10px;
+  margin-top: -15px;
+  padding: 0;
+  position: absolute;
+}
+
+.cockpit .userLogo.KJUB {
+  background: url(/resources/design/img/logos/kjubasic_62x64.png);
+  height: 64px;
+  z-index: 2;
+  left: 20px;
+  transform-origin: 0px 0px;
+  width: 62px;
+  top: 10px;
+  margin-left: -15px;
+  margin-top: -25px;
+  padding: 0;
+  position: absolute;
+}
+
+.activeProject {
+  position: absolute;
+  left: 110px;
+  top: 20px;
+  min-height: revert;
+}
+
+.activeProject .link {
+  font-style: normal;
+  font-family: RobotoCondensed;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: 400;
+  color: var(--scope-color);
+}
+
+.activeProject .icon-x {
+  --icon-color: var(--scope-textcolor);
+  --icon-font-size: 15px;
+  --icon-color-hover: var(--scope-color);
+  --icon-font-weight: 400;
+  grid-gap: 5px;
+  display: grid;
+}
+
+.ui-link:hover {
+  color: var(--scope-color);
+  text-decoration: underline
+}
+
+.tabsPanel .tabs {
+  font-style: normal;
+  font-family: RobotoCondensed;
+  font-weight: 400;
+  margin: 0px 5px;
+  color: var(--scope-textcolor);
+  padding: 5px 10px;
+  font-size: 18px;
+  grid-gap: 10px;
+  display: grid;
+}
+
+.tabsPanel .tabs.active {
+  color: var(--scope-color);
+  --font-style: normal;
+  --font-family: RobotoCondensed;
+  --font-weight: 400;
+  --border-width: 0px;
+  margin: 0px 5px;
+  --background: white;
+  --font-size: 18px;
+  --text-color: #cf6a00;
+  --padding: 0px 5px;
+  --background-hover: white;
+  --text-color-hover: #cf6a00;
+  --border-style: solid;
+}
+
+.cockpit .menu .tabsPanel .tabs {
+  font-size: 20px;
+}
+
+.cockpit .userInfo .scopePanel {
+  --padding: 0px;
+  --background: transparent;
+  --border-width: 0px;
+  --border-style: solid;
+  --grid-gap: 5px;
+  /* one column per scope link (formerly an inline style with repeat(<scope count>, max-content)) */
+  height: 100%;
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+}
+
+.cockpit .userInfo .scopePanel .button-x {
+  --text-color-active: var(--scope-color);
+  --icon-color-hover: transparent;
+  --text-color-hover: #888;
+  --background-active-hover: transparent;
+  --text-decoration: none;
+  text-align: center;
+  --font-family: Roboto;
+  --icon-color: transparent;
+  --font-style: normal;
+  --font-weight: 400;
+  --text-color: var(--scope-textcolor);
+  --font-size: 18px;
+  --padding: 0px;
+}
+
+.moduleList,
+.previewTable {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hidden column via custom column toggler — applied to both th and td. */
+.col-hidden {
+  display: none !important;
+}
+
+/* Keep column minimum widths consistent across browsers for the preview table. */
+.previewTable .ui-datatable-scrollable-header-box>table,
+.previewTable .ui-datatable-scrollable-body>table,
+.previewTable .ui-datatable-scrollable-header-table,
+.previewTable .ui-datatable-scrollable-body-table {
+  table-layout: auto;
+  width: max-content;
+  min-width: 100%;
+}
+
+.previewTable .defaultColumns {
+  text-align: left;
+  min-width: 120px !important;
+}
+
+.previewTable .number {
+  text-align: right;
+  min-width: 120px !important;
+}
+
+
+
+.moduleList .cockpit .icon-txt {
+  --icon-color: var(--scope-textcolor);
+  --font-size: 20px;
+  --font-weight: 400;
+}
+
+
+.moduleList .cockpit .filterPanel {
+  --grid-gap: 10px;
+  --grid-gap-filter: 5px;
+}
+
+.moduleList .cockpit .filterPanel .label {
+  color: var(--scope-textcolor);
+}
+
+.header .headline {
+  --font-style: normal;
+  --font-family: RobotoCondensed;
+  --font-weight: 400;
+  --text-color: var(--scope-color);
+  --font-size: 18px;
+  width: max-content;
+}
+
+.subheader .headline {
+  --font-style: normal;
+  --font-family: RobotoCondensed;
+  --font-weight: 400;
+  --text-color: var(--text-color);
+  --font-size: 16px;
+}
+
+/*.userData*/
+.userEditor,
+.myAccountEditor .userData {
+  --grid-gap: 5px 15px;
+  padding: 0px 5px 10px 5px;
+}
+
+/*.input*/
+.myAccountEditor .userData .input {
+  text-align: left;
+  margin-top: 0px;
+  min-width: 200px;
+  padding: 2px 0px 2px 10px;
+}
+
+/* the account panel's access tokens (userinfo.xhtml, AccessTokenPanel) */
+.myAccountEditor .accessTokens {
+  display: grid;
+  gap: 6px;
+  padding: 0px 5px 10px 5px;
+}
+
+.myAccountEditor .accessTokens__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.myAccountEditor .accessTokens__row {
+  display: grid;
+  grid-template-columns: 1fr max-content max-content max-content 20px;
+  gap: 8px;
+  align-items: center;
+}
+
+.myAccountEditor .accessTokens__row > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myAccountEditor .accessTokens__row.gone {
+  color: #999;
+}
+
+/* the bar after a save or delete with Undo (undoBar.xhtml, component.js undoBar) */
+.undoBar {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: min(700px, calc(100vw - 40px));
+  font-family: var(--font-family, Roboto, sans-serif);
+  padding: 10px 10px 10px 18px;
+  border-radius: 6px;
+  background-color: #333;
+  color: #fff;
+  box-shadow: 0px 3px 12px #0006;
+}
+
+.undoBar__text {
+  overflow-wrap: anywhere;
+}
+
+.undoBar button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.undoBar .undoBar__action {
+  font-weight: bold;
+  color: #ffd180;
+}
+
+.undoBar .undoBar__close {
+  display: flex;
+}
+
+.undoBar button:hover,
+.undoBar button:focus-visible {
+  background-color: #fff3;
+}
+
+/* what the question of undoBar.run points at */
+.undoBarQuestion {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* undo and redo beside an editor's Save (editorUndo.xhtml) */
+.editorUndo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.editorUndo__button {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  color: var(--scope-textcolor);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.editorUndo__button:hover {
+  color: var(--scope-color);
+}
+
+.editorUndo__button.disabled {
+  opacity: 0.35;
+  cursor: default;
+  color: var(--scope-textcolor);
+}
+
+/* the user's recent changes in the page header (recentChanges.xhtml) */
+.recentChanges__content {
+  width: min(760px, calc(100vw - 60px));
+  padding: 5px 10px 10px 10px;
+  text-align: left;
+}
+
+.recentChanges__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recentChanges__head .headline {
+  margin-right: auto;
+}
+
+.recentChanges__rows {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.recentChanges__none {
+  padding: 15px 0px;
+  color: #666;
+}
+
+.recentChanges__day {
+  margin-top: 10px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: bold;
+}
+
+.recentChanges__row {
+  display: grid;
+  grid-template-columns: 45px 1fr 110px max-content 60px;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 0px;
+}
+
+.recentChanges__row.undone .recentChanges__what {
+  color: #666;
+  text-decoration: line-through;
+}
+
+.recentChanges__time,
+.recentChanges__type,
+.recentChanges__action {
+  color: #666;
+}
+
+.recentChanges__what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recentChanges__mark {
+  margin-left: 6px;
+  padding: 0px 5px;
+  border-radius: 3px;
+  background-color: var(--scope-color-bg);
+  color: var(--scope-color);
+  font-size: 0.8rem;
+}
+
+.recentChanges__link {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--scope-color);
+  cursor: pointer;
+  text-align: left;
+  padding: 0px;
+}
+
+.recentChanges__link:hover {
+  text-decoration: underline;
+}
+
+/* the reason why a change cannot be undone, in a line of its own */
+.recentChanges__problem {
+  grid-column: 2 / -1;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.recentChanges__comparison {
+  margin: 4px 0px 10px 55px;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
+
+.recentChanges__object {
+  font-weight: bold;
+}
+
+.recentChanges__comparison table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.recentChanges__comparison th,
+.recentChanges__comparison td {
+  text-align: left;
+  vertical-align: top;
+  padding: 2px 8px 2px 0px;
+  overflow-wrap: anywhere;
+}
+
+.recentChanges__diff {
+  max-height: 300px;
+  overflow: auto;
+  font-family: monospace;
+  font-size: 0.75rem;
+  white-space: pre;
+}
+
+.recentChanges__diff .added {
+  background-color: #dff5dd;
+}
+
+.recentChanges__diff .removed {
+  background-color: #fbe0de;
+}
+
+/* the administration's list of every user's tokens (accessTokenAdmin.xhtml): revoked and expired ones grey */
+.accessTokenAdmin tr.gone {
+  color: #999;
+}
+
+.myAccountEditor .accessTokens__state {
+  color: #888;
+}
+
+.myAccountEditor .accessTokens__new {
+  display: grid;
+  grid-template-columns: 1fr max-content max-content;
+  gap: 6px;
+  align-items: center;
+}
+
+.myAccountEditor .accessTokens__created {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--scope-color);
+}
+
+.myAccountEditor .accessTokens__key {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 4px;
+}
+
+.myAccountEditor .accessTokens__key input {
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.myAccountEditor .accessTokens__connector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.myAccountEditor .accessTokens__connector a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ajaxContent .pi.loading-icon {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--scope-color);
+}
+
+.ui-confirm-dialog {
+  background-color: white;
+}
+
+.panel.rightPanel {
+  width: 400px;
+  margin-left: 10px;
+}
+
+.ETL .administration .panel.rightPanel {
+  margin-top: 22px;
+}
+
+
+
+.panel.rightPanel .headline {
+  font-style: normal;
+  font-family: RobotoCondensed;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--scope-color);
+  padding-bottom: 10px;
+}
+
+.panel.rightPanel .headline.group {
+  padding-top: 10px;
+}
+
+.noheader thead {
+  display: none;
+}
+
+.ui-datatable-data .commandLink.icon-x {
+  --icon-font-size: 14px;
+}
+
+.panel .commandLink.button-x {
+  --grid-gap: 5px;
+  --icon-font-size: 20px;
+  --icon-font-weight: 400;
+  --border-radius: 5px;
+  --border-width: 1px;
+  --font-family: RobotoCondensed;
+  --border-color: var(--scope-textcolor);
+  --border-color-active: var(--scope-color);
+  --font-size: 13px;
+  --text-decoration: none;
+  --background: transparent;
+  --background-active: transparent;
+  --icon-color-hover: var(--scope-color);
+  --text-color-hover: var(--scope-color);
+  --border-style: solid;
+  --font-style: normal;
+  --font-weight: 400;
+  --padding: 1px 5px;
+  --background-hover: transparent;
+  --icon-color-active: var(--scope-color);
+  --text-color-active: var(--scope-color-dark);
+  background: var(--background);
+  border-color: var(--border-color);
+  border-width: var(--border-width);
+  border-style: var(--border-style);
+  border-radius: var(--border-radius);
+  padding: var(--padding);
+  box-sizing: border-box;
+  text-decoration: var(--text-decoration);
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.panelHeader {
+  --font-size: 0.8rem;
+  --grid-gap: 10px;
+}
+
+body .compactLeaves .ui-treenode-leaf-icon {
+  width: 0px;
+}
+
+/* ETL Editor Panels */
+.settingsPanel {
+  --grid-gap: 2px 20px;
+  --padding: 0px 10px 10px 10px;
+}
+
+.ui-panel.settingsPanel {
+  overflow: hidden;
+  border: 1px solid var(--scope-bg-gray);
+  border-radius: 5px;
+}
+
+.settingsPanel .ui-tree-filter-container {
+  width: 95%;
+}
+
+.previewPanel {
+  --grid-gap: 2px 10px;
+  --padding: 0px 10px 0px 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* the content of a dynamic element (View dimension editor, "Show Content"), laid over the selection table */
+.inspectOverlay.open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--background, white);
+}
+
+.inspectOverlay .inspectHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 8px;
+}
+
+.inspectOverlay .inspectHeader .ui-divider {
+  min-width: 0;
+}
+
+.inspectOverlay .inspectHeader .ui-divider-content {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.inspectOverlay .inspectHeader .ui-tag {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* the move icons between Available and Selected, while a dynamic element's content covers Selected */
+.inspectHidden {
+  visibility: hidden;
+}
+
+/* the help icon of a panel (colibri:helpLink): a plain link to the help site */
+a.helpLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* a page's help icon in the top right corner of its content, without taking a row of its own */
+.helpCorner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+}
+
+/* hover in the colour of help, not the title bar icons' red (which signals closing or discarding) */
+a.helpLink:hover > * {
+  color: var(--help-color, #0f8b8d);
+}
+
+body .ui-panel .ui-panel-titlebar a.helpLink.ui-panel-titlebar-icon:hover {
+  background: var(--help-color, #0f8b8d);
+  color: white;
+}
+
+body .ui-panel .ui-panel-titlebar a.helpLink.ui-panel-titlebar-icon:hover > * {
+  color: white;
+}
+
+.commandLink.icon-x.big {
+  --icon-color: var(--scope-color);
+  --icon-color-hover: var(--scope-color);
+  --icon-font-size: 60px;
+  --icon-font-weight: 400;
+}
+
+.detailNode .ui-treenode-content.ui-tree-selectable.ui-state-hover {
+  background-color: transparent !important;
+}
+
+.compact tr {
+  line-height: 14px;
+}
+
+body .ui-datatable.compact tr>td {
+  padding: 1px;
+}
+
+/* The page grid of the default page (commonBody.xhtml): left, center, right. */
+.colibri_image {
+  padding: 5px 5px 5px 5px;
+}
+
+@media (max-width: 1920px) {
+  .colibri_image {
+    display: none !important;
+  }
+
+  .colibri_right {
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 2320px) {
+  .colibri_right {
+    min-width: 420px !important;
+  }
+}
+
+.colibri_container {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 1fr;
+  grid-template-areas: 'left center right';
+  width: 100%;
+  grid-gap: 10px;
+}
+
+.colibri_container>* {
+  min-width: 0;
+}
+
+/* Scoped to the default page's grid: a portal theme's page uses colibri_left/colibri_center on its own layout
+   (for example a flex column of its own), which the 1fr row pushed down below an empty first row. */
+:where(.colibri_container)>.colibri_left {
+  max-width: 400px;
+}
+
+:where(.colibri_container)>.colibri_center {
+  min-height: 300px;
+  overflow: auto;
+  min-width: min-content;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+
+.colibri_container.fixed {
+  grid-template-columns: auto auto 1fr;
+}
+
+.centralEditor {
+  height: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.fixed .centralEditor {
+  width: 1000px;
+}
+
+/* Fluid panel pages (panelMode "fixed fluid"): while the center and the right column both show a panel (centerOpen,
+   rightOpen, component.js), the central editor takes the width the right panel leaves instead of 1000px, and the
+   right panel gives up its fixed minimum. Each page sets the split through custom properties below. */
+.colibri_container.fixed.fluid.centerOpen.rightOpen {
+  grid-template-columns: auto minmax(var(--fluid-center-min, 560px), var(--fluid-center-max, 1fr)) var(--fluid-right, minmax(480px, 560px));
+}
+
+.colibri_container.fixed.fluid.centerOpen.rightOpen>.colibri_center {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.colibri_container.fixed.fluid.centerOpen.rightOpen>.colibri_center .centralEditor {
+  width: auto;
+}
+
+.colibri_container.fixed.fluid.centerOpen.rightOpen>.colibri_right .rightEditor {
+  min-width: 0;
+}
+
+/* KJUB project: the connection editor keeps the 1000px it has alone (less only when the space runs short), and the right
+   panel (dimension, dynamics, access, attributes: wide tables) takes the rest. With the default 1fr the connection
+   editor took all the width of a large screen and the right panel stayed at 560px. */
+.projectPage .colibri_container.fixed.fluid {
+  --fluid-center-max: 1000px;
+  --fluid-right: minmax(560px, 1fr);
+}
+
+/* ETL editors: the settings editor and the flow graph or data preview share the width, about 55:45 */
+.colibri_container.fixed.fluid.ETL {
+  --fluid-center-max: 1.25fr;
+  --fluid-right: minmax(380px, 1fr);
+}
+
+/* View editor: the dimension editor and the View settings in the center are 660px wide (less, and the buttons slide
+   under the table), and the column is exactly that wide: a wider one left a gap before the View's table, which gets
+   all the rest. Only the drill-through panel, without a width of its own, shares the width 0.8 : 1 with the table. */
+.viewPage .colibri_container.fixed.fluid {
+  --fluid-center-min: 660px;
+  --fluid-center-max: var(--fluid-center-min);
+  --fluid-right: minmax(280px, 1fr);
+}
+
+/* drillOpen: the drill-through panel is visible (component.js, watchPanelColumns) */
+.viewPage .colibri_container.fixed.fluid.drillOpen {
+  --fluid-center-max: 0.8fr;
+}
+
+/* View editor with a dynamic element or attribute editor on the right (rightDetailOpen, component.js): that editor
+   takes the right column's width instead of 1000px, and the dimension editor keeps its minimum */
+.viewPage .colibri_container.fixed.fluid.rightDetailOpen {
+  --fluid-center-max: var(--fluid-center-min);
+}
+
+.colibri_container.fixed.fluid.rightDetailOpen>.colibri_right .detailEditor {
+  width: auto;
+}
+
+.centerColumnToggle {
+  display: none;
+}
+
+/* Below 2000px the detail editor would get less than about 900px next to the dimension editor (the dynamic element
+   editor's three lists then overlap): the dimension editor
+   collapses to a strip with its name, help, close and a toggle that brings it back (centerPinned) as a drawer
+   over the detail editor (dimensionEdit.xhtml). */
+@media (max-width: 1999px) {
+  .viewPage .colibri_container.fixed.fluid.centerOpen.rightDetailOpen {
+    grid-template-columns: auto 52px minmax(0, 1fr);
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen .centerColumnToggle {
+    display: grid;
+    align-items: center;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen .centerColumnToggle .material-symbols-outlined {
+    font-size: 28px;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerColumnToggle .collapse,
+  .viewPage .colibri_container.centerOpen.rightDetailOpen.centerPinned .centerColumnToggle .expand {
+    display: none;
+  }
+
+  /* collapsed: the strip */
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .dimensionEdit {
+    width: auto !important;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .dimensionEdit>.ui-panel-content,
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .dimensionEdit .areaTabs {
+    display: none !important;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .dimensionEdit .ui-panel-titlebar {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerHeader>.panel {
+    grid-auto-flow: row !important;
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerHeader .headerIcons {
+    grid-template-columns: max-content !important;
+    gap: 24px;
+  }
+
+  /* sync and save-and-close stay in the full header only */
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerHeader .notInStrip {
+    display: none !important;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen:not(.centerPinned) .centerHeader .dimensionName {
+    writing-mode: vertical-rl;
+    width: auto !important;
+    max-height: 40vh;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* brought back: over the detail editor instead of squeezing it */
+  /* (commonBody.xhtml gives the column z-index:1 inline) */
+  .viewPage .colibri_container.centerOpen.rightDetailOpen.centerPinned>.colibri_center {
+    overflow: visible;
+    position: relative;
+    z-index: 3 !important;
+  }
+
+  .viewPage .colibri_container.centerOpen.rightDetailOpen.centerPinned .dimensionEdit {
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* the Timespan dynamic element (dynamicPanel/timespanPanel.xhtml): From and To take at most 330px each and shrink
+   with the panel; their day cells (36px plus 4px padding, a 326px calendar) shrink with the column */
+.timespanPanel {
+  grid-template-columns: repeat(2, minmax(0, 330px));
+}
+
+.timespanPanel>.calendarColumn {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.timespanPanel>.calendarColumn .ui-datepicker-inline {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body .timespanPanel>.calendarColumn .ui-datepicker table td {
+  padding: clamp(1px, calc(((100cqw - 18px) / 7 - 36px) / 2), 4px);
+}
+
+/* Years, Months, Days, Dynamic: one line, spread over the column */
+.timespanPanel>.calendarColumn .layout-line-direction {
+  display: flex !important;
+  justify-content: space-between;
+  padding-right: 6px !important;
+}
+
+.timespanPanel>.calendarColumn .layout-line-direction>div {
+  white-space: nowrap;
+}
+
+.timespanPanel>.calendarColumn .layout-line-direction label {
+  margin-left: 4px;
+  margin-right: 0;
+  padding-left: 0;
+}
+
+body .timespanPanel>.calendarColumn .ui-datepicker table td>a,
+body .timespanPanel>.calendarColumn .ui-datepicker table td>span {
+  width: min(36px, calc((100cqw - 18px) / 7 - 2px));
+  height: min(36px, calc((100cqw - 18px) / 7 - 2px));
+}
+
+/* the dynamic element panel's preview (about 250px on a laptop): search and attribute share one line; the empty
+   level button group (previewTree.xhtml, not rendered with an attribute selector) takes no room */
+.dynamicPreview .subheader {
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+}
+
+.dynamicPreview .subheader>:empty {
+  display: none;
+}
+
+.dynamicPreview .subheader>* {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+}
+
+.dynamicPreview .subheader>.ui-input-icon-right>input,
+.dynamicPreview .subheader .ui-selectonemenu {
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.leftColumnToggle {
+  display: none;
+}
+
+/* a left panel's header: the tools as icon buttons, the save button keeps its place at the right (also next to the
+   toggle above) */
+.leftHeader {
+  grid-template-columns: minmax(0, 1fr) max-content !important;
+}
+
+.leftHeader>[id$="tools"] {
+  display: flex !important;
+  gap: 15px;
+  align-items: center;
+  min-width: 0;
+}
+
+.leftHeader>[id$="tools"]>a.button-x {
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  min-width: 0;
+}
+
+/* the dimension panel's lists (dynamic elements, attributes, access) have up to eight columns in about 530px */
+body .dimensionEditor .ui-datatable.moduleList thead th,
+body .dimensionEditor .ui-datatable.moduleList tbody td {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* Pages with panelMode "fixed fluid collapsible" (KJUB project, ETL editors): below 1700px, where the central editor
+   would get less than about 770px next to both side columns, the left column collapses to its toggle and save button
+   while a right panel is open (leftPinned brings it back, over the editor). The left panel's header needs the class
+   leftHeader and the toggle (KJUB/project/elements/settingsPanel.xhtml, ETL/panels/settingsPanel.xhtml). */
+@media (max-width: 1699px) {
+  /* the column keeps the strip's width also when the connections are brought back over the editor */
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen {
+    grid-template-columns: 78px minmax(var(--fluid-center-min, 560px), var(--fluid-center-max, 1fr)) var(--fluid-right, minmax(480px, 560px));
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen .leftColumnToggle {
+    display: grid;
+    align-items: center;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen .leftColumnToggle .material-symbols-outlined {
+    font-size: 28px;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftColumnToggle .collapse,
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen.leftPinned .leftColumnToggle .expand {
+    display: none;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen.leftPinned .leftHeader {
+    grid-template-columns: max-content minmax(0, 1fr) max-content !important;
+    grid-gap: 10px;
+  }
+
+  /* brought back, the connections lie over the central editor as a drawer instead of squeezing it */
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen.leftPinned>.colibri_left {
+    position: relative;
+    z-index: 3;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen.leftPinned .leftEditor {
+    width: max-content;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftEditor {
+    --panel-width: max-content !important;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftHeader {
+    grid-template-columns: max-content !important;
+    justify-items: center;
+    grid-gap: 20px;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftEditor>.ui-panel-content {
+    display: none !important;
+  }
+
+  /* in the strip the tools stay, stacked and as icons only */
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftHeader>[id$="tools"] {
+    flex-direction: column;
+  }
+
+  .colibri_container.fixed.fluid.collapsible.centerOpen.rightOpen:not(.leftPinned) .leftHeader>[id$="tools"]>a.button-x {
+    grid-template-columns: max-content !important;
+    min-width: 0;
+    padding: 2px;
+  }
+}
+
+.rightEditor {
+  height: 100%;
+  display: block;
+  box-sizing: border-box;
+  overflow: auto
+}
+
+.flowGraphPanel.rightEditor {
+  min-width: 380px;
+}
+
+.dimensionEditor.rightEditor {
+  min-width: 600px;
+}
+
+.previewPanel.rightEditor {
+  min-width: 600px;
+}
+
+.leftEditor {
+  height: max-content;
+  display: grid;
+  box-sizing: border-box;
+}
+
+.inlinePanel {
+  padding: 0px;
+  --outer-padding: 0;
+  --padding: 10px;
+}
+
+.ui-panel.inlinePanel>.ui-panel-content {
+  padding: 0px;
+}
+
+.settingsPanel .commandLink.button-x {
+  --font-family: RobotoCondensed;
+  --font-size: 15px;
+  text-align: center;
+  --padding: 1px 5px;
+  --icon-font-size: 18px;
+  --grid-gap: 2px;
+  min-width: 60px;
+}
+
+.settingsPanel .ui-state-disabled {
+  opacity: 1;
+}
+
+.editorTree .ui-treenode-content .ui-treenode-label {
+  width: calc(100% - 20px);
+}
+
+.editorTree .ui-treenode-content {
+  --icon-font-size: 18px;
+}
+
+.editorTree .ui-treenode-leaf .ui-treenode-content {
+  background: #f4ffe4;
+}
+
+body .ui-tree .ui-tree-container .ui-treenode.fieldset {
+  box-sizing: border-box;
+  padding: 10px;
+  border-color: var(--scope-bg-gray);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 5px;
+  position: relative;
+}
+
+body .ui-tree.explorerTree {
+  border-width: 0px;
+  margin-top: 10px;
+}
+
+.projectlist {
+  max-height: 280px;
+}
+
+body .connectionlist .ui-datatable .ui-datatable-data>tr>td {
+  padding: 5px;
+}
+
+body .ui-divider.ui-divider-horizontal.topDivider {
+  margin-top: 0px;
+}
+
+body .ETL .administration .ui-divider.ui-divider-horizontal.topDivider {
+  margin-top: -10px;
+}
+
+body .ui-overlaypanel .ui-overlaypanel-content .label {
+  --font-family: RobotoCondensed;
+  --font-size: 15px;
+  --font-style: normal;
+  --font-weight: 400;
+  --text-decoration: none;
+}
+
+.previewPanel.dimension {
+  --panel-height: calc(100vh - 310px);
+  height: var(--panel-height);
+  max-height: var(--panel-height);
+  overflow: hidden;
+}
+
+.previewPanel.dynamic {
+  --panel-height: calc(100vh - 415px);
+  height: var(--panel-height);
+  max-height: var(--panel-height);
+  overflow: hidden;
+}
+
+.previewPanel.attribute {
+  --panel-height: 500px;
+  height: var(--panel-height);
+  max-height: var(--panel-height);
+  overflow: hidden;
+}
+
+.previewPanel.source {
+  --panel-height: calc(100vh - 200px);
+  height: var(--panel-height);
+  max-height: var(--panel-height);
+  overflow: hidden;
+}
+
+.previewTree .ui-chkbox .ui-chkbox-box {
+  min-width: 14px;
+  width: 14px;
+  height: 14px;
+  min-height: 14px;
+}
+
+.KJUB .input.name {
+  border: 1px solid rgb(from var(--primary-color) r g b / 1);
+  background: rgb(from var(--primary-color) r g b / 0.1);
+  color: black;
+}
+
+.commandLink.small {
+  height: 18px
+}
+
+.commandLink.small.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 3px;
+}
+
+.KJUB .toggleCell {
+  display: inline;
+  cursor: pointer;
+}
+
+body .ui-panel .ui-panel-titlebar .ui-panel-titlebar-icon:hover {
+  background: darkred;
+  color: white;
+}
+
+
+body .ui-panel .ui-panel-titlebar .ui-panel-titlebar-icon {
+  margin-top: -0.5rem;
+  margin-left: 5px;
+}
+
+.KJUB .ui-panel .ui-panel-titlebar .save.ui-panel-titlebar-icon {
+  background: var(--scope-color-light);
+  color: white;
+}
+
+body .ui-panel .ui-panel-titlebar .save.ui-panel-titlebar-icon:hover {
+  background: var(--scope-bg-gray);
+  color: black;
+}
+
+.ETL .ui-panel .ui-panel-titlebar .save.ui-panel-titlebar-icon {
+  background: var(--scope-color);
+  color: white;
+}
+
+body .ui-panel .ui-panel-titlebar .ui-panel-titlebar-icon span {
+  vertical-align: middle;
+}
+
+.ui-selectoneradio div:last-child>label {
+  cursor: pointer;
+  display: inline-block;
+  margin: 0 0px 0 -8px;
+  padding-left: 16px;
+  vertical-align: middle;
+}
+
+body .calendar .ui-slider.ui-slider-horizontal .ui-slider-handle {
+  top: -3px;
+  margin-left: -7px;
+}
+
+body .calendar .ui-slider .ui-slider-handle {
+  transition: transform .2s, box-shadow .2s;
+  transform: scale(1.5);
+}
+
+body .calendar .ui-slider .ui-slider-handle.ui-state-focus {
+  box-shadow: 0 0 1px 10px rgb(from var(--primary-color) r g b / 0.1);
+}
+
+body .calendar .ui-slider.ui-slider-horizontal {
+  height: 8px;
+  margin-top: 10px;
+}
+
+body .calendar input.ui-spinner-input {
+  font-size: 18px;
+}
+
+.calendar.ui-spinner-vertical.ui-spinner .ui-spinner-button.ui-button .ui-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -0.4rem;
+  margin-top: -0.4rem;
+}
+
+body .years .ui-spinner .ui-spinner-button.ui-button {
+  background: rgb(from var(--primary-color) r g b / 0.3);
+}
+
+body .big.ui-chkbox .ui-chkbox-box {
+  width: 20px;
+  height: 20px;
+}
+
+.dimensionConfig thead {
+  visibility: hidden;
+  line-height: 0px;
+}
+
+.dimensionConfig thead tr th {
+  border: none;
+  padding: 0px;
+}
+
+body .ui-datatable.dimensionConfig .ui-datatable-data>tr>td {
+  border: none;
+  font-size: 14px;
+  padding: 1px 1px;
+}
+
+body .ui-datatable.dimensionConfig .ui-rowgroup-header>td {
+  background: var(--scope-bg-gray);
+}
+
+.ui-panel.dimensionPanel .ui-panel-content {
+  padding: 1px;
+}
+
+.dimensionPanel.ROW .ui-panel-content {
+  background-color: rgb(from var(--row-color) r g b / 0.2);
+}
+
+.dimensionPanel.COLUMN .ui-panel-content {
+  background-color: rgb(from var(--column-color) r g b / 0.1);
+}
+
+.dimensionPanel.FILTER .ui-panel-content {
+  background-color: rgb(from var(--filter-color) r g b / 0.1);
+}
+
+.settingsPanel .dimension {
+  border-radius: 5px;
+  color: black;
+  font-size: 13px;
+  padding-left: 3px;
+  padding-top: 3px;
+}
+
+.dimensionConfig .ui-selectonemenu.ui-widget {
+  height: 25px;
+  padding-top: 1px;
+  padding-right: 3px;
+}
+
+.dimensionConfig .ui-selectonemenu span.ui-selectonemenu-label {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  padding-top: 3px;
+}
+
+body .dimensionConfig .ui-selectonemenu .ui-selectonemenu-label {
+  padding-right: 0px;
+}
+
+.dimensionConfig.ui-datatable .ui-datatable-data>tr .ui-row-toggler {
+  padding-right: 6px;
+  background-color: var(--scope-color) !important;
+  color: white !important;
+  border-radius: 8px;
+  height: 24px;
+  line-height: 24px;
+}
+
+.timeSelector {
+  padding: 0px;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  grid-template-rows: auto auto auto auto;
+  gap: 6px;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.dimensionConfig .timeSelector {
+  margin-left: 28px;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.dimensionConfig .timeSelector.ROW {
+  background-color: rgb(from var(--row-color) r g b / 0.2);
+}
+
+.dimensionConfig .timeSelector.COLUMN {
+  background-color: rgb(from var(--column-color) r g b / 0.1);
+}
+
+.dimensionConfig .timeSelector.FILTER {
+  background-color: rgb(from var(--filter-color) r g b / 0.1);
+}
+
+
+.dimensionConfig.ui-datatable .ui-datatable-data>tr .ui-row-toggler:hover {
+  color: lightgray;
+}
+
+.treeToggleIcon {
+  font-size: 18px;
+  vertical-align: top;
+  font-size: var(--view-table-font-size, 13px);
+  font-weight: bold;
+  margin-right: 2px;
+}
+
+.placeholder-row {
+  border-bottom: 0;
+}
+
+.placeholder-row:not(:has(+ .placeholder-row)) {
+  border-bottom: 1px solid var(--scope-bg-gray);
+}
+
+body .ui-datatable.dimensionTree .ui-datatable-data>tr.placeholder-row {
+  background-color: rgb(from var(--filter-color) r g b / 0.1);
+}
+
+body .ui-selectonemenu.name {
+  border: 1px solid rgb(from var(--primary-color) r g b / 1);
+  background: rgb(from var(--primary-color) r g b / 0.1);
+  color: black;
+}
+
+.ETL.execution.executionPage.moduleList {
+  overflow: hidden;
+}
+
+.ETL.execution.executionPage.centralEditor {
+  min-width: 1000px;
+}
+
+.executionPage .execution.colibri_right {
+  min-width: 0px !important;
+}
+
+body .ui-overlaypanel.ui-columntoggler .ui-overlaypanel-content {
+  padding: 5px;
+}
+
+/* KJUB rule table (dynamic elements, access rules): header rows of the blocks of rules; hidden while there is one block */
+.filter-single-block tr.ui-rowgroup-header {
+	display: none;
+}
+
+.filter-blocks tr.ui-rowgroup-header > td.filter-block {
+	padding: 4px 6px;
+	text-align: left;
+	font-weight: normal;
+}
+
+.filter-blocks .filter-block-label {
+	margin: 0 6px;
+	font-weight: 600;
+}
+
+/* Tags: an object's tags as chips (lists, tag inputs, tag administration, tag cloud) */
+.tagChips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--scope-color);
+  color: var(--scope-color);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.tagChip.clickable {
+  cursor: pointer;
+}
+
+.tagChip.clickable:hover {
+  background: var(--scope-color);
+  color: #fff;
+}
+
+/* on the object, but deleted from the tag list */
+.tagChip.gone {
+  border-style: dashed;
+  border-color: #999;
+  color: #999;
+}
+
+.tagChip .tagRemove {
+  color: inherit;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.tagsInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* chips and the add field flow as one wrapping row: the field follows the last chip instead of taking a line of its own */
+.tagsInput .tagChips {
+  display: contents;
+}
+
+/* the field that adds a tag: its dropdown button as high as the input, and narrow */
+.tagsInput .tagAdd {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.tagsInput .tagAdd .ui-autocomplete-dropdown.ui-button {
+  width: 22px;
+  min-width: 22px;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.tagsInput .tagAdd .ui-autocomplete-dropdown .ui-button-text {
+  display: none;
+}
+
+.tagsInput .tagAdd .ui-autocomplete-dropdown .ui-icon {
+  font-size: 11px;
+  margin: 0;
+  position: static;
+}
+
+.tagChip .tagCount {
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.tagAdmin .tagAdminRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+/* tag cloud (home page): the more objects carry a tag, the larger it is */
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  padding: 6px 10px 14px 10px;
+}
+
+.tagCloud a.tagChip {
+  text-decoration: none;
+  font-size: calc(11px + var(--tag-weight, 0) * 2px);
+  line-height: 1.6;
+}
+
+.tagCloud a.tagChip:hover {
+  background: var(--scope-color);
+  color: #fff;
+}
+
+/* a horizontal bar in front of a value, its share of the largest (OLAP databases and cubes, execution details) */
+.inlineBar {
+  display: inline-block;
+  width: 90px;
+  height: 6px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--scope-bg-gray);
+}
+
+.inlineBar > span {
+  display: block;
+  height: 100%;
+  background: var(--scope-color);
+}
+
+/* ETL > Execution: the line under "Performance" (messagesPanel.xhtml): wall clock, time in the details, the rest */
+.executionDetailSummary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  font-family: var(--font-family, RobotoCondensed), sans-serif;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+   Layout helpers: recurring layouts that were inline styles in the templates (2026-11-06). The declarations are
+   exactly the former inline ones; use the class instead of copying a style attribute.
+   ------------------------------------------------------------------------------------------------------------------ */
+
+/* a label and its field, 1:2 (the Define areas of the dynamic element and time comparison editors) */
+.fieldPair {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+}
+
+/* an editor's head: name, tag and other fields on the left, the description on the right */
+.editorHead {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: max-content;
+  padding: var(--padding);
+}
+
+/* a small form of labels and fields (clone and rename dialogs) */
+.labeledForm {
+  box-sizing: border-box;
+  padding: var(--padding);
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+}
+
+/* the button row under such a form */
+.dialogActions {
+  display: block;
+  padding-top: 20px;
+  text-align: center;
+}
+
+/* labels and values in two columns */
+.labelGrid {
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: max-content 1fr;
+  grid-template-rows: auto;
+  align-items: center;
+}
+
+/* a link of an icon and its text */
+.iconText {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: repeat(2, max-content);
+  align-items: center;
+}
+
+/* a link that is one icon (favourite star) */
+.iconOnly {
+  height: max-content;
+  display: grid;
+  grid-template-columns: max-content;
+  align-items: center;
+}
+
+/* a panel title bar: buttons, title, actions */
+.actionBar {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: max-content 1fr max-content;
+  align-items: center;
+  width: 100%;
+}
+
+/* a link that shortens with an ellipsis (names in the admin lists) */
+.ellipsisLink {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--font-size);
+}
+
+/* a link whose content stacks in one column (the settings editor's buttons) */
+.stackLink {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+/* action icons at the end of a tree row (PAD rules and revenue system trees) */
+.treeActions {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-self: end;
+}
+
+/* the info block in the ETL left panel: facts and the component's icon, then label/value rows */
+.infoHead {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: 1fr max-content;
+  grid-template-rows: max-content;
+  padding: var(--padding);
+}
+
+.infoGrid {
+  display: grid;
+  grid-gap: var(--grid-gap);
+  grid-template-columns: 60px 1fr;
+  grid-template-rows: auto;
+}
+
+/* a checkbox row in the chart settings (more specific than the theme's body .ui-chkbox { margin: 0 }) */
+body .ui-chkbox.checkboxRow {
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+/* the script of a dynamic element (operation SCRIPT), in place of the description: as high as the description field */
+.dynamicScript .CodeMirror {
+	height: 61px;
+	border: 1px solid var(--border-color);
+}

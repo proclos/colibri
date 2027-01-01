@@ -1,0 +1,31 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets"
+	xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="logPanel">
+		<p:panel visible="#{editor.logPanel.expanded}" widgetVar="#{editor.logPanel.clientWidgetVar}" styleClass="centralEditor" closable="false">
+
+			<f:facet name="header" styleClass="header">
+				<h:outputText id="header" value="#{headerPrefix}Logs" styleClass="headline" />
+			</f:facet>
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" rendered="#{not fixed}" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style=""
+					process="@this" update="@this" actionListener="#{editor.logPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+			</f:facet>
+
+
+
+			<div
+				style="height:100%;display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr; grid-template-rows:1fr; width:100%;box-sizing:border-box;padding:var(--padding)">
+				<p:inputTextarea id="logDisplay" value="#{editor.dataUtil.lastLog}" styleClass="gma-input input label" readonly="true" autoResize="false"
+					disabled="false" placeholder="process logs..."
+					style="width:100%;height:100%;min-height:var(--panel-height,200px);resize:none;white-space:pre;overflow-wrap: normal;border:none;" />
+
+			</div>
+
+		</p:panel>
+	</h:form>
+</ui:composition>

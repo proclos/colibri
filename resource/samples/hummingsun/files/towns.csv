@@ -1,0 +1,40 @@
+town,state,team,weight,postcode,name_de
+Vienna 21 Floridsdorf,Vienna,Team Vienna,8,1210,Wien-Floridsdorf
+Vienna 22 Donaustadt,Vienna,Team Vienna,9,1220,Wien-Donaustadt
+Vienna 23 Liesing,Vienna,Team Vienna,7,1230,Wien-Liesing
+Vienna 13 Hietzing,Vienna,Team Vienna,5,1130,Wien-Hietzing
+Eisenstadt,Burgenland,Team Vienna,5,7000,Eisenstadt
+Oberwart,Burgenland,Team Vienna,6,7400,Oberwart
+Neusiedl am See,Burgenland,Team Vienna,6,7100,Neusiedl am See
+St. Pölten,Lower Austria,Team Lower Austria,10,3100,St. Pölten
+Wiener Neustadt,Lower Austria,Team Lower Austria,10,2700,Wiener Neustadt
+Baden,Lower Austria,Team Lower Austria,9,2500,Baden
+Krems,Lower Austria,Team Lower Austria,8,3500,Krems an der Donau
+Amstetten,Lower Austria,Team Lower Austria,9,3300,Amstetten
+Mödling,Lower Austria,Team Lower Austria,9,2340,Mödling
+Tulln,Lower Austria,Team Lower Austria,8,3430,Tulln an der Donau
+Linz,Upper Austria,Team Upper Austria,11,4020,Linz
+Wels,Upper Austria,Team Upper Austria,9,4600,Wels
+Steyr,Upper Austria,Team Upper Austria,8,4400,Steyr
+Vöcklabruck,Upper Austria,Team Upper Austria,9,4840,Vöcklabruck
+Braunau,Upper Austria,Team Upper Austria,8,5280,Braunau am Inn
+Salzburg City,Salzburg,Team Upper Austria,9,5020,Salzburg
+Hallein,Salzburg,Team Upper Austria,6,5400,Hallein
+Saalfelden,Salzburg,Team Upper Austria,6,5760,Saalfelden am Steinernen Meer
+Graz,Styria,Team Styria,11,8010,Graz
+Leoben,Styria,Team Styria,6,8700,Leoben
+Leibnitz,Styria,Team Styria,8,8430,Leibnitz
+Weiz,Styria,Team Styria,8,8160,Weiz
+Hartberg,Styria,Team Styria,7,8230,Hartberg
+Feldbach,Styria,Team Styria,7,8330,Feldbach
+Klagenfurt,Carinthia,Team Carinthia,9,9020,Klagenfurt am Wörthersee
+Villach,Carinthia,Team Carinthia,8,9500,Villach
+Wolfsberg,Carinthia,Team Carinthia,6,9400,Wolfsberg
+Spittal an der Drau,Carinthia,Team Carinthia,6,9800,Spittal an der Drau
+Innsbruck,Tyrol,Team West,9,6020,Innsbruck
+Kufstein,Tyrol,Team West,7,6330,Kufstein
+Schwaz,Tyrol,Team West,7,6130,Schwaz
+Lienz,Tyrol,Team West,5,9900,Lienz
+Bregenz,Vorarlberg,Team West,6,6900,Bregenz
+Dornbirn,Vorarlberg,Team West,7,6850,Dornbirn
+Feldkirch,Vorarlberg,Team West,6,6800,Feldkirch

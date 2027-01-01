@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified"
+	xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	xmlns:l="http://schemas.proclos.com/etlcore">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="job" type="c:jobtype" />
+
+	<complexType name="variable">
+		<all>
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1">
+			</element>
+			<element name="default" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+		</all>
+		<attribute name="name" type="string" use="required" />
+	</complexType>
+
+	<simpleType name="serversslmode">
+		<restriction base="string">
+			<enumeration value="verify" />
+			<enumeration value="trust" />
+			<enumeration value="off" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="variables">
+		<sequence>
+			<element name="variable" type="c:variable" minOccurs="1" maxOccurs="unbounded">
+				<annotation>
+					<appinfo>metadata.variable</appinfo>
+				</annotation>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="executions">
+		<sequence>
+			<element name="execution" type="c:executionreftype" minOccurs="1" maxOccurs="1">
+				<annotation>
+					<appinfo>source</appinfo>
+				</annotation>
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="jobtype">
+		<all>
+			<element name="project" type="string" minOccurs="1" maxOccurs="1">
+				<annotation>
+					<appinfo>project</appinfo>
+				</annotation>
+			</element>
+			<element name="executions" type="c:executions" minOccurs="1" maxOccurs="1">
+			</element>
+			<element name="variables" type="c:variables" minOccurs="0" maxOccurs="1">
+			</element>
+			<element name="failStatus" type="c:failstatustype" minOccurs="0" maxOccurs="1" />
+			<element name="logLevel" type="c:loglevel" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" default="default" />
+		<attribute name="type" type="string" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+		<anyAttribute processContents="lax" />
+	</complexType>
+
+</schema>

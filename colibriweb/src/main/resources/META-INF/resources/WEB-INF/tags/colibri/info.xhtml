@@ -1,0 +1,8 @@
+<!-- without the shell the kit's dialog script isn't there: the text as a native tooltip -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough" xmlns:colibri="http://proclos.com/colibri">
+<ui:fragment rendered="#{pageTheme.shellActive}">
+<button class="#{pageTheme.classPrefix}info" type="button" data-dialog-target="#{id}" aria-label="Erklärung zu #{title}"><colibri:icon name="info"/></button>
+<colibri:sidePanel id="#{id}" title="#{title}" text="#{text}" note="#{note}"><ui:insert/></colibri:sidePanel>
+</ui:fragment>
+<ui:fragment rendered="#{not pageTheme.shellActive}"><span class="#{pageTheme.classPrefix}info" role="img" tabindex="0" title="#{text}" aria-label="Erklärung zu #{title}: #{text}"><colibri:icon name="info"/></span></ui:fragment>
+</ui:composition>

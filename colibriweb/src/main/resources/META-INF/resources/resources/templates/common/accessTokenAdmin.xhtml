@@ -1,0 +1,42 @@
+<!-- Every user's access tokens (KJUB and ETL administration, AccessTokenAdmin): who, what, until when, last use, and
+     revoke. The users make and revoke their own in the account panel (userinfo.xhtml). -->
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+	<h:form id="accessTokenAdmin" styleClass="accessTokenAdmin">
+		<p:dataTable id="tokenList" value="#{accessTokenAdmin.tokens}" var="token" scrollable="true" scrollHeight="250" emptyMessage="no access tokens" rowStyleClass="#{accessTokenAdmin.state(token) ne 'valid' ? 'gone' : ''}">
+			<f:facet name="header">
+				<div style="display:flex;justify-content:flex-end;">
+					<colibri:helpLink topic="access-tokens" styleClass="commandLink icon-x" />
+				</div>
+			</f:facet>
+			<p:column headerText="User" sortBy="#{token.user.username}">
+				<h:outputText value="#{token.user.username}" />
+			</p:column>
+			<p:column headerText="Name" sortBy="#{token.name}">
+				<h:outputText value="#{token.name}" title="colibri_pat_#{token.prefix}…" />
+			</p:column>
+			<p:column headerText="Created" sortBy="#{token.creationDate}" style="width:130px">
+				<h:outputText value="#{token.creationDate}" converter="instantConverter">
+					<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+				</h:outputText>
+			</p:column>
+			<p:column headerText="Valid until" sortBy="#{token.expiresAt}" style="width:110px">
+				<h:outputText value="#{accessTokenAdmin.state(token)}" rendered="#{accessTokenAdmin.state(token) ne 'valid'}" />
+				<h:outputText value="#{token.expiresAt}" converter="instantConverter" rendered="#{accessTokenAdmin.state(token) eq 'valid'}">
+					<f:attribute name="pattern" value="dd.MM.yyyy" />
+				</h:outputText>
+			</p:column>
+			<p:column headerText="Last used" sortBy="#{token.lastUsedAt}" style="width:200px">
+				<h:outputText value="#{token.lastUsedAt}" converter="instantConverter" rendered="#{not empty token.lastUsedAt}">
+					<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+				</h:outputText>
+				<h:outputText value=" from #{token.lastUsedFrom}" rendered="#{not empty token.lastUsedFrom}" />
+			</p:column>
+			<p:column style="width:30px;text-align:center">
+				<p:commandLink styleClass="commandLink icon-x" action="#{accessTokenAdmin.revoke(token)}" process="@this" update="@form" rendered="#{accessTokenAdmin.state(token) eq 'valid'}" title="revoke: the key stops working at once">
+					<p:confirm type="popup" message="Revoke this token of #{token.user.username}? Programs using it stop working." />
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+			</p:column>
+		</p:dataTable>
+	</h:form>
+</ui:composition>

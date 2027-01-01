@@ -1,0 +1,66 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<!--============================================================-->
+
+	<style type="text/css">
+
+	</style>
+
+	<div class="moduleList" style="padding-bottom:20px;padding-left:10px;">
+		<p:dataTable value="#{module.getFavoriteResults()}" var="result" styleClass="scroll table" style="--padding:0;--outer-padding:0;">
+
+			<f:facet name="header">
+				<div class="header panel">
+					<h:outputText styleClass="headline" value="Favorite #{listName}s (#{module.getFavoriteResults().size()})" />
+				</div>
+			</f:facet>
+
+
+			<p:column id="favorit" styleClass="" style="text-align:center;width:20px;">
+				<h:panelGroup id="favor" style="color:inherit;">
+					<p:commandLink styleClass="commandLink icon-x" style="" title="add to favorits" action="#{module.addToFavorits(result.id)}" process="@this" update="@parent:@parent:@parent" rendered="#{not module.isFavorit(result.id)}">
+						<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+					</p:commandLink>
+					<p:commandLink styleClass="commandLink icon-x favorite" style="" title="remove from favorits" action="#{module.removeFromFavorits(result.id)}" process="@this" update="@parent:@parent:@parent" rendered="#{module.isFavorit(result.id)}">
+						<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+					</p:commandLink>
+				</h:panelGroup>
+			</p:column>
+
+			<p:column style="text-align:left;min-width:150px;width:20%" field="#{result.name}" sortBy="#{result.name}">
+				<f:facet name="header">
+					<h:outputText value="#{listName}" styleClass="headerText" />
+				</f:facet>
+				<p:link value="#{result.name}" title="#{result.name}" propagation="none" outcome="#{module.config.getPath()}/edit.xhtml">
+					<f:param name="id" value="#{result.id}" />
+				</p:link>
+			</p:column>
+
+			<p:column style="text-align:left;min-width:150px;width:20%" styleClass="alignTop" rendered="#{renderProject}">
+				<f:facet name="header">
+					<h:outputText value="Project" styleClass="headerText" />
+				</f:facet>
+				<h:outputText value="#{result.project.name}" title="#{result.project.name}" rendered="#{label != 'Project'}" />
+			</p:column>
+
+
+			<p:column style="text-align:left;width:100%;" styleClass="alignTop">
+				<f:facet name="header">
+					<h:outputText value="Description" styleClass="headerText" />
+				</f:facet>
+				<h:outputText value="#{result.description}" title="#{result.description}" />
+			</p:column>
+
+			<p:column style="text-align:right;width:80px;" styleClass="alignTop number" field="#{result.modificationDate}" sortBy="#{result.modificationDate}">
+				<f:facet name="header">
+					<h:outputText value="modified" styleClass="headerText" />
+				</f:facet>
+				<h:outputText value="#{result.modificationDate}" title="#{result.modificationDate}" converter="instantConverter">
+					<f:attribute name="pattern" value="dd.MM.yyyy" />
+				</h:outputText>
+			</p:column>
+
+		</p:dataTable>
+	</div>
+</ui:composition>

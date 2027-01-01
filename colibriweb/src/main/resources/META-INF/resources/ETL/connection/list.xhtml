@@ -1,0 +1,108 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+	<f:metadata>
+		<f:event type="preValidate" listener="#{connectionModule.takeScope()}" />
+		<f:viewAction action="#{connectionModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="connection moduleListPage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:connection" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="connection" />
+		<c:set var="widgetVar" value="connection-" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<ui:include src="/resources/templates/common/moduleList/moduleListPage.xhtml">
+			<ui:param name="panelStyle" value="#{panelStyle} panel-right" />
+			<ui:param name="module" value="#{connectionModule.list}" />
+			<ui:param name="label" value="Connection" />
+			<ui:param name="labels" value="Connections" />
+			<ui:param name="target" value="#{connectionModule}" />
+
+
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("connection");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- specificPanel for createButtons						-->
+	<!--========================================================-->
+	<ui:define name="specificPanel">
+
+		<p:commandButton icon="pi pi-pen-to-square" action="#{connectionModule.create()}" process="@this" title="create #{label}" rendered="#{connectionModule.editor.allowCreation()}" value="create">
+		</p:commandButton>
+
+
+		<p:commandButton icon="pi pi-file-o" id="fileSystemEdit" action="#{connectionModule.editor.fileSystemEditor.setPanelExpanded(true)}" process="@this" rendered="#{security.hasManagePermission()}">
+		</p:commandButton>
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Panel										-->
+	<!--========================================================-->
+	<ui:define name="additionalPanels">
+		<!-- the component itself only for who may use it: a hidden panel can still be posted to -->
+		<ui:fragment rendered="#{security.hasManagePermission()}">
+			<ui:include src="/ETL/connection/elements/fileSystemEditor.xhtml">
+				<ui:param name="editor" value="#{connectionModule.editor}" />
+			</ui:include>
+		</ui:fragment>
+	</ui:define>
+	<!--========================================================-->
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

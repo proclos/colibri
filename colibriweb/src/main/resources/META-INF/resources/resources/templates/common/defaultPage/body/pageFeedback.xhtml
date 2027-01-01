@@ -1,0 +1,32 @@
+<!-- Ajax status popup and growls. Shared by the default page (commonBody.xhtml) and the portal theme shells. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+		<!--==========================================================-->
+		<!--	Ajax-Popup											  -->
+		<!--==========================================================-->
+		<p:ajaxStatus onstart="showAjax();" onsuccess="hideAjax();" onerror="hideAjax();" oncomplete="hideAjax();" style="display:contents;" />
+		<div id="myAjax" class="ajaxPopUp">
+			<div class="ajaxModal" />
+			<div id="ajaxContent" class="panel popup ajaxContent">
+				<i class="pi pi-spin pi-cog loading-icon" aria-hidden="true"></i>
+				<h:outputText value="Please Wait" styleClass="label" style="" />
+			</div>
+		</div>
+		<p:growl life="10000" widgetVar="growlComponent" showDetail="false" showSummary="true" id="growl" globalOnly="true" severity="error,warn">
+			<p:autoUpdate />
+		</p:growl>
+		<p:growl life="3000" showDetail="false" showSummary="true" id="growl_info" severity="info">
+			<p:autoUpdate />
+		</p:growl>
+		<!-- an exception in an ajax request keeps the page (before: the error page, which threw away an open editor);
+		     PrimeExceptionHandler has logged it with its stack. An expired view reloads; full page requests still go to
+		     error.xhtml (web.xml). error-handling-and-messages.md step 10 -->
+		<p:ajaxExceptionHandler type="jakarta.faces.application.ViewExpiredException" onexception="window.location.reload();" />
+		<p:ajaxExceptionHandler type="java.lang.Throwable" onexception="colibriAjaxFailed(type, message, #{errorPage.showDetails});" />
+		<!-- the one answer popup of every p:confirm type="popup" on the page (design guideline: colibriweb-architecture.md §3.2, Confirmations) -->
+		<p:confirmPopup global="true" widgetVar="confirmPopup">
+			<p:commandButton value="No" type="button" styleClass="ui-confirm-popup-no ui-button-flat" icon="pi pi-times" />
+			<p:commandButton value="Yes" type="button" styleClass="ui-confirm-popup-yes" icon="pi pi-check" />
+		</p:confirmPopup>
+		<ui:include src="/resources/templates/common/defaultPage/body/undoBar.xhtml" />
+
+</ui:composition>

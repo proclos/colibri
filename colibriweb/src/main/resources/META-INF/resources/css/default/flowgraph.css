@@ -1,0 +1,87 @@
+/*
+ * The flow graph of ETL components (etlcore's GraphUtilNG draws it as SVG with the root class flowGraph and a class
+ * per component kind). Used by the UI's flow graph panel (ETL/panels/flowGraph.xhtml) and by the generated project
+ * documentation (colibriweb etl.documentation), which copies this file into each SVG: there every var() becomes its
+ * fallback and rx/ry are dropped, since the PDF's SVG renderer (Batik) knows neither. So keep each colour's fallback
+ * equal to the variable in default.css, and use none rather than transparent.
+ */
+svg.flowGraph text {
+	font-weight: 400;
+	fill: black;
+	stroke: none;
+	stroke-width: 0px;
+	font-family: Roboto, Arial, sans-serif;
+	font-style: normal;
+}
+
+svg.flowGraph .project rect {
+	fill: var(--project-color, #ffb466);
+	stroke: var(--project-color, #ffb466);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .connection rect {
+	fill: var(--connection-color, #ccebf9);
+	stroke: var(--connection-color, #ccebf9);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .extract rect {
+	fill: var(--extract-color, #abef66);
+	stroke: var(--extract-color, #abef66);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .transform rect {
+	fill: var(--transform-color, #d6ff97);
+	stroke: var(--extract-color, #abef66);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .load rect {
+	fill: var(--load-color, #ffdc66);
+	stroke: var(--load-color, #ffdc66);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .job rect {
+	fill: var(--job-color, #fff57f);
+	stroke: var(--job-color, #fff57f);
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .invalid rect {
+	fill: #ff0000;
+	stroke: #ff0000;
+	stroke-width: 2px;
+	rx: 5px;
+	ry: 5px;
+}
+
+svg.flowGraph .invalid text {
+	fill: yellow;
+	font-weight: 400;
+	stroke: none;
+	stroke-width: 0px;
+	font-family: Roboto, Arial, sans-serif;
+	font-style: normal;
+}
+
+svg.flowGraph path {
+	stroke-width: 1px;
+	shape-rendering: geometricPrecision;
+	fill: none;
+	stroke: #999;
+}

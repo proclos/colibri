@@ -1,0 +1,217 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jstl/core" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui">
+
+
+    <ui:fragment rendered="#{data.type == 'boolean'}">
+        <div class="settingsTreeItem boolean #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*' :''}</span>
+
+            <p:commandLink action="#{data.proxy.field.setValue(not data.proxy.field.value)}" process="@this" update="@this" styleClass="commandLink icon-x" style="padding-left:5px;">
+                <span class="material-symbols-outlined">#{data.proxy.field.value ? 'check_box' :
+                    'check_box_outline_blank'}</span>
+            </p:commandLink>
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'string'}">
+        <div class="settingsTreeItem string #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*':''}</span>
+            <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                <div style="position:relative;display:grid;align-items:center;">
+                    <p:inputText styleClass="gma-input input" value="#{data.proxy.field.value}" placeholder="enter value.." required="#{data.proxy.field.required}">
+                        <p:ajax event="change" global="false" process="@this" update="@this" />
+                    </p:inputText>
+                </div>
+            </ui:decorate>
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'string_encrypt'}">
+        <p:outputPanel styleClass="settingsTreeItem encrypt #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*' :''}</span>
+
+            <div style="display: grid; grid-template-columns: auto 1fr;grid-column-gap: 5px;">
+                <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                    <p:inputText styleClass="gma-input input" value="#{data.proxy.field.secretInput}" autocomplete="off" placeholder="#{data.proxy.field.valueHidden ? 'stored, enter a new value to replace it' : 'enter value..'}" required="#{data.proxy.field.required and not data.proxy.field.valueHidden}">
+                        <p:ajax event="change" global="false" process="@this" update="@this" />
+                    </p:inputText>
+                </ui:decorate>
+
+                <p:commandLink rendered="#{data.proxy.field.secret}" disabled="#{not security.hasManagePermission()}" styleClass="commandLink button-x iconText" action="#{data.proxy.field.clearSecret()}" process="@this" update="@parent" title="Remove the stored value">
+                    <span class="gma-icon material-symbols-outlined">delete</span>
+                    <span>clear</span>
+                </p:commandLink>
+                <p:commandLink rendered="#{not data.proxy.field.secret}" disabled="#{not security.hasManagePermission()}" styleClass="commandLink button-x iconText" action="#{data.proxy.field.toggleEncryption()}" process="@this" update="@parent" >
+                    <span class="gma-icon material-symbols-outlined">#{data.proxy.field.isEncrypted() ? 'check_box' :'check_box_outline_blank'}</span>
+                    <span>encrypt</span>
+                </p:commandLink>
+            </div>
+        </p:outputPanel>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'float'}">
+        <div class="settingsTreeItem float #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*' : ''}</span>
+
+            <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                <p:spinner readonly="false" value="#{data.proxy.field.value}" min="#{empty data.proxy.field.value ? '0' : data.proxy.field.getUIType().minValue}" max="#{data.proxy.field.getUIType().maxValue}" styleClass="inputfield #{not data.proxy.field.required ? 'optional' : ''}" required="#{data.proxy.field.required}" stepFactor="0.25" size="5">
+                    <p:ajax global="false" process="@this" update="@this" event="change" />
+                </p:spinner>
+            </ui:decorate>
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'integer'}">
+        <div class="settingsTreeItem integer #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*' : ''}</span>
+
+            <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                <p:spinner readonly="false" value="#{data.proxy.field.value}" min="#{empty data.proxy.field.value ? '0' : data.proxy.field.getUIType().minValue}" max="#{data.proxy.field.getUIType().maxValue}" styleClass="inputfield #{not data.proxy.field.required ? 'optional' : ''}" required="#{data.proxy.field.required}" stepFactor="1" size="5">
+                    <p:ajax global="false" process="@this" update="@this" event="change" />
+                </p:spinner>
+            </ui:decorate>
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'code'}">
+        <div class="settingsTreeItem code" style="grid-template-columns:1fr;width:100%">
+
+            <pe:codeMirror mode="#{data.proxy.field.getScriptType()}" value="#{data.proxy.field.value}" lineNumbers="true" matchBrackets="true" style="width:100%;">
+                <p:ajax global="false" process="@this" update="" event="change" delay="500" />
+            </pe:codeMirror>
+
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'selection'}">
+        <div class="settingsTreeItem selection #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired()?'*':''}</span>
+
+            <ui:include src="/ETL/common/componentEditor/selectionPanel.xhtml">
+                <ui:param name="treeVar" value="#{treeVar}" />
+                <ui:param name="node" value="#{node}" />
+                <ui:param name="item" value="#{data.proxy}" />
+            </ui:include>
+
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'inputField'}">
+        <p:outputPanel styleClass="settingsTreeItem inputField #{data.proxy.field.isRequired() ? '' : 'optional'}">
+
+            <span class="ellipsis label" title="#{data.proxy.field.displayName}">#{data.proxy.field.displayName}#{data.proxy.field.isRequired() ? '*' : ''}</span>
+
+            <ui:fragment rendered="#{not data.proxy.field.holdsConstantInput}">
+                <div style="display:grid;grid-template-columns: 1fr auto;">
+                    <ui:include src="/ETL/common/componentEditor/selectionPanel.xhtml">
+                        <ui:param name="treeVar" value="#{treeVar}" />
+                        <ui:param name="node" value="#{node}" />
+                        <ui:param name="item" value="#{data.proxy}" />
+                    </ui:include>
+                    <p:commandLink action="#{data.proxy.field.setHoldsConstantInput(true)}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x">
+                        <h:outputText styleClass="gma-icon material-symbols-outlined" title="variable input&#013;click to change to constant input" value="keyboard_double_arrow_right" />
+                    </p:commandLink>
+                </div>
+            </ui:fragment>
+
+            <ui:fragment rendered="#{data.proxy.field.holdsConstantInput}">
+                <div style="display:grid;grid-template-columns: 1fr auto;">
+                    <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" rendered="#{data.proxy.field.holdsConstantInput}">
+                        <p:inputText styleClass="gma-input input" value="#{data.proxy.field.attributes.get('constant').value}" placeholder="enter value.." required="#{data.proxy.field.required}">
+                            <p:ajax global="false" process="@this" update="@this:@parent" event="change" />
+                        </p:inputText>
+                    </ui:decorate>
+                    <p:commandLink action="#{data.proxy.field.setHoldsConstantInput(false)}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x">
+                        <h:outputText styleClass="gma-icon material-symbols-outlined" title="constant input&#013;click to change to variable input" value="abc" />
+                    </p:commandLink>
+                </div>
+            </ui:fragment>
+
+        </p:outputPanel>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'value'}">
+        <div class="settingsTreeItem string">
+            <p:outputLabel for="@next" value="Value#{data.proxy.field.isRequired() ? '*' : ''}" styleClass="ellipsis label" />
+            <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                <p:inputText style="width:calc(var(--baseWidth) - 100px - (var(--indent) * #{data.proxy.field.getLevel()}))" styleClass="gma-input input" value="#{data.proxy.field.value}" placeholder="enter value..." required="#{data.proxy.field.required}">
+                    <p:ajax global="false" process="@this" update="@this" />
+                </p:inputText>
+            </ui:decorate>
+
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'functionName'}">
+        <div class="settingsTreeItem functionName">
+
+            <span class="ellipsis label">Name*</span>
+            <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                <p:inputText value="#{data.proxy.field.value}" styleClass="gma-input input" style="" required="true" validator="#{module.editor.validateFunctionName}" readonly="#{not security.hasManagePermission()}">
+                    <p:ajax global="false" process="@this" event="change" update="@this" />
+                </p:inputText>
+            </ui:decorate>
+
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'functionType'}">
+        <div class="settingsTreeItem functionType">
+
+            <div class="settingsTreeItem">
+
+                <ui:include src="/ETL/common/componentEditor/selectionPanel.xhtml">
+                    <ui:param name="treeVar" value="#{treeVar}" />
+                    <ui:param name="node" value="#{node}" />
+                    <ui:param name="item" value="#{data.proxy}" />
+                </ui:include>
+            </div>
+
+        </div>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'connection'}">
+        <ui:fragment rendered="#{not empty data.proxy.selection}">
+            <p:outputPanel styleClass="settingsTreeItem connection">
+
+                <p:link outcome="/ETL/#{editor.getComponentTypeName(data.proxy.selection.dType)}/edit.xhtml">
+                    <f:param name="id" value="#{data.proxy.selection.id}" />
+                    <span title="#{data.proxy.selection.componentXML}" class="label">
+                        #{data.proxy.displayName}#{data.proxy.field.isRequired() ? '*': ''}
+                    </span>
+                </p:link>
+
+                <ui:include src="/ETL/common/componentEditor/listPanel.xhtml">
+                    <ui:param name="item" value="#{data.proxy}" />
+                    <ui:param name="treeVar" value="#{treeVar}" />
+                    <ui:param name="label" value="Connection" />
+                    <ui:param name="node" value="#{node}" />
+                </ui:include>
+            </p:outputPanel>
+        </ui:fragment>
+        <ui:fragment rendered="#{empty data.proxy.selection}">
+            <h:outputText style="color:red" value="-- none available --" />
+        </ui:fragment>
+    </ui:fragment>
+    <ui:fragment rendered="#{data.type == 'source'}">
+        <ui:fragment rendered="#{not empty data.proxy.selection}">
+            <p:outputPanel styleClass="settingsTreeItem #{not empty data.proxy.selection ? editor.getComponentTypeName(data.proxy.selection.dType) : ''}">
+
+                <p:link outcome="/ETL/#{editor.getComponentTypeName(data.proxy.selection.dType)}/edit.xhtml">
+                    <f:param name="id" value="#{data.proxy.selection.id}" />
+                    <span class="label" title="#{data.proxy.selection.componentXML}">
+                        #{data.proxy.displayName}#{data.proxy.field.isRequired() ? '*' : ''}
+                    </span>
+                </p:link>
+
+                <ui:include src="/ETL/common/componentEditor/tablePanel.xhtml">
+                    <ui:param name="item" value="#{data.proxy}" />
+                    <ui:param name="treeVar" value="#{treeVar}" />
+                    <ui:param name="label" value="#{data.proxy.field.displayName}" />
+                    <ui:param name="node" value="#{node}" />
+                </ui:include>
+            </p:outputPanel>
+        </ui:fragment>
+        <ui:fragment rendered="#{empty data.proxy.selection}">
+            <h:outputText style="color:red" value="-- none available --" />
+        </ui:fragment>
+    </ui:fragment>
+
+
+
+
+</ui:composition>

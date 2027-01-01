@@ -1,0 +1,48 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:o="http://omnifaces.org/ui" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="settingsPanel" enctype="multipart/form-data">
+
+
+		<p:panel visible="#{editor.settingsPanel.expanded}" widgetVar="#{editor.settingsPanel.clientWidgetVar}" styleClass="settingsPanel leftEditor" closable="false" style="max-height:calc(100vh - 120px);overflow-y:auto;--panel-width:340px" closeSpeed="0">
+
+			<f:facet name="header">
+				<div class="leftHeader" style="display:grid;grid-template-columns:1fr max-content;align-items:center;width:var(--panel-width)">
+					<h:panelGroup id="tools" layout="block" styleClass="panel" style="display:grid;grid-gap:15px;grid-template-columns: repeat(2,max-content);align-items:center;">
+						<h:panelGroup rendered="#{not editor.managed}" />
+
+						<h:panelGroup id="favoriteButton" style="display:contents;" rendered="#{editor.managed}">
+							<p:commandLink id="favOff" type="submit" styleClass="commandLink icon-x iconOnly" title="add to favorits" delay="100" global="false" rendered="#{not module.list.isFavorit(editor.instance.id)}" action="#{module.list.addToFavorits(editor.instance.id)}" process="@this" update="@parent">
+								<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+							</p:commandLink>
+
+							<p:commandLink id="favOn" type="submit" styleClass="commandLink icon-x favorite iconOnly" title="remove from favorits" delay="100" global="false" rendered="#{module.list.isFavorit(editor.instance.id)}" action="#{module.list.removeFromFavorits(editor.instance.id)}" process="@this" update="@parent">
+								<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+							</p:commandLink>
+						</h:panelGroup>
+
+						<p:commandLink type="submit" styleClass="commandLink button-x #{editor.settingsEditor.expanded ? 'active' : ''} iconOnly" title="Settings" delay="100" global="false" action="#{editor.settingsEditor.toggleExpanded()}" process="@this" update="@this">
+							<span class="gma-icon material-symbols-outlined">settings</span>
+						</p:commandLink>
+
+					</h:panelGroup>
+					<h:panelGroup id="actions" layout="block" style="display:flex;align-items:center;gap:8px;">
+						<p:commandLink id="close" rendered="#{editor.viewDetail.embedded}" action="#{editor.close()}" styleClass="commandLink icon-x big" process="@this" update="@this" form="settingsEditor" title="close detail edit" global="true">
+							<span class="material-symbols-outlined">assignment_return</span>
+						</p:commandLink>
+						<ui:fragment rendered="#{not editor.viewDetail.embedded}">
+							<ui:include src="/resources/templates/common/defaultPage/body/editorUndo.xhtml" />
+						</ui:fragment>
+						<p:commandLink rendered="#{not editor.viewDetail.embedded and security.hasManagePermission()}" id="save" action="#{editor.persist}" styleClass="commandLink icon-x big" process="@this #{updates}" update="@this :settingsPanel #{updates}" disabled="#{!security.hasManagePermission()}" title="save #{editor.config.label}" global="true">
+							<span class="material-symbols-outlined" style="#{editor.getSaveStateFilter()}">save</span>
+						</p:commandLink>
+					</h:panelGroup>
+				</div>
+			</f:facet>
+
+			<ui:include src="/KJUB/view/elements/dimensionConfig.xhtml" />
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

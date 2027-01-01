@@ -1,0 +1,111 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The form of a ranking element (type RANKING, RankingBuilder): which elements are ranked, by what, and how they are cut.
+	 Help: kjub-help/dynamic-elements.md#type-ranking. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:panelGroup id="ranking" layout="block" styleClass="rankingPanel">
+		<p:divider align="center">
+			<span class="ui-tag">Ranking</span>
+		</p:divider>
+		<div style="box-sizing:border-box;display:grid;grid-gap:20px;grid-template-columns: 1fr 1fr;align-items: start;">
+			<h:panelGroup styleClass="fieldPair">
+				<span class="label" title="ABC classes by cumulative share, the first N elements, the elements making up a share of the total, or those whose value meets a condition">Method</span>
+				<p:selectOneMenu value="#{builder.method}" style="width:100%" styleClass="input name">
+					<p:ajax process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+					<f:selectItems value="#{builder.methods}" var="m" itemLabel="#{builder.methodLabel(m)}" itemValue="#{m}" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{not builder.abc}">
+				<span class="label" title="The largest values first, or the smallest">Order</span>
+				<p:selectOneMenu value="#{builder.bottom}" style="width:100%">
+					<p:ajax process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+					<f:selectItem itemLabel="largest first (top)" itemValue="#{false}" />
+					<f:selectItem itemLabel="smallest first (bottom)" itemValue="#{true}" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{builder.abc}" />
+
+			<h:panelGroup styleClass="fieldPair">
+				<span class="label" title="The element whose elements are ranked, e.g. Alle Kunden; may be a dynamic element. Empty: all leaves of the dimension">Base</span>
+				<p:inputText value="#{builder.base}" placeholder="all leaves" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair">
+				<span class="label" title="Rank the leaves below the base, or its children (e.g. regions instead of their venues)">Ranked</span>
+				<p:selectOneMenu value="#{builder.children}" style="width:100%">
+					<p:ajax process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+					<f:selectItem itemLabel="its leaves" itemValue="#{false}" />
+					<f:selectItem itemLabel="its children" itemValue="#{true}" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.abc}">
+				<span class="label" title="Cumulative shares in percent where a class ends, separated by commas; decimals with a point">Thresholds %</span>
+				<p:inputText value="#{builder.thresholds}" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.abc}">
+				<span class="label" title="One name more than thresholds, separated by commas">Classes</span>
+				<p:inputText value="#{builder.classes}" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+			</h:panelGroup>
+
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.method == 'TOP'}">
+				<span class="label" title="How many elements">Number</span>
+				<p:spinner value="#{builder.count}" min="1" thousandSeparator="" styleClass="ui-spinner">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:spinner>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.method == 'SHARE'}">
+				<span class="label" title="The elements whose cumulative share starts below this percentage">Share %</span>
+				<p:inputNumber value="#{builder.share}" minValue="0" maxValue="100" decimalPlaces="1" styleClass="gma-input input">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputNumber>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.method == 'CONDITION'}">
+				<span class="label" title="One or two comparisons joined by 'and', e.g. &gt;1000 or &gt;=100 and &lt;1000">Condition</span>
+				<p:inputText value="#{builder.condition}" placeholder="&gt;1000" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{not builder.abc}">
+				<span class="label" title="The name of an element for all other elements; empty: none">Rest</span>
+				<p:inputText value="#{builder.rest}" placeholder="none" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+			</h:panelGroup>
+		</div>
+
+		<p:divider align="center">
+			<span class="ui-tag" title="The value each element is ranked by: the elements named here; a dimension not named takes the View's filter, or its total">Ranked by</span>
+		</p:divider>
+		<div style="box-sizing:border-box;display:grid;grid-gap:10px 20px;grid-template-columns: 1fr 1fr max-content;align-items: center;">
+			<ui:repeat value="#{builder.values}" var="row">
+				<p:selectOneMenu value="#{row.dimension}" style="width:100%">
+					<p:ajax process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+					<f:selectItem itemLabel="Select Dimension..." itemValue="#{null}" />
+					<f:selectItems value="#{builder.dimensions}" var="d" itemLabel="#{d}" itemValue="#{d}" />
+				</p:selectOneMenu>
+				<p:inputText value="#{row.element}" placeholder="element, e.g. Umsatz" styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" listener="#{builder.notifyChange()}" />
+				</p:inputText>
+				<p:commandLink title="remove" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" action="#{builder.removeValue(row)}">
+					<span class="material-symbols-outlined">delete</span>
+				</p:commandLink>
+			</ui:repeat>
+			<p:commandLink title="add a dimension" process="@this" update="@(.rankingPanel) @(.dynamicPreview)" action="#{builder.addValue()}" style="grid-column:1;">
+				<span class="material-symbols-outlined">add</span>
+			</p:commandLink>
+		</div>
+
+		<h:panelGroup layout="block" rendered="#{not empty builder.problem}" style="padding-top:10px;">
+			<p:staticMessage severity="warn" summary="" detail="#{builder.problem}" style="width:100%;" />
+		</h:panelGroup>
+		<h:panelGroup layout="block" style="padding-top:10px;" styleClass="hint">
+			<h:outputText value="The members are calculated when a View shows the element; the preview shows its classes." />
+		</h:panelGroup>
+	</h:panelGroup>
+</ui:composition>

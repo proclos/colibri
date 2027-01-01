@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+    <div class="panel iconPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr;grid-template-rows: repeat(8,max-content) 1fr;align-items:center;margin-top: 70px;padding-left:10px;padding-right:10px;">
+
+        <p:commandLink action="#{elementSelection.addAllToSample()}" title="add all" styleClass="commandLink icon-x" style="text-align:center;" process="@this" update="@parent:selection @parent:selectedCount" global="false">
+            <span class="material-symbols-outlined">keyboard_double_arrow_right</span>
+        </p:commandLink>
+
+        <p:commandLink action="#{elementSelection.addToSample(0)}" styleClass="commandLink icon-x" style="text-align:center;" title="add selected" process="@this" update="@parent:selection @parent:selectedCount" global="true">
+            <span class="material-symbols-outlined">keyboard_arrow_right</span>
+        </p:commandLink>
+
+        <p:commandLink id="level1" title="root level" action="#{elementSelection.treeModel.setOpenLevel(0)}" process="@this" update="@parent:selectTree" global="false" styleClass="commandLink icon-x">
+            <span class="material-symbols-outlined" style="font-size: 16;margin-left:5px;">counter_1</span>
+        </p:commandLink>
+
+        <p:commandLink id="level2" title="second level" action="#{elementSelection.treeModel.setOpenLevel(1)}" process="@this" update="@parent:selectTree" global="false" styleClass="commandLink icon-x">
+            <span class="material-symbols-outlined" style="font-size: 16;margin-left:5px;">counter_2</span>
+        </p:commandLink>
+        <p:commandLink id="level3" title="third level" action="#{elementSelection.treeModel.setOpenLevel(2)}" process="@this" update="@parent:selectTree" global="false" styleClass="commandLink icon-x">
+            <span class="material-symbols-outlined" style="font-size: 16;margin-left:5px;">counter_3</span>
+        </p:commandLink>
+        <p:commandLink id="level4" title="fourth level" action="#{elementSelection.treeModel.setOpenLevel(3)}" process="@this" update="@parent:selectTree" global="false" styleClass="commandLink icon-x">
+            <span class="material-symbols-outlined" style="font-size: 16;margin-left:5px;">counter_4</span>
+        </p:commandLink>
+
+        <p:commandLink action="#{elementSelection.removeFromSample()}" title="remove selected" style="text-align:center;" styleClass="commandLink icon-x" process="@this" update="@parent:selection @parent:selectedCount" global="false">
+            <span class="material-symbols-outlined">keyboard_arrow_left</span>
+        </p:commandLink>
+
+        <p:commandLink action="#{elementSelection.removeAllFromSample()}" title="remove all" styleClass="commandLink icon-x" style="text-align:center;" process="@this" update="@parent:selection @parent:selectedCount" global="false">
+            <span class="material-symbols-outlined">keyboard_double_arrow_left</span>
+        </p:commandLink>
+
+
+        <span />
+
+    </div>
+
+</ui:composition>

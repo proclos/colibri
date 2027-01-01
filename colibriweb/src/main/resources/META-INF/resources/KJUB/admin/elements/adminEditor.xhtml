@@ -1,0 +1,73 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<div id="body-content-panel" class="panel adminPanel #{pageName} #{scopeClass}" style="--list-height:250px;height:calc(100vh - 140px);overflow:auto;">
+		<ui:insert name="menu" />
+		<p:divider align="center" styleClass="topDivider">
+			<span class="ui-tag">Users</span>
+		</p:divider>
+		<ui:decorate id="userList" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="display:contents;">
+			<ui:param name="module" value="#{accountModule.list}" />
+			<ui:param name="label" value="User" />
+			<ui:param name="labels" value="User" />
+			<ui:param name="helpTopic" value="admin" />
+			<ui:define name="specificPanel">
+				<p:remoteCommand name="openAdminUserById" action="#{accountModule.editor.open}" process="@this" update=":userEditor:userEditorPanel" />
+			</ui:define>
+
+			<ui:define name="link">
+				<p:commandLink styleClass="ellipsisLink" value="#{col.eval(result)}" title="#{col.eval(result)}" onclick="openAdminUserById([{name:'id', value:'#{result.id}'}]); return false;" />
+			</ui:define>
+
+		</ui:decorate>
+
+		<p:divider align="center">
+			<span class="ui-tag">Groups</span>
+		</p:divider>
+
+		<ui:decorate id="groupList" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="display:contents;">
+			<ui:param name="module" value="#{groupModule.list}" />
+			<ui:param name="label" value="User Group" />
+			<ui:param name="labels" value="User Groups" />
+			<ui:param name="helpTopic" value="admin" />
+			<ui:define name="specificPanel">
+				<p:remoteCommand name="openAdminGroupById" action="#{groupModule.editor.open}" process="@this" update=":groupEditor:groupEditorPanel" />
+			</ui:define>
+
+			<ui:define name="link">
+				<p:commandLink styleClass="ellipsisLink" value="#{col.eval(result)}" title="#{col.eval(result)}" onclick="openAdminGroupById([{name:'id', value:'#{result.id}'}]); return false;" />
+			</ui:define>
+
+		</ui:decorate>
+
+		<p:divider align="center">
+			<span class="ui-tag">Roles</span>
+		</p:divider>
+		<ui:decorate id="roleList" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="display:contents;" rendered="#{security.hasAdminPermission()}">
+			<ui:param name="module" value="#{roleModule.list}" />
+			<ui:param name="label" value="User Role" />
+			<ui:param name="labels" value="User Roles" />
+			<ui:param name="helpTopic" value="admin" />
+
+			<ui:define name="specificPanel">
+				<p:remoteCommand name="openAdminRoleById" action="#{roleModule.editor.open}" process="@this" update=":roleEditor:roleEditorPanel" />
+			</ui:define>
+
+			<ui:define name="link">
+				<p:commandLink styleClass="ellipsisLink" value="#{col.eval(result)}" title="#{col.eval(result)}" onclick="openAdminRoleById([{name:'id', value:'#{result.id}'}]); return false;" />
+			</ui:define>
+
+
+		</ui:decorate>
+		<p:divider align="center">
+			<span class="ui-tag">Tags</span>
+		</p:divider>
+		<ui:include src="/resources/templates/common/tags/tagAdmin.xhtml" />
+		<ui:fragment rendered="#{accessTokenAdmin.available}">
+			<p:divider align="center">
+				<span class="ui-tag">Access tokens</span>
+			</p:divider>
+			<ui:include src="/resources/templates/common/accessTokenAdmin.xhtml" />
+		</ui:fragment>
+	</div>
+</ui:composition>

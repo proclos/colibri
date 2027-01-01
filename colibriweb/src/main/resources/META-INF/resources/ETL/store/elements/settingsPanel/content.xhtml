@@ -1,0 +1,56 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:f="jakarta.faces.core"
+	xmlns:h="jakarta.faces.html"
+	xmlns:p="primefaces">
+	<h:form id="settingsPanel">
+		<p:panel visible="#{editor.settingsPanel.expanded}" widgetVar="#{editor.settingsPanel.clientWidgetVar}" styleClass="settingsPanel leftEditor"
+			closable="false">
+
+			<f:facet name="header">
+				<div style="display:grid;grid-gap:20px;grid-template-columns:1fr auto;align-items:center;">
+					<div>
+						<p:inputText readonly="true" value="#{entity.connector}"
+							style="margin-left:15px;opacity:1;color:black;background:#{entity.getStatusColor()}" />
+					</div>
+				</div>
+			</f:facet>
+			<div class="infoHead">
+				<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:80px 1fr; align-items:center;grid-template-rows:auto">
+
+					<span class="label">Name</span>
+					<span class="value" title="#{entity.name}">#{entity.name}</span>
+
+					<span class="label">Project</span>
+					<h:outputText styleClass="value" value="#{entity.project.name}" title="#{entity.project.name}"
+						rendered="#{not security.hasManagePermission()}" />
+					<p:link styleClass="link" value="#{entity.project.name}" title="#{entity.project.name}"
+						outcome="/ETL/project/edit.xhtml" rendered="#{security.hasManagePermission()}">
+						<f:param name="id" value="#{entity.project.id}" />
+					</p:link>
+
+					<span class="label">Locator</span>
+					<h:outputText styleClass="value" value="#{entity.locator}" />
+
+					<span class="label">Schema</span>
+					<h:outputText styleClass="value" value="#{entity.schemaName}" />
+
+					<span class="label">Table</span>
+					<h:outputText styleClass="value" value="#{entity.tableName}" />
+
+					<span class="label">Modified</span>
+					<h:outputText styleClass="value" value="#{entity.modificationDate}" converter="instantConverter">
+						<f:attribute name="pattern" value="dd.MM.yyyy, HH:mm" />
+					</h:outputText>
+
+					<span class="label">Responsible</span>
+					<h:outputText styleClass="value" value="#{entity.project.contactPerson}" />
+
+				</div>
+
+			</div>
+		</p:panel>
+	</h:form>
+
+</ui:composition>

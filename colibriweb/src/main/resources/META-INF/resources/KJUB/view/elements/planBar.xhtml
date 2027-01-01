@@ -1,0 +1,28 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The planning bar (colibriweb-architecture §3.15): a second line of the View table's header while planning is on, with
+     the user's edit sessions on the cubes of the view's database (save, undo), copy a version and the take-over of the
+     View's forecasts. Inside viewForm, so its id is viewForm:viewTable:planBar; the dialogs are in planning.xhtml. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:panelGroup id="planBar" layout="block">
+		<ui:fragment rendered="#{editor.planning.planningAvailable and editor.planning.planningEnabled}">
+			<div class="planBar" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:6px;">
+				<span class="label">Planning</span>
+				<ui:repeat value="#{editor.planning.planSessions}" var="planSession">
+					<span class="value">#{planSession.variant()}#{planSession.cube() ne editor.viewDetail.selectedCube.name ? ' of '.concat(planSession.cube()) : ''}: #{planSession.writes()} change(s) not saved</span>
+					<p:commandButton value="save" icon="pi pi-save" title="keep the changes of #{planSession.variant()}" action="#{editor.planning.commitPlanSession(planSession.cube(), planSession.variant())}" process="@this" update=":viewForm:viewTable:planBar :messages" />
+					<p:commandButton value="undo" icon="pi pi-undo" title="undo every change of #{planSession.variant()} since the last save" action="#{editor.planning.undoPlanSession(planSession.cube(), planSession.variant())}" process="@this" update=":viewForm:viewTable :messages">
+						<p:confirm type="popup" message="Undo every change of #{planSession.variant()} since the last save?" />
+					</p:commandButton>
+				</ui:repeat>
+				<ui:fragment rendered="#{empty editor.planning.planSessions}">
+					<span class="value">#{editor.planning.planHere ? 'click a number to change it' : 'click a forecast to take it over into a planning cube'}</span>
+				</ui:fragment>
+				<p:commandButton value="copy a version" icon="pi pi-copy" title="fill a plan variant from the real data or another variant, for a period if you like (last year's actuals as next year's plan)" action="#{editor.planning.prepareCopy()}" process="@this" update="@none" rendered="#{editor.planning.planHere}" />
+				<p:commandButton value="take over forecasts" icon="pi pi-arrow-right" title="write the forecasts this View shows into a plan variant of a planning cube" action="#{editor.planning.takeOverForecasts()}" process="@this" update=":messages" rendered="#{not empty editor.planning.takeoverCubes and editor.planning.forecastsAvailable}" />
+			</div>
+		</ui:fragment>
+	</h:panelGroup>
+
+
+</ui:composition>

@@ -1,0 +1,19 @@
+/.settings/
+/.project
+/.metadata/
+etlstandalone/.project
+target/dependencies.txt
+colibriweb/src/test/java/com/proclos/BackupRestoreTest.java
+/RemoteSystemsTempFiles/
+
+# Read-only local clone of the real C++ Palo/Jedox source, used only as
+# reference material when comparing against native/fluxolap. Never to be
+# committed -- see project memory "native/palo is read-only reference".
+/native/palo/
+
+# The documentation site built by scripts/build-doc-site.sh (Zensical) from resource/doc
+/resource/doc-site/
+/resource/doc-build/
+/resource/.cache/
+/temp/
+scripts/__pycache__/

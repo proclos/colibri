@@ -1,0 +1,5 @@
+/* The theme caps the page (navigation, content, table of contents) at 61rem, which leaves wide screens mostly
+   empty and keeps tables and diagrams small. The side columns keep their width; the content gets the rest. */
+.md-grid {
+  max-width: 90rem;
+}

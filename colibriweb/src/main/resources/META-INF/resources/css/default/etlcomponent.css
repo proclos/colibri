@@ -1,0 +1,261 @@
+.componentTree {
+    --indent: 20px;
+    --baseWidth: 956px;
+}
+
+.CodeMirror {
+    min-height: 80px;
+    height: auto;
+    overflow-y: hidden;
+}
+
+body .ui-overlaypanel.fieldset .ui-overlaypanel-content {
+    padding: 0px 3px 10px 3px
+}
+
+body .ui-overlaypanel.fieldset .ui-overlaypanel-content .label {
+    --text-color: #444;
+}
+
+body .componentTree {
+    min-height: 400px;
+}
+
+body .componentTree .material-symbols-outlined,
+body .componentTree .material-icons-outlined {
+    --icon-font-size: 18px;
+}
+
+body .componentTree .ui-menubar .ui-menuitem-link {
+    padding: 0px 10px;
+}
+
+body .ui-widget-content.ui-menu-list.ui-menu-child>.ui-menuitem.ui-widget {
+    padding: 3px 0px;
+}
+
+body .componentTree .ui-menuitem-link.ui-submenu-link {
+    margin-right: 15px;
+}
+
+body .componentTree .ui-widget-content.ui-menu-list.ui-helper-clearfix.ui-menu-child {
+    width: max-content;
+}
+
+body .componentTree .group1 {
+    background: #f4ffe4;
+}
+
+body .componentTree .group2 {
+    background: #e9fff8;
+}
+
+body .componentTree .group1:has(.connection) {
+    background: rgb(from var(--connection-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.source) {
+    background: rgb(from var(--transform-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.extract) {
+    background: rgb(from var(--extract-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.transform) {
+    background: rgb(from var(--transform-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.job) {
+    background: rgb(from var(--job-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.load) {
+    background: rgb(from var(--load-color) r g b / 0.7);
+}
+
+body .componentTree .group1:has(.project) {
+    background: rgb(from var(--project-color) r g b / 0.7);
+}
+
+body .componentTree .group2:has(.code) {
+    background: var(--scope-bg-gray)
+}
+
+body .componentTree .layout {
+    padding: 3px 3px;
+    margin-left: calc(var(--indent));
+}
+
+body .componentTree .defaultNode .ui-outputlabel-label {
+    padding-left: 5px;
+    vertical-align: middle;
+    padding-top: 5px;
+}
+
+body .componentTree .group1 .settingsTreeItem {
+    display: grid;
+    grid-template-columns: 65px auto;
+    align-items: center;
+    grid-gap: 5px;
+}
+
+body .componentTree .group1 .boolean .settingsTreeItem {
+    display: grid;
+    grid-template-columns: auto 20px;
+    align-items: center;
+    grid-gap: 5px;
+}
+
+body .componentTree .group2 .settingsTreeItem {
+    display: grid;
+    grid-template-columns: 65px auto;
+    align-items: center;
+    grid-gap: 5px;
+}
+
+body .componentTree .layout .settingsTreeItem .icon-x,
+body .componentTree .layout .settingsTreeItem .ui-inputfield {
+    height: 20px;
+}
+
+body .componentTree .group1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 5px;
+}
+
+body .componentTree .defaultNode {
+    border: solid;
+    border-radius: 8px;
+    border-width: 1px 0px 0px 1px;
+    border-color: var(--scope-bg-gray);
+}
+
+body .componentTree .layout .label {
+    font-style: italic;
+}
+
+.activeDrop {
+    background: rgba(var(--primary-color-rgb), .5);
+}
+
+.componentTree .ui-autocomplete {
+    overflow: hidden;
+}
+
+.componentTree .ui-inputfield {
+    padding: 3px 0px 0px 5px;
+}
+
+.componentTree .ui-inputtext {
+    width: 200px;
+}
+
+.componentTree .ui-autocomplete {
+    width: 200px;
+}
+
+.componentTree .ui-autocomplete .ui-inputfield {
+    width: 100%;
+}
+
+.componentTree .optional .ui-inputfield {
+    opacity: 0.9;
+}
+
+.componentTree .icon-x {
+    color: rgba(0, 0, 0, .6);
+}
+/* job editor: an import made the job manual although its project file runs it by itself */
+.jobClearance {
+    padding: var(--padding);
+    border-left: 3px solid var(--job-color);
+    background: var(--scope-bg-gray);
+}
+
+/* The DimensionLoad's meanings panel (ETL/load/elements/settingsEditor/meanings.xhtml) */
+.meaningsPanel {
+    margin-top: var(--grid-gap);
+    display: grid;
+    grid-gap: var(--grid-gap);
+}
+
+.meaningsHead,
+.meaningsBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+    align-items: center;
+}
+
+.meaningsBar .input {
+    min-width: 260px;
+}
+
+.meaningsCount,
+.meaningsContext,
+.meaningsFromSource {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.meaningsTable .meaningsElement {
+    width: 30%;
+    vertical-align: top;
+}
+
+.meaningsInput {
+    width: 100%;
+}
+
+.meaningsSuggestion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+    align-items: center;
+    margin-top: 4px;
+    padding: 4px 6px;
+    background: #f4f8ff;
+    border-left: 3px solid #7a9cd6;
+}
+
+.meaningsUnclear {
+    background: #fff8ec;
+    border-left-color: #d6a25a;
+}
+
+.meaningsOrphans {
+    display: grid;
+    grid-gap: 4px;
+}
+
+.meaningsOrphan {
+    display: flex;
+    gap: var(--grid-gap);
+    align-items: center;
+}
+
+/* ETL project settings: beside the fields, the description over the guide for AI models, together as high as
+   the description was alone (200px) */
+.projectTexts {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    grid-gap: var(--grid-gap);
+    height: 200px;
+}
+
+.projectTexts .projectHeadText {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.projectGuide {
+    display: grid;
+}
+
+.projectGuide .input {
+    font-family: var(--font-mono, monospace);
+}

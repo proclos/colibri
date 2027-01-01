@@ -1,0 +1,12 @@
+<!-- The favourite star of a dashboard, in front of its help icon (a View has its star in its left panel). Params: favorites
+     (the module's list), entityId. It is the reader's own mark and changes nothing of the dashboard, so the report page shows it too. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<h:panelGroup id="favoriteButton" style="display:contents;">
+		<p:commandLink id="favOff" type="submit" styleClass="commandLink icon-x iconOnly" title="add to favorits" delay="100" global="false" rendered="#{not favorites.isFavorit(entityId)}" action="#{favorites.addToFavorits(entityId)}" process="@this" update="@parent">
+			<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+		</p:commandLink>
+		<p:commandLink id="favOn" type="submit" styleClass="commandLink icon-x favorite iconOnly" title="remove from favorits" delay="100" global="false" rendered="#{favorites.isFavorit(entityId)}" action="#{favorites.removeFromFavorits(entityId)}" process="@this" update="@parent">
+			<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+		</p:commandLink>
+	</h:panelGroup>
+</ui:composition>

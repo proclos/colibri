@@ -1,0 +1,10 @@
+CREATE TABLE "Town" ("ID" INTEGER PRIMARY KEY, "NAME" VARCHAR(100), "REGION" VARCHAR(100), "CAPITAL" VARCHAR(100), "POPULATION" INTEGER);
+INSERT INTO "Town" VALUES (1, 'Graz', 'South', 'yes', 300000), (2, 'Leoben', 'South', 'no', 25000), (3, 'Linz', 'North', 'yes', 210000), (4, 'Steyr', 'North', 'no', 38000);
+CREATE TABLE "Fact" ("TOWN_ID" INTEGER, "VALUE" INTEGER);
+INSERT INTO "Fact" VALUES (1, 10), (1, 5), (2, 7), (3, 20), (4, 1);
+CREATE TABLE "Item" ("ID" INTEGER PRIMARY KEY, "NAME" VARCHAR(100), "GRP" VARCHAR(100), "WEIGHT" INTEGER);
+INSERT INTO "Item" SELECT i, 'Item ' || i, 'Group ' || (i % 100), i % 997 FROM generate_series(1, 100000) i;
+CREATE TABLE "Month" ("ID" INTEGER PRIMARY KEY, "NAME" VARCHAR(20));
+INSERT INTO "Month" SELECT m, 'M' || lpad(m::text, 2, '0') FROM generate_series(1, 10) m;
+CREATE TABLE "BigFact" ("ITEM_ID" INTEGER, "MONTH_ID" INTEGER, "VALUE" INTEGER);
+INSERT INTO "BigFact" SELECT i, m, (i + m) % 100 + 1 FROM generate_series(1, 100000) i, generate_series(1, 10) m;

@@ -1,0 +1,134 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<div style="box-sizing:border-box;display:grid;grid-gap:0px;grid-template-columns: 1fr;">
+		<div>
+			<h:panelGroup id="configPanel" />
+			<p:divider align="center">
+				<span class="ui-tag">Filters</span>
+			</p:divider>
+			<p:dataTable id="filterEdit" value="#{element.filterBuilder}" var="ui" skipChildren="false" widgetVar="filterEdit" resizableColumns="false" dynamic="true" rowKey="#{ui.id}" draggableRows="true" style="width:100%" styleClass="#{element.filterBuilder.blockCount gt 1 ? 'filter-blocks' : 'filter-single-block'}" selection="#{element.filterBuilder.selectedFilter}" selectionMode="single">
+
+				<f:facet name="header">
+					<div style="display:grid;grid-template-columns:1fr;align-items: center;" class="subheader">
+						<div>
+							<p:commandButton id="create" type="submit" title="add a rule to the last block" icon="pi pi-pen-to-square" actionListener="#{element.filterBuilder.filterEdit.create()}" disabled="#{not element.filterBuilder.filterEdit.canCreateNewItem()}" process="@this" update="filterEdit" value="create">
+							</p:commandButton>
+							<p:commandButton id="createBlock" type="submit" title="start a new block of rules: an element is taken if any block selects it" icon="pi pi-plus" actionListener="#{element.filterBuilder.createBlock()}" disabled="#{not element.filterBuilder.filterEdit.canCreateNewItem()}" process="@this" update="filterEdit" value="new block" style="margin-left:6px">
+							</p:commandButton>
+						</div>
+					</div>
+				</f:facet>
+
+				<p:ajax event="rowReorder" listener="#{element.filterBuilder.onRowReorder}" process="@this" update="@this" />
+
+				<p:headerRow field="block">
+					<p:column colspan="7" styleClass="filter-block">
+						<span class="ui-tag filter-block-or" style="#{ui.block eq 0 ? 'visibility:hidden' : ''}">or</span>
+						<span class="filter-block-label">Block #{ui.block + 1}</span>
+						<p:commandLink global="false" title="add a rule to this block" action="#{element.filterBuilder.createInBlock(ui.block)}" process="@this" update="filterEdit" disabled="#{not element.filterBuilder.filterEdit.canCreateNewItem()}" styleClass="commandLink icon-x">
+							<span class="material-symbols-outlined" style="font-size: 20px;vertical-align:middle;">add</span>
+						</p:commandLink>
+					</p:column>
+				</p:headerRow>
+				<p:ajax event="rowSelect" listener="#{element.filterBuilder.onRowSelect}" process="@this" update="@none" />
+				<p:ajax event="rowSelectRadio" listener="#{element.filterBuilder.onRowSelect}" process="@this" update="@none" />
+
+
+				<p:column selectionBox="true" style="width:16px;text-align:center">
+					<f:facet name="header">
+					</f:facet>
+				</p:column>
+
+				<p:column headerText="Value" field="#{ui.sourceFilterValue}" width="30%">
+					<p:inputText id="select" value="#{ui.sourceFilterValue}" onfocus="selectFilterEditRowFromControl(this)" style="width:100%">
+						<p:ajax process="@this" update="@none" listener="#{ui.onFilterSearch()}" />
+						<p:ajax event="focus" process="@this" update="@none" listener="#{ui.select()}" />
+					</p:inputText>
+				</p:column>
+
+				<p:column headerText="Operator" field="#{ui.searchSelector.selection}" width="18%">
+					<div style="display:grid;grid-gap:3px;grid-template-columns:max-content max-content;align-items:center;">
+						<p:selectOneMenu value="#{ui.searchSelector.selection}" placeholder="none" onchange="var $row=$(this).closest('tr'); var $input=$row.find('input[id$=&quot;:select&quot;]'); if($input.length){$input.trigger('focus');}">
+							<f:selectItems value="#{ui.searchSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+							<o:genericEnumConverter />
+							<p:ajax process="@this" update="@none" />
+						</p:selectOneMenu>
+						<p:commandLink type="submit" id="toggleIgnoreCase" action="#{ui.toggleIgnoreCase}" styleClass="commandLink small #{ui.filter.ignoreCase ? '' : 'active'}" title="#{ui.filter.ignoreCase ? 'ignoreCase' : 'matchCase'}" process="@this" update="@this" global="true">
+							<span class="gma-icon material-symbols-outlined" style="font-size: 18px">match_case</span>
+						</p:commandLink>
+					</div>
+				</p:column>
+
+				<p:column headerText="Attribute" field="#{ui.attributeSelector.selection}" width="18%">
+					<p:selectOneMenu value="#{ui.attributeSelector.selection}" placeholder="none" style="width:100%" onchange="var $row=$(this).closest('tr'); var $input=$row.find('input[id$=&quot;:select&quot;]'); if($input.length){$input.trigger('focus');}">
+						<f:selectItem itemLabel="Element" itemValue="#{null}" noSelectionOption="true" />
+						<f:selectItems value="#{ui.attributeSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+						<p:ajax process="@this" update="@none" />
+					</p:selectOneMenu>
+				</p:column>
+
+				<p:column headerText="Mode" field="#{ui.modeSelector.selection}" width="18%">
+					<p:selectOneMenu value="#{ui.modeSelector.selection}" placeholder="none" style="width:100%" onchange="var $row=$(this).closest('tr'); var $input=$row.find('input[id$=&quot;:select&quot;]'); if($input.length){$input.trigger('focus');}">
+						<f:selectItems value="#{ui.modeSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+						<o:genericEnumConverter />
+						<p:ajax process="@this" update="@none" />
+					</p:selectOneMenu>
+				</p:column>
+
+				<p:column headerText="Logic" field="#{ui.acceptSelector.selection}" width="12%">
+					<p:selectOneMenu value="#{ui.acceptSelector.selection}" placeholder="none" style="width:100%" onchange="var $row=$(this).closest('tr'); var $input=$row.find('input[id$=&quot;:select&quot;]'); if($input.length){$input.trigger('focus');}">
+						<f:selectItems value="#{ui.acceptSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem.label}" itemValue="#{selectitem}" />
+						<o:genericEnumConverter />
+						<p:ajax process="@this" update="@none" />
+					</p:selectOneMenu>
+				</p:column>
+
+				<p:column headerText="" style="padding:0px" width="60px">
+					<p:commandLink global="false" title="visibility" action="#{ui.activate()}" process="@this" update="filterEdit" rendered="#{not ui.filter.active}" styleClass="commandLink icon-x" style="">
+						<span class="material-symbols-outlined" style="font-size: 24px;padding-left:2px;">visibility_off</span>
+					</p:commandLink>
+					<p:commandLink global="false" title="visibility" action="#{ui.deactivate()}" process="@this" update="filterEdit" rendered="#{ui.filter.active}" styleClass="commandLink icon-x" style="">
+						<span class="material-symbols-outlined" style="font-size: 24px;padding-left:2px;">visibility</span>
+					</p:commandLink>
+					<p:commandLink global="false" title="delete" action="#{element.filterBuilder.filterEdit.delete(ui)}" process="@this" update="filterEdit" rendered="#{element.filterBuilder.filterEdit.canDeleteItem()}" styleClass="commandLink icon-x" style="">
+						<span class="material-symbols-outlined" style="font-size: 24px;padding-left:2px;">delete</span>
+					</p:commandLink>
+				</p:column>
+
+			</p:dataTable>
+		</div>
+		<div style="box-sizing:border-box;display:grid;grid-gap:10px;grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);padding-top:10px;">
+			<h:panelGroup styleClass="previewPanel">
+				<f:subview id="searchTree">
+					<p:divider align="center">
+						<span class="ui-tag">Search (#{element.filterBuilder.treeModel.count()})</span>
+					</p:divider>
+					<div class="previewPanel attribute">
+						<ui:include src="/ETL/panels/previewTree.xhtml">
+							<ui:param name="treeModel" value="#{element.filterBuilder.treeModel}" />
+							<ui:param name="noExport" value="true" />
+							<ui:param name="noFocus" value="true" />
+							<ui:param name="noAttributeSelect" value="true" />
+						</ui:include>
+					</div>
+				</f:subview>
+			</h:panelGroup>
+			<h:panelGroup styleClass="previewPanel" style="--attribute-width:13.5rem;">
+				<p:divider id="previewCount" align="center">
+					<span class="ui-tag">Preview (#{element.previewTreeModel.count()})</span>
+				</p:divider>
+				<div class="previewPanel attribute">
+					<ui:include src="/ETL/panels/previewTree.xhtml">
+						<ui:param name="treeModel" value="#{element.previewTreeModel}" />
+						<ui:param name="attributeSelector" value="#{element.attributeSelector}" />
+						<ui:param name="noSort" value="true" />
+						<ui:param name="noFocus" value="true" />
+					</ui:include>
+				</div>
+			</h:panelGroup>
+		</div>
+	</div>
+
+
+</ui:composition>

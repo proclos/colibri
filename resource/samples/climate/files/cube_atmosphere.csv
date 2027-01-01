@@ -1,0 +1,2557 @@
+Year,Month,Measure,value
+1880,Apr,Temperature anomaly (C),-0.17
+1880,Aug,Temperature anomaly (C),-0.11
+1880,Dec,Temperature anomaly (C),-0.18
+1880,Feb,Temperature anomaly (C),-0.26
+1880,Jan,Temperature anomaly (C),-0.19
+1880,Jul,Temperature anomaly (C),-0.19
+1880,Jun,Temperature anomaly (C),-0.22
+1880,Mar,Temperature anomaly (C),-0.1
+1880,May,Temperature anomaly (C),-0.11
+1880,Nov,Temperature anomaly (C),-0.23
+1880,Oct,Temperature anomaly (C),-0.24
+1880,Sep,Temperature anomaly (C),-0.15
+1881,Apr,Temperature anomaly (C),0.05
+1881,Aug,Temperature anomaly (C),-0.04
+1881,Dec,Temperature anomaly (C),-0.08
+1881,Feb,Temperature anomaly (C),-0.15
+1881,Jan,Temperature anomaly (C),-0.2
+1881,Jul,Temperature anomaly (C),0
+1881,Jun,Temperature anomaly (C),-0.19
+1881,Mar,Temperature anomaly (C),0.03
+1881,May,Temperature anomaly (C),0.05
+1881,Nov,Temperature anomaly (C),-0.19
+1881,Oct,Temperature anomaly (C),-0.22
+1881,Sep,Temperature anomaly (C),-0.16
+1882,Apr,Temperature anomaly (C),-0.16
+1882,Aug,Temperature anomaly (C),-0.08
+1882,Dec,Temperature anomaly (C),-0.37
+1882,Feb,Temperature anomaly (C),0.13
+1882,Jan,Temperature anomaly (C),0.16
+1882,Jul,Temperature anomaly (C),-0.17
+1882,Jun,Temperature anomaly (C),-0.23
+1882,Mar,Temperature anomaly (C),0.04
+1882,May,Temperature anomaly (C),-0.14
+1882,Nov,Temperature anomaly (C),-0.17
+1882,Oct,Temperature anomaly (C),-0.24
+1882,Sep,Temperature anomaly (C),-0.15
+1883,Apr,Temperature anomaly (C),-0.19
+1883,Aug,Temperature anomaly (C),-0.14
+1883,Dec,Temperature anomaly (C),-0.12
+1883,Feb,Temperature anomaly (C),-0.37
+1883,Jan,Temperature anomaly (C),-0.3
+1883,Jul,Temperature anomaly (C),-0.08
+1883,Jun,Temperature anomaly (C),-0.07
+1883,Mar,Temperature anomaly (C),-0.13
+1883,May,Temperature anomaly (C),-0.18
+1883,Nov,Temperature anomaly (C),-0.25
+1883,Oct,Temperature anomaly (C),-0.11
+1883,Sep,Temperature anomaly (C),-0.22
+1884,Apr,Temperature anomaly (C),-0.4
+1884,Aug,Temperature anomaly (C),-0.28
+1884,Dec,Temperature anomaly (C),-0.31
+1884,Feb,Temperature anomaly (C),-0.08
+1884,Jan,Temperature anomaly (C),-0.13
+1884,Jul,Temperature anomaly (C),-0.31
+1884,Jun,Temperature anomaly (C),-0.35
+1884,Mar,Temperature anomaly (C),-0.36
+1884,May,Temperature anomaly (C),-0.34
+1884,Nov,Temperature anomaly (C),-0.34
+1884,Oct,Temperature anomaly (C),-0.25
+1884,Sep,Temperature anomaly (C),-0.27
+1885,Apr,Temperature anomaly (C),-0.42
+1885,Aug,Temperature anomaly (C),-0.32
+1885,Dec,Temperature anomaly (C),-0.11
+1885,Feb,Temperature anomaly (C),-0.34
+1885,Jan,Temperature anomaly (C),-0.59
+1885,Jul,Temperature anomaly (C),-0.34
+1885,Jun,Temperature anomaly (C),-0.44
+1885,Mar,Temperature anomaly (C),-0.27
+1885,May,Temperature anomaly (C),-0.46
+1885,Nov,Temperature anomaly (C),-0.25
+1885,Oct,Temperature anomaly (C),-0.24
+1885,Sep,Temperature anomaly (C),-0.29
+1886,Apr,Temperature anomaly (C),-0.29
+1886,Aug,Temperature anomaly (C),-0.31
+1886,Dec,Temperature anomaly (C),-0.26
+1886,Feb,Temperature anomaly (C),-0.51
+1886,Jan,Temperature anomaly (C),-0.45
+1886,Jul,Temperature anomaly (C),-0.18
+1886,Jun,Temperature anomaly (C),-0.35
+1886,Mar,Temperature anomaly (C),-0.44
+1886,May,Temperature anomaly (C),-0.25
+1886,Nov,Temperature anomaly (C),-0.28
+1886,Oct,Temperature anomaly (C),-0.28
+1886,Sep,Temperature anomaly (C),-0.24
+1887,Apr,Temperature anomaly (C),-0.35
+1887,Aug,Temperature anomaly (C),-0.36
+1887,Dec,Temperature anomaly (C),-0.34
+1887,Feb,Temperature anomaly (C),-0.57
+1887,Jan,Temperature anomaly (C),-0.72
+1887,Jul,Temperature anomaly (C),-0.26
+1887,Jun,Temperature anomaly (C),-0.25
+1887,Mar,Temperature anomaly (C),-0.36
+1887,May,Temperature anomaly (C),-0.31
+1887,Nov,Temperature anomaly (C),-0.26
+1887,Oct,Temperature anomaly (C),-0.36
+1887,Sep,Temperature anomaly (C),-0.26
+1888,Apr,Temperature anomaly (C),-0.21
+1888,Aug,Temperature anomaly (C),-0.16
+1888,Dec,Temperature anomaly (C),-0.05
+1888,Feb,Temperature anomaly (C),-0.37
+1888,Jan,Temperature anomaly (C),-0.34
+1888,Jul,Temperature anomaly (C),-0.11
+1888,Jun,Temperature anomaly (C),-0.18
+1888,Mar,Temperature anomaly (C),-0.42
+1888,May,Temperature anomaly (C),-0.23
+1888,Nov,Temperature anomaly (C),0.02
+1888,Oct,Temperature anomaly (C),0.01
+1888,Sep,Temperature anomaly (C),-0.12
+1889,Apr,Temperature anomaly (C),0.08
+1889,Aug,Temperature anomaly (C),-0.21
+1889,Dec,Temperature anomaly (C),-0.29
+1889,Feb,Temperature anomaly (C),0.16
+1889,Jan,Temperature anomaly (C),-0.1
+1889,Jul,Temperature anomaly (C),-0.08
+1889,Jun,Temperature anomaly (C),-0.11
+1889,Mar,Temperature anomaly (C),0.05
+1889,May,Temperature anomaly (C),-0.02
+1889,Nov,Temperature anomaly (C),-0.34
+1889,Oct,Temperature anomaly (C),-0.26
+1889,Sep,Temperature anomaly (C),-0.24
+1890,Apr,Temperature anomaly (C),-0.3
+1890,Aug,Temperature anomaly (C),-0.4
+1890,Dec,Temperature anomaly (C),-0.32
+1890,Feb,Temperature anomaly (C),-0.46
+1890,Jan,Temperature anomaly (C),-0.43
+1890,Jul,Temperature anomaly (C),-0.29
+1890,Jun,Temperature anomaly (C),-0.25
+1890,Mar,Temperature anomaly (C),-0.41
+1890,May,Temperature anomaly (C),-0.4
+1890,Nov,Temperature anomaly (C),-0.45
+1890,Oct,Temperature anomaly (C),-0.26
+1890,Sep,Temperature anomaly (C),-0.37
+1891,Apr,Temperature anomaly (C),-0.28
+1891,Aug,Temperature anomaly (C),-0.18
+1891,Dec,Temperature anomaly (C),-0.04
+1891,Feb,Temperature anomaly (C),-0.47
+1891,Jan,Temperature anomaly (C),-0.34
+1891,Jul,Temperature anomaly (C),-0.18
+1891,Jun,Temperature anomaly (C),-0.21
+1891,Mar,Temperature anomaly (C),-0.18
+1891,May,Temperature anomaly (C),-0.17
+1891,Nov,Temperature anomaly (C),-0.32
+1891,Oct,Temperature anomaly (C),-0.22
+1891,Sep,Temperature anomaly (C),-0.16
+1892,Apr,Temperature anomaly (C),-0.34
+1892,Aug,Temperature anomaly (C),-0.27
+1892,Dec,Temperature anomaly (C),-0.4
+1892,Feb,Temperature anomaly (C),-0.12
+1892,Jan,Temperature anomaly (C),-0.3
+1892,Jul,Temperature anomaly (C),-0.32
+1892,Jun,Temperature anomaly (C),-0.22
+1892,Mar,Temperature anomaly (C),-0.4
+1892,May,Temperature anomaly (C),-0.23
+1892,Nov,Temperature anomaly (C),-0.43
+1892,Oct,Temperature anomaly (C),-0.14
+1892,Sep,Temperature anomaly (C),-0.17
+1893,Apr,Temperature anomaly (C),-0.28
+1893,Aug,Temperature anomaly (C),-0.25
+1893,Dec,Temperature anomaly (C),-0.32
+1893,Feb,Temperature anomaly (C),-0.57
+1893,Jan,Temperature anomaly (C),-0.81
+1893,Jul,Temperature anomaly (C),-0.14
+1893,Jun,Temperature anomaly (C),-0.26
+1893,Mar,Temperature anomaly (C),-0.23
+1893,May,Temperature anomaly (C),-0.34
+1893,Nov,Temperature anomaly (C),-0.19
+1893,Oct,Temperature anomaly (C),-0.18
+1893,Sep,Temperature anomaly (C),-0.22
+1894,Apr,Temperature anomaly (C),-0.45
+1894,Aug,Temperature anomaly (C),-0.24
+1894,Dec,Temperature anomaly (C),-0.21
+1894,Feb,Temperature anomaly (C),-0.3
+1894,Jan,Temperature anomaly (C),-0.53
+1894,Jul,Temperature anomaly (C),-0.24
+1894,Jun,Temperature anomaly (C),-0.41
+1894,Mar,Temperature anomaly (C),-0.24
+1894,May,Temperature anomaly (C),-0.32
+1894,Nov,Temperature anomaly (C),-0.26
+1894,Oct,Temperature anomaly (C),-0.23
+1894,Sep,Temperature anomaly (C),-0.28
+1895,Apr,Temperature anomaly (C),-0.22
+1895,Aug,Temperature anomaly (C),-0.17
+1895,Dec,Temperature anomaly (C),-0.15
+1895,Feb,Temperature anomaly (C),-0.43
+1895,Jan,Temperature anomaly (C),-0.41
+1895,Jul,Temperature anomaly (C),-0.17
+1895,Jun,Temperature anomaly (C),-0.21
+1895,Mar,Temperature anomaly (C),-0.33
+1895,May,Temperature anomaly (C),-0.27
+1895,Nov,Temperature anomaly (C),-0.17
+1895,Oct,Temperature anomaly (C),-0.11
+1895,Sep,Temperature anomaly (C),-0.12
+1896,Apr,Temperature anomaly (C),-0.31
+1896,Aug,Temperature anomaly (C),-0.06
+1896,Dec,Temperature anomaly (C),-0.05
+1896,Feb,Temperature anomaly (C),-0.13
+1896,Jan,Temperature anomaly (C),-0.23
+1896,Jul,Temperature anomaly (C),-0.03
+1896,Jun,Temperature anomaly (C),-0.12
+1896,Mar,Temperature anomaly (C),-0.27
+1896,May,Temperature anomaly (C),-0.16
+1896,Nov,Temperature anomaly (C),-0.05
+1896,Oct,Temperature anomaly (C),0.06
+1896,Sep,Temperature anomaly (C),-0.08
+1897,Apr,Temperature anomaly (C),-0.03
+1897,Aug,Temperature anomaly (C),-0.1
+1897,Dec,Temperature anomaly (C),-0.21
+1897,Feb,Temperature anomaly (C),-0.17
+1897,Jan,Temperature anomaly (C),-0.16
+1897,Jul,Temperature anomaly (C),-0.03
+1897,Jun,Temperature anomaly (C),-0.12
+1897,Mar,Temperature anomaly (C),-0.14
+1897,May,Temperature anomaly (C),-0.02
+1897,Nov,Temperature anomaly (C),-0.19
+1897,Oct,Temperature anomaly (C),-0.13
+1897,Sep,Temperature anomaly (C),-0.09
+1898,Apr,Temperature anomaly (C),-0.31
+1898,Aug,Temperature anomaly (C),-0.27
+1898,Dec,Temperature anomaly (C),-0.24
+1898,Feb,Temperature anomaly (C),-0.31
+1898,Jan,Temperature anomaly (C),-0.03
+1898,Jul,Temperature anomaly (C),-0.23
+1898,Jun,Temperature anomaly (C),-0.2
+1898,Mar,Temperature anomaly (C),-0.52
+1898,May,Temperature anomaly (C),-0.31
+1898,Nov,Temperature anomaly (C),-0.39
+1898,Oct,Temperature anomaly (C),-0.35
+1898,Sep,Temperature anomaly (C),-0.22
+1899,Apr,Temperature anomaly (C),-0.21
+1899,Aug,Temperature anomaly (C),-0.09
+1899,Dec,Temperature anomaly (C),-0.27
+1899,Feb,Temperature anomaly (C),-0.39
+1899,Jan,Temperature anomaly (C),-0.17
+1899,Jul,Temperature anomaly (C),-0.16
+1899,Jun,Temperature anomaly (C),-0.32
+1899,Mar,Temperature anomaly (C),-0.37
+1899,May,Temperature anomaly (C),-0.23
+1899,Nov,Temperature anomaly (C),0.12
+1899,Oct,Temperature anomaly (C),-0.04
+1899,Sep,Temperature anomaly (C),-0.05
+1900,Apr,Temperature anomaly (C),-0.1
+1900,Aug,Temperature anomaly (C),-0.09
+1900,Dec,Temperature anomaly (C),-0.07
+1900,Feb,Temperature anomaly (C),-0.06
+1900,Jan,Temperature anomaly (C),-0.37
+1900,Jul,Temperature anomaly (C),-0.13
+1900,Jun,Temperature anomaly (C),-0.1
+1900,Mar,Temperature anomaly (C),0
+1900,May,Temperature anomaly (C),-0.09
+1900,Nov,Temperature anomaly (C),-0.07
+1900,Oct,Temperature anomaly (C),0.09
+1900,Sep,Temperature anomaly (C),-0.06
+1901,Apr,Temperature anomaly (C),-0.03
+1901,Aug,Temperature anomaly (C),-0.2
+1901,Dec,Temperature anomaly (C),-0.28
+1901,Feb,Temperature anomaly (C),-0.11
+1901,Jan,Temperature anomaly (C),-0.22
+1901,Jul,Temperature anomaly (C),-0.15
+1901,Jun,Temperature anomaly (C),-0.12
+1901,Mar,Temperature anomaly (C),0.06
+1901,May,Temperature anomaly (C),-0.15
+1901,Nov,Temperature anomaly (C),-0.17
+1901,Oct,Temperature anomaly (C),-0.29
+1901,Sep,Temperature anomaly (C),-0.23
+1902,Apr,Temperature anomaly (C),-0.28
+1902,Aug,Temperature anomaly (C),-0.3
+1902,Dec,Temperature anomaly (C),-0.43
+1902,Feb,Temperature anomaly (C),-0.09
+1902,Jan,Temperature anomaly (C),-0.17
+1902,Jul,Temperature anomaly (C),-0.28
+1902,Jun,Temperature anomaly (C),-0.32
+1902,Mar,Temperature anomaly (C),-0.28
+1902,May,Temperature anomaly (C),-0.33
+1902,Nov,Temperature anomaly (C),-0.37
+1902,Oct,Temperature anomaly (C),-0.3
+1902,Sep,Temperature anomaly (C),-0.29
+1903,Apr,Temperature anomaly (C),-0.42
+1903,Aug,Temperature anomaly (C),-0.45
+1903,Dec,Temperature anomaly (C),-0.52
+1903,Feb,Temperature anomaly (C),-0.07
+1903,Jan,Temperature anomaly (C),-0.25
+1903,Jul,Temperature anomaly (C),-0.35
+1903,Jun,Temperature anomaly (C),-0.43
+1903,Mar,Temperature anomaly (C),-0.24
+1903,May,Temperature anomaly (C),-0.4
+1903,Nov,Temperature anomaly (C),-0.42
+1903,Oct,Temperature anomaly (C),-0.47
+1903,Sep,Temperature anomaly (C),-0.49
+1904,Apr,Temperature anomaly (C),-0.51
+1904,Aug,Temperature anomaly (C),-0.5
+1904,Dec,Temperature anomaly (C),-0.34
+1904,Feb,Temperature anomaly (C),-0.59
+1904,Jan,Temperature anomaly (C),-0.64
+1904,Jul,Temperature anomaly (C),-0.52
+1904,Jun,Temperature anomaly (C),-0.49
+1904,Mar,Temperature anomaly (C),-0.52
+1904,May,Temperature anomaly (C),-0.52
+1904,Nov,Temperature anomaly (C),-0.19
+1904,Oct,Temperature anomaly (C),-0.4
+1904,Sep,Temperature anomaly (C),-0.56
+1905,Apr,Temperature anomaly (C),-0.34
+1905,Aug,Temperature anomaly (C),-0.2
+1905,Dec,Temperature anomaly (C),-0.14
+1905,Feb,Temperature anomaly (C),-0.6
+1905,Jan,Temperature anomaly (C),-0.36
+1905,Jul,Temperature anomaly (C),-0.27
+1905,Jun,Temperature anomaly (C),-0.29
+1905,Mar,Temperature anomaly (C),-0.22
+1905,May,Temperature anomaly (C),-0.3
+1905,Nov,Temperature anomaly (C),-0.08
+1905,Oct,Temperature anomaly (C),-0.25
+1905,Sep,Temperature anomaly (C),-0.19
+1906,Apr,Temperature anomaly (C),-0.06
+1906,Aug,Temperature anomaly (C),-0.2
+1906,Dec,Temperature anomaly (C),-0.15
+1906,Feb,Temperature anomaly (C),-0.3
+1906,Jan,Temperature anomaly (C),-0.29
+1906,Jul,Temperature anomaly (C),-0.23
+1906,Jun,Temperature anomaly (C),-0.2
+1906,Mar,Temperature anomaly (C),-0.19
+1906,May,Temperature anomaly (C),-0.26
+1906,Nov,Temperature anomaly (C),-0.38
+1906,Oct,Temperature anomaly (C),-0.2
+1906,Sep,Temperature anomaly (C),-0.28
+1907,Apr,Temperature anomaly (C),-0.37
+1907,Aug,Temperature anomaly (C),-0.35
+1907,Dec,Temperature anomaly (C),-0.47
+1907,Feb,Temperature anomaly (C),-0.51
+1907,Jan,Temperature anomaly (C),-0.43
+1907,Jul,Temperature anomaly (C),-0.35
+1907,Jun,Temperature anomaly (C),-0.42
+1907,Mar,Temperature anomaly (C),-0.27
+1907,May,Temperature anomaly (C),-0.46
+1907,Nov,Temperature anomaly (C),-0.47
+1907,Oct,Temperature anomaly (C),-0.23
+1907,Sep,Temperature anomaly (C),-0.34
+1908,Apr,Temperature anomaly (C),-0.45
+1908,Aug,Temperature anomaly (C),-0.47
+1908,Dec,Temperature anomaly (C),-0.5
+1908,Feb,Temperature anomaly (C),-0.33
+1908,Jan,Temperature anomaly (C),-0.45
+1908,Jul,Temperature anomaly (C),-0.36
+1908,Jun,Temperature anomaly (C),-0.39
+1908,Mar,Temperature anomaly (C),-0.56
+1908,May,Temperature anomaly (C),-0.38
+1908,Nov,Temperature anomaly (C),-0.52
+1908,Oct,Temperature anomaly (C),-0.44
+1908,Sep,Temperature anomaly (C),-0.36
+1909,Apr,Temperature anomaly (C),-0.6
+1909,Aug,Temperature anomaly (C),-0.34
+1909,Dec,Temperature anomaly (C),-0.57
+1909,Feb,Temperature anomaly (C),-0.47
+1909,Jan,Temperature anomaly (C),-0.74
+1909,Jul,Temperature anomaly (C),-0.46
+1909,Jun,Temperature anomaly (C),-0.52
+1909,Mar,Temperature anomaly (C),-0.55
+1909,May,Temperature anomaly (C),-0.55
+1909,Nov,Temperature anomaly (C),-0.33
+1909,Oct,Temperature anomaly (C),-0.4
+1909,Sep,Temperature anomaly (C),-0.39
+1910,Apr,Temperature anomaly (C),-0.43
+1910,Aug,Temperature anomaly (C),-0.37
+1910,Dec,Temperature anomaly (C),-0.68
+1910,Feb,Temperature anomaly (C),-0.42
+1910,Jan,Temperature anomaly (C),-0.43
+1910,Jul,Temperature anomaly (C),-0.35
+1910,Jun,Temperature anomaly (C),-0.4
+1910,Mar,Temperature anomaly (C),-0.51
+1910,May,Temperature anomaly (C),-0.35
+1910,Nov,Temperature anomaly (C),-0.58
+1910,Oct,Temperature anomaly (C),-0.41
+1910,Sep,Temperature anomaly (C),-0.39
+1911,Apr,Temperature anomaly (C),-0.55
+1911,Aug,Temperature anomaly (C),-0.44
+1911,Dec,Temperature anomaly (C),-0.23
+1911,Feb,Temperature anomaly (C),-0.59
+1911,Jan,Temperature anomaly (C),-0.63
+1911,Jul,Temperature anomaly (C),-0.43
+1911,Jun,Temperature anomaly (C),-0.51
+1911,Mar,Temperature anomaly (C),-0.61
+1911,May,Temperature anomaly (C),-0.52
+1911,Nov,Temperature anomaly (C),-0.22
+1911,Oct,Temperature anomaly (C),-0.27
+1911,Sep,Temperature anomaly (C),-0.41
+1912,Apr,Temperature anomaly (C),-0.19
+1912,Aug,Temperature anomaly (C),-0.55
+1912,Dec,Temperature anomaly (C),-0.44
+1912,Feb,Temperature anomaly (C),-0.17
+1912,Jan,Temperature anomaly (C),-0.28
+1912,Jul,Temperature anomaly (C),-0.43
+1912,Jun,Temperature anomaly (C),-0.25
+1912,Mar,Temperature anomaly (C),-0.4
+1912,May,Temperature anomaly (C),-0.22
+1912,Nov,Temperature anomaly (C),-0.4
+1912,Oct,Temperature anomaly (C),-0.59
+1912,Sep,Temperature anomaly (C),-0.58
+1913,Apr,Temperature anomaly (C),-0.41
+1913,Aug,Temperature anomaly (C),-0.34
+1913,Dec,Temperature anomaly (C),-0.04
+1913,Feb,Temperature anomaly (C),-0.47
+1913,Jan,Temperature anomaly (C),-0.42
+1913,Jul,Temperature anomaly (C),-0.37
+1913,Jun,Temperature anomaly (C),-0.46
+1913,Mar,Temperature anomaly (C),-0.44
+1913,May,Temperature anomaly (C),-0.45
+1913,Nov,Temperature anomaly (C),-0.21
+1913,Oct,Temperature anomaly (C),-0.33
+1913,Sep,Temperature anomaly (C),-0.35
+1914,Apr,Temperature anomaly (C),-0.31
+1914,Aug,Temperature anomaly (C),-0.17
+1914,Dec,Temperature anomaly (C),-0.05
+1914,Feb,Temperature anomaly (C),-0.11
+1914,Jan,Temperature anomaly (C),0.02
+1914,Jul,Temperature anomaly (C),-0.25
+1914,Jun,Temperature anomaly (C),-0.26
+1914,Mar,Temperature anomaly (C),-0.26
+1914,May,Temperature anomaly (C),-0.22
+1914,Nov,Temperature anomaly (C),-0.17
+1914,Oct,Temperature anomaly (C),-0.04
+1914,Sep,Temperature anomaly (C),-0.18
+1915,Apr,Temperature anomaly (C),0.06
+1915,Aug,Temperature anomaly (C),-0.23
+1915,Dec,Temperature anomaly (C),-0.22
+1915,Feb,Temperature anomaly (C),-0.04
+1915,Jan,Temperature anomaly (C),-0.22
+1915,Jul,Temperature anomaly (C),-0.13
+1915,Jun,Temperature anomaly (C),-0.23
+1915,Mar,Temperature anomaly (C),-0.11
+1915,May,Temperature anomaly (C),-0.06
+1915,Nov,Temperature anomaly (C),-0.14
+1915,Oct,Temperature anomaly (C),-0.25
+1915,Sep,Temperature anomaly (C),-0.21
+1916,Apr,Temperature anomaly (C),-0.31
+1916,Aug,Temperature anomaly (C),-0.28
+1916,Dec,Temperature anomaly (C),-0.82
+1916,Feb,Temperature anomaly (C),-0.15
+1916,Jan,Temperature anomaly (C),-0.14
+1916,Jul,Temperature anomaly (C),-0.37
+1916,Jun,Temperature anomaly (C),-0.5
+1916,Mar,Temperature anomaly (C),-0.29
+1916,May,Temperature anomaly (C),-0.36
+1916,Nov,Temperature anomaly (C),-0.47
+1916,Oct,Temperature anomaly (C),-0.33
+1916,Sep,Temperature anomaly (C),-0.36
+1917,Apr,Temperature anomaly (C),-0.55
+1917,Aug,Temperature anomaly (C),-0.23
+1917,Dec,Temperature anomaly (C),-0.68
+1917,Feb,Temperature anomaly (C),-0.63
+1917,Jan,Temperature anomaly (C),-0.57
+1917,Jul,Temperature anomaly (C),-0.26
+1917,Jun,Temperature anomaly (C),-0.44
+1917,Mar,Temperature anomaly (C),-0.63
+1917,May,Temperature anomaly (C),-0.56
+1917,Nov,Temperature anomaly (C),-0.34
+1917,Oct,Temperature anomaly (C),-0.45
+1917,Sep,Temperature anomaly (C),-0.23
+1918,Apr,Temperature anomaly (C),-0.45
+1918,Aug,Temperature anomaly (C),-0.32
+1918,Dec,Temperature anomaly (C),-0.3
+1918,Feb,Temperature anomaly (C),-0.35
+1918,Jan,Temperature anomaly (C),-0.48
+1918,Jul,Temperature anomaly (C),-0.32
+1918,Jun,Temperature anomaly (C),-0.37
+1918,Mar,Temperature anomaly (C),-0.26
+1918,May,Temperature anomaly (C),-0.43
+1918,Nov,Temperature anomaly (C),-0.12
+1918,Oct,Temperature anomaly (C),-0.06
+1918,Sep,Temperature anomaly (C),-0.17
+1919,Apr,Temperature anomaly (C),-0.13
+1919,Aug,Temperature anomaly (C),-0.33
+1919,Dec,Temperature anomaly (C),-0.43
+1919,Feb,Temperature anomaly (C),-0.24
+1919,Jan,Temperature anomaly (C),-0.2
+1919,Jul,Temperature anomaly (C),-0.29
+1919,Jun,Temperature anomaly (C),-0.36
+1919,Mar,Temperature anomaly (C),-0.21
+1919,May,Temperature anomaly (C),-0.28
+1919,Nov,Temperature anomaly (C),-0.42
+1919,Oct,Temperature anomaly (C),-0.2
+1919,Sep,Temperature anomaly (C),-0.25
+1920,Apr,Temperature anomaly (C),-0.25
+1920,Aug,Temperature anomaly (C),-0.26
+1920,Dec,Temperature anomaly (C),-0.47
+1920,Feb,Temperature anomaly (C),-0.27
+1920,Jan,Temperature anomaly (C),-0.26
+1920,Jul,Temperature anomaly (C),-0.31
+1920,Jun,Temperature anomaly (C),-0.36
+1920,Mar,Temperature anomaly (C),-0.12
+1920,May,Temperature anomaly (C),-0.27
+1920,Nov,Temperature anomaly (C),-0.28
+1920,Oct,Temperature anomaly (C),-0.27
+1920,Sep,Temperature anomaly (C),-0.22
+1921,Apr,Temperature anomaly (C),-0.3
+1921,Aug,Temperature anomaly (C),-0.27
+1921,Dec,Temperature anomaly (C),-0.18
+1921,Feb,Temperature anomaly (C),-0.18
+1921,Jan,Temperature anomaly (C),-0.05
+1921,Jul,Temperature anomaly (C),-0.15
+1921,Jun,Temperature anomaly (C),-0.27
+1921,Mar,Temperature anomaly (C),-0.23
+1921,May,Temperature anomaly (C),-0.3
+1921,Nov,Temperature anomaly (C),-0.15
+1921,Oct,Temperature anomaly (C),-0.03
+1921,Sep,Temperature anomaly (C),-0.19
+1922,Apr,Temperature anomaly (C),-0.23
+1922,Aug,Temperature anomaly (C),-0.33
+1922,Dec,Temperature anomaly (C),-0.2
+1922,Feb,Temperature anomaly (C),-0.45
+1922,Jan,Temperature anomaly (C),-0.34
+1922,Jul,Temperature anomaly (C),-0.27
+1922,Jun,Temperature anomaly (C),-0.31
+1922,Mar,Temperature anomaly (C),-0.15
+1922,May,Temperature anomaly (C),-0.33
+1922,Nov,Temperature anomaly (C),-0.14
+1922,Oct,Temperature anomaly (C),-0.31
+1922,Sep,Temperature anomaly (C),-0.35
+1923,Apr,Temperature anomaly (C),-0.41
+1923,Aug,Temperature anomaly (C),-0.34
+1923,Dec,Temperature anomaly (C),-0.04
+1923,Feb,Temperature anomaly (C),-0.39
+1923,Jan,Temperature anomaly (C),-0.27
+1923,Jul,Temperature anomaly (C),-0.31
+1923,Jun,Temperature anomaly (C),-0.29
+1923,Mar,Temperature anomaly (C),-0.34
+1923,May,Temperature anomaly (C),-0.34
+1923,Nov,Temperature anomaly (C),-0.02
+1923,Oct,Temperature anomaly (C),-0.13
+1923,Sep,Temperature anomaly (C),-0.31
+1924,Apr,Temperature anomaly (C),-0.3
+1924,Aug,Temperature anomaly (C),-0.36
+1924,Dec,Temperature anomaly (C),-0.43
+1924,Feb,Temperature anomaly (C),-0.23
+1924,Jan,Temperature anomaly (C),-0.22
+1924,Jul,Temperature anomaly (C),-0.29
+1924,Jun,Temperature anomaly (C),-0.26
+1924,Mar,Temperature anomaly (C),-0.09
+1924,May,Temperature anomaly (C),-0.18
+1924,Nov,Temperature anomaly (C),-0.2
+1924,Oct,Temperature anomaly (C),-0.35
+1924,Sep,Temperature anomaly (C),-0.32
+1925,Apr,Temperature anomaly (C),-0.26
+1925,Aug,Temperature anomaly (C),-0.21
+1925,Dec,Temperature anomaly (C),0.06
+1925,Feb,Temperature anomaly (C),-0.39
+1925,Jan,Temperature anomaly (C),-0.38
+1925,Jul,Temperature anomaly (C),-0.27
+1925,Jun,Temperature anomaly (C),-0.33
+1925,Mar,Temperature anomaly (C),-0.27
+1925,May,Temperature anomaly (C),-0.29
+1925,Nov,Temperature anomaly (C),0.05
+1925,Oct,Temperature anomaly (C),-0.17
+1925,Sep,Temperature anomaly (C),-0.2
+1926,Apr,Temperature anomaly (C),-0.13
+1926,Aug,Temperature anomaly (C),-0.13
+1926,Dec,Temperature anomaly (C),-0.3
+1926,Feb,Temperature anomaly (C),0.02
+1926,Jan,Temperature anomaly (C),0.21
+1926,Jul,Temperature anomaly (C),-0.27
+1926,Jun,Temperature anomaly (C),-0.26
+1926,Mar,Temperature anomaly (C),0.11
+1926,May,Temperature anomaly (C),-0.23
+1926,Nov,Temperature anomaly (C),-0.07
+1926,Oct,Temperature anomaly (C),-0.11
+1926,Sep,Temperature anomaly (C),-0.14
+1927,Apr,Temperature anomaly (C),-0.31
+1927,Aug,Temperature anomaly (C),-0.24
+1927,Dec,Temperature anomaly (C),-0.33
+1927,Feb,Temperature anomaly (C),-0.18
+1927,Jan,Temperature anomaly (C),-0.27
+1927,Jul,Temperature anomaly (C),-0.19
+1927,Jun,Temperature anomaly (C),-0.28
+1927,Mar,Temperature anomaly (C),-0.39
+1927,May,Temperature anomaly (C),-0.26
+1927,Nov,Temperature anomaly (C),-0.06
+1927,Oct,Temperature anomaly (C),-0.01
+1927,Sep,Temperature anomaly (C),-0.12
+1928,Apr,Temperature anomaly (C),-0.29
+1928,Aug,Temperature anomaly (C),-0.22
+1928,Dec,Temperature anomaly (C),-0.16
+1928,Feb,Temperature anomaly (C),-0.09
+1928,Jan,Temperature anomaly (C),-0.02
+1928,Jul,Temperature anomaly (C),-0.2
+1928,Jun,Temperature anomaly (C),-0.39
+1928,Mar,Temperature anomaly (C),-0.25
+1928,May,Temperature anomaly (C),-0.3
+1928,Nov,Temperature anomaly (C),-0.1
+1928,Oct,Temperature anomaly (C),-0.19
+1928,Sep,Temperature anomaly (C),-0.21
+1929,Apr,Temperature anomaly (C),-0.42
+1929,Aug,Temperature anomaly (C),-0.33
+1929,Dec,Temperature anomaly (C),-0.55
+1929,Feb,Temperature anomaly (C),-0.58
+1929,Jan,Temperature anomaly (C),-0.45
+1929,Jul,Temperature anomaly (C),-0.37
+1929,Jun,Temperature anomaly (C),-0.43
+1929,Mar,Temperature anomaly (C),-0.33
+1929,May,Temperature anomaly (C),-0.38
+1929,Nov,Temperature anomaly (C),-0.12
+1929,Oct,Temperature anomaly (C),-0.14
+1929,Sep,Temperature anomaly (C),-0.25
+1930,Apr,Temperature anomaly (C),-0.25
+1930,Aug,Temperature anomaly (C),-0.15
+1930,Dec,Temperature anomaly (C),-0.06
+1930,Feb,Temperature anomaly (C),-0.27
+1930,Jan,Temperature anomaly (C),-0.31
+1930,Jul,Temperature anomaly (C),-0.21
+1930,Jun,Temperature anomaly (C),-0.22
+1930,Mar,Temperature anomaly (C),-0.11
+1930,May,Temperature anomaly (C),-0.24
+1930,Nov,Temperature anomaly (C),0.17
+1930,Oct,Temperature anomaly (C),-0.12
+1930,Sep,Temperature anomaly (C),-0.15
+1931,Apr,Temperature anomaly (C),-0.23
+1931,Aug,Temperature anomaly (C),-0.04
+1931,Dec,Temperature anomaly (C),-0.05
+1931,Feb,Temperature anomaly (C),-0.2
+1931,Jan,Temperature anomaly (C),-0.11
+1931,Jul,Temperature anomaly (C),-0.04
+1931,Jun,Temperature anomaly (C),-0.08
+1931,Mar,Temperature anomaly (C),-0.11
+1931,May,Temperature anomaly (C),-0.2
+1931,Nov,Temperature anomaly (C),-0.06
+1931,Oct,Temperature anomaly (C),0.06
+1931,Sep,Temperature anomaly (C),-0.07
+1932,Apr,Temperature anomaly (C),-0.06
+1932,Aug,Temperature anomaly (C),-0.22
+1932,Dec,Temperature anomaly (C),-0.27
+1932,Feb,Temperature anomaly (C),-0.17
+1932,Jan,Temperature anomaly (C),0.15
+1932,Jul,Temperature anomaly (C),-0.25
+1932,Jun,Temperature anomaly (C),-0.29
+1932,Mar,Temperature anomaly (C),-0.18
+1932,May,Temperature anomaly (C),-0.18
+1932,Nov,Temperature anomaly (C),-0.27
+1932,Oct,Temperature anomaly (C),-0.09
+1932,Sep,Temperature anomaly (C),-0.11
+1933,Apr,Temperature anomaly (C),-0.24
+1933,Aug,Temperature anomaly (C),-0.24
+1933,Dec,Temperature anomaly (C),-0.45
+1933,Feb,Temperature anomaly (C),-0.3
+1933,Jan,Temperature anomaly (C),-0.24
+1933,Jul,Temperature anomaly (C),-0.22
+1933,Jun,Temperature anomaly (C),-0.34
+1933,Mar,Temperature anomaly (C),-0.29
+1933,May,Temperature anomaly (C),-0.29
+1933,Nov,Temperature anomaly (C),-0.31
+1933,Oct,Temperature anomaly (C),-0.25
+1933,Sep,Temperature anomaly (C),-0.29
+1934,Apr,Temperature anomaly (C),-0.31
+1934,Aug,Temperature anomaly (C),-0.12
+1934,Dec,Temperature anomaly (C),-0.03
+1934,Feb,Temperature anomaly (C),-0.03
+1934,Jan,Temperature anomaly (C),-0.21
+1934,Jul,Temperature anomaly (C),-0.11
+1934,Jun,Temperature anomaly (C),-0.15
+1934,Mar,Temperature anomaly (C),-0.29
+1934,May,Temperature anomaly (C),-0.1
+1934,Nov,Temperature anomaly (C),0.03
+1934,Oct,Temperature anomaly (C),-0.07
+1934,Sep,Temperature anomaly (C),-0.15
+1935,Apr,Temperature anomaly (C),-0.38
+1935,Aug,Temperature anomaly (C),-0.22
+1935,Dec,Temperature anomaly (C),-0.17
+1935,Feb,Temperature anomaly (C),0.14
+1935,Jan,Temperature anomaly (C),-0.34
+1935,Jul,Temperature anomaly (C),-0.22
+1935,Jun,Temperature anomaly (C),-0.27
+1935,Mar,Temperature anomaly (C),-0.14
+1935,May,Temperature anomaly (C),-0.29
+1935,Nov,Temperature anomaly (C),-0.26
+1935,Oct,Temperature anomaly (C),-0.06
+1935,Sep,Temperature anomaly (C),-0.21
+1936,Apr,Temperature anomaly (C),-0.21
+1936,Aug,Temperature anomaly (C),-0.14
+1936,Dec,Temperature anomaly (C),-0.01
+1936,Feb,Temperature anomaly (C),-0.38
+1936,Jan,Temperature anomaly (C),-0.28
+1936,Jul,Temperature anomaly (C),-0.1
+1936,Jun,Temperature anomaly (C),-0.22
+1936,Mar,Temperature anomaly (C),-0.21
+1936,May,Temperature anomaly (C),-0.16
+1936,Nov,Temperature anomaly (C),0.01
+1936,Oct,Temperature anomaly (C),-0.03
+1936,Sep,Temperature anomaly (C),-0.09
+1937,Apr,Temperature anomaly (C),-0.16
+1937,Aug,Temperature anomaly (C),0.01
+1937,Dec,Temperature anomaly (C),-0.08
+1937,Feb,Temperature anomaly (C),0.03
+1937,Jan,Temperature anomaly (C),-0.08
+1937,Jul,Temperature anomaly (C),-0.04
+1937,Jun,Temperature anomaly (C),-0.05
+1937,Mar,Temperature anomaly (C),-0.21
+1937,May,Temperature anomaly (C),-0.06
+1937,Nov,Temperature anomaly (C),0.07
+1937,Oct,Temperature anomaly (C),0.08
+1937,Sep,Temperature anomaly (C),0.09
+1938,Apr,Temperature anomaly (C),0.06
+1938,Aug,Temperature anomaly (C),-0.06
+1938,Dec,Temperature anomaly (C),-0.13
+1938,Feb,Temperature anomaly (C),0.03
+1938,Jan,Temperature anomaly (C),0.08
+1938,Jul,Temperature anomaly (C),-0.1
+1938,Jun,Temperature anomaly (C),-0.17
+1938,Mar,Temperature anomaly (C),0.1
+1938,May,Temperature anomaly (C),-0.1
+1938,Nov,Temperature anomaly (C),0.07
+1938,Oct,Temperature anomaly (C),0.14
+1938,Sep,Temperature anomaly (C),0.01
+1939,Apr,Temperature anomaly (C),-0.1
+1939,Aug,Temperature anomaly (C),-0.07
+1939,Dec,Temperature anomaly (C),0.42
+1939,Feb,Temperature anomaly (C),-0.07
+1939,Jan,Temperature anomaly (C),-0.06
+1939,Jul,Temperature anomaly (C),-0.06
+1939,Jun,Temperature anomaly (C),-0.07
+1939,Mar,Temperature anomaly (C),-0.18
+1939,May,Temperature anomaly (C),-0.05
+1939,Nov,Temperature anomaly (C),0.07
+1939,Oct,Temperature anomaly (C),-0.04
+1939,Sep,Temperature anomaly (C),-0.08
+1940,Apr,Temperature anomaly (C),0.17
+1940,Aug,Temperature anomaly (C),0.06
+1940,Dec,Temperature anomaly (C),0.31
+1940,Feb,Temperature anomaly (C),0.08
+1940,Jan,Temperature anomaly (C),-0.01
+1940,Jul,Temperature anomaly (C),0.12
+1940,Jun,Temperature anomaly (C),0.11
+1940,Mar,Temperature anomaly (C),0.09
+1940,May,Temperature anomaly (C),0.11
+1940,Nov,Temperature anomaly (C),0.16
+1940,Oct,Temperature anomaly (C),0.11
+1940,Sep,Temperature anomaly (C),0.15
+1941,Apr,Temperature anomaly (C),0.16
+1941,Aug,Temperature anomaly (C),0.14
+1941,Dec,Temperature anomaly (C),0.21
+1941,Feb,Temperature anomaly (C),0.3
+1941,Jan,Temperature anomaly (C),0.17
+1941,Jul,Temperature anomaly (C),0.21
+1941,Jun,Temperature anomaly (C),0.12
+1941,Mar,Temperature anomaly (C),0.1
+1941,May,Temperature anomaly (C),0.16
+1941,Nov,Temperature anomaly (C),0.22
+1941,Oct,Temperature anomaly (C),0.35
+1941,Sep,Temperature anomaly (C),0.02
+1942,Apr,Temperature anomaly (C),0.09
+1942,Aug,Temperature anomaly (C),-0.04
+1942,Dec,Temperature anomaly (C),0.11
+1942,Feb,Temperature anomaly (C),0.02
+1942,Jan,Temperature anomaly (C),0.29
+1942,Jul,Temperature anomaly (C),0
+1942,Jun,Temperature anomaly (C),0.04
+1942,Mar,Temperature anomaly (C),0.05
+1942,May,Temperature anomaly (C),0.11
+1942,Nov,Temperature anomaly (C),0.09
+1942,Oct,Temperature anomaly (C),0.01
+1942,Sep,Temperature anomaly (C),-0.03
+1943,Apr,Temperature anomaly (C),0.11
+1943,Aug,Temperature anomaly (C),0
+1943,Dec,Temperature anomaly (C),0.23
+1943,Feb,Temperature anomaly (C),0.17
+1943,Jan,Temperature anomaly (C),-0.01
+1943,Jul,Temperature anomaly (C),0.08
+1943,Jun,Temperature anomaly (C),-0.05
+1943,Mar,Temperature anomaly (C),-0.04
+1943,May,Temperature anomaly (C),0.06
+1943,Nov,Temperature anomaly (C),0.2
+1943,Oct,Temperature anomaly (C),0.23
+1943,Sep,Temperature anomaly (C),0.05
+1944,Apr,Temperature anomaly (C),0.19
+1944,Aug,Temperature anomaly (C),0.18
+1944,Dec,Temperature anomaly (C),0.04
+1944,Feb,Temperature anomaly (C),0.24
+1944,Jan,Temperature anomaly (C),0.36
+1944,Jul,Temperature anomaly (C),0.17
+1944,Jun,Temperature anomaly (C),0.15
+1944,Mar,Temperature anomaly (C),0.26
+1944,May,Temperature anomaly (C),0.18
+1944,Nov,Temperature anomaly (C),0.11
+1944,Oct,Temperature anomaly (C),0.26
+1944,Sep,Temperature anomaly (C),0.28
+1945,Apr,Temperature anomaly (C),0.2
+1945,Aug,Temperature anomaly (C),0.26
+1945,Dec,Temperature anomaly (C),-0.07
+1945,Feb,Temperature anomaly (C),0.01
+1945,Jan,Temperature anomaly (C),0.1
+1945,Jul,Temperature anomaly (C),0.04
+1945,Jun,Temperature anomaly (C),0.01
+1945,Mar,Temperature anomaly (C),0.06
+1945,May,Temperature anomaly (C),0.06
+1945,Nov,Temperature anomaly (C),0.07
+1945,Oct,Temperature anomaly (C),0.19
+1945,Sep,Temperature anomaly (C),0.21
+1946,Apr,Temperature anomaly (C),0.06
+1946,Aug,Temperature anomaly (C),-0.2
+1946,Dec,Temperature anomaly (C),-0.31
+1946,Feb,Temperature anomaly (C),0.03
+1946,Jan,Temperature anomaly (C),0.15
+1946,Jul,Temperature anomaly (C),-0.12
+1946,Jun,Temperature anomaly (C),-0.21
+1946,Mar,Temperature anomaly (C),0.01
+1946,May,Temperature anomaly (C),-0.07
+1946,Nov,Temperature anomaly (C),-0.06
+1946,Oct,Temperature anomaly (C),-0.08
+1946,Sep,Temperature anomaly (C),-0.07
+1947,Apr,Temperature anomaly (C),0.06
+1947,Aug,Temperature anomaly (C),-0.07
+1947,Dec,Temperature anomaly (C),-0.13
+1947,Feb,Temperature anomaly (C),-0.08
+1947,Jan,Temperature anomaly (C),-0.07
+1947,Jul,Temperature anomaly (C),-0.04
+1947,Jun,Temperature anomaly (C),-0.02
+1947,Mar,Temperature anomaly (C),0.06
+1947,May,Temperature anomaly (C),-0.02
+1947,Nov,Temperature anomaly (C),0.02
+1947,Oct,Temperature anomaly (C),0.07
+1947,Sep,Temperature anomaly (C),-0.12
+1948,Apr,Temperature anomaly (C),-0.12
+1948,Aug,Temperature anomaly (C),-0.12
+1948,Dec,Temperature anomaly (C),-0.24
+1948,Feb,Temperature anomaly (C),-0.15
+1948,Jan,Temperature anomaly (C),0.06
+1948,Jul,Temperature anomaly (C),-0.11
+1948,Jun,Temperature anomaly (C),-0.05
+1948,Mar,Temperature anomaly (C),-0.24
+1948,May,Temperature anomaly (C),-0.01
+1948,Nov,Temperature anomaly (C),-0.13
+1948,Oct,Temperature anomaly (C),-0.05
+1948,Sep,Temperature anomaly (C),-0.14
+1949,Apr,Temperature anomaly (C),-0.11
+1949,Aug,Temperature anomaly (C),-0.13
+1949,Dec,Temperature anomaly (C),-0.18
+1949,Feb,Temperature anomaly (C),-0.14
+1949,Jan,Temperature anomaly (C),0.06
+1949,Jul,Temperature anomaly (C),-0.13
+1949,Jun,Temperature anomaly (C),-0.27
+1949,Mar,Temperature anomaly (C),-0.02
+1949,May,Temperature anomaly (C),-0.1
+1949,Nov,Temperature anomaly (C),-0.1
+1949,Oct,Temperature anomaly (C),-0.07
+1949,Sep,Temperature anomaly (C),-0.14
+1950,Apr,Temperature anomaly (C),-0.21
+1950,Aug,Temperature anomaly (C),-0.16
+1950,Dec,Temperature anomaly (C),-0.22
+1950,Feb,Temperature anomaly (C),-0.27
+1950,Jan,Temperature anomaly (C),-0.26
+1950,Jul,Temperature anomaly (C),-0.09
+1950,Jun,Temperature anomaly (C),-0.05
+1950,Mar,Temperature anomaly (C),-0.08
+1950,May,Temperature anomaly (C),-0.11
+1950,Nov,Temperature anomaly (C),-0.34
+1950,Oct,Temperature anomaly (C),-0.2
+1950,Sep,Temperature anomaly (C),-0.11
+1951,Apr,Temperature anomaly (C),-0.14
+1951,Aug,Temperature anomaly (C),0.06
+1951,Dec,Temperature anomaly (C),0.15
+1951,Feb,Temperature anomaly (C),-0.41
+1951,Jan,Temperature anomaly (C),-0.34
+1951,Jul,Temperature anomaly (C),-0.01
+1951,Jun,Temperature anomaly (C),-0.07
+1951,Mar,Temperature anomaly (C),-0.2
+1951,May,Temperature anomaly (C),0
+1951,Nov,Temperature anomaly (C),-0.01
+1951,Oct,Temperature anomaly (C),0.08
+1951,Sep,Temperature anomaly (C),0.05
+1952,Apr,Temperature anomaly (C),0.03
+1952,Aug,Temperature anomaly (C),0.05
+1952,Dec,Temperature anomaly (C),-0.02
+1952,Feb,Temperature anomaly (C),0.11
+1952,Jan,Temperature anomaly (C),0.11
+1952,Jul,Temperature anomaly (C),0.04
+1952,Jun,Temperature anomaly (C),-0.03
+1952,Mar,Temperature anomaly (C),-0.08
+1952,May,Temperature anomaly (C),-0.03
+1952,Nov,Temperature anomaly (C),-0.13
+1952,Oct,Temperature anomaly (C),0
+1952,Sep,Temperature anomaly (C),0.07
+1953,Apr,Temperature anomaly (C),0.19
+1953,Aug,Temperature anomaly (C),0.05
+1953,Dec,Temperature anomaly (C),0.05
+1953,Feb,Temperature anomaly (C),0.15
+1953,Jan,Temperature anomaly (C),0.07
+1953,Jul,Temperature anomaly (C),0.01
+1953,Jun,Temperature anomaly (C),0.12
+1953,Mar,Temperature anomaly (C),0.11
+1953,May,Temperature anomaly (C),0.11
+1953,Nov,Temperature anomaly (C),-0.03
+1953,Oct,Temperature anomaly (C),0.08
+1953,Sep,Temperature anomaly (C),0.05
+1954,Apr,Temperature anomaly (C),-0.14
+1954,Aug,Temperature anomaly (C),-0.17
+1954,Dec,Temperature anomaly (C),-0.18
+1954,Feb,Temperature anomaly (C),-0.1
+1954,Jan,Temperature anomaly (C),-0.24
+1954,Jul,Temperature anomaly (C),-0.19
+1954,Jun,Temperature anomaly (C),-0.18
+1954,Mar,Temperature anomaly (C),-0.15
+1954,May,Temperature anomaly (C),-0.2
+1954,Nov,Temperature anomaly (C),0.08
+1954,Oct,Temperature anomaly (C),-0.02
+1954,Sep,Temperature anomaly (C),-0.1
+1955,Apr,Temperature anomaly (C),-0.22
+1955,Aug,Temperature anomaly (C),0.02
+1955,Dec,Temperature anomaly (C),-0.28
+1955,Feb,Temperature anomaly (C),-0.16
+1955,Jan,Temperature anomaly (C),0.13
+1955,Jul,Temperature anomaly (C),-0.11
+1955,Jun,Temperature anomaly (C),-0.13
+1955,Mar,Temperature anomaly (C),-0.32
+1955,May,Temperature anomaly (C),-0.2
+1955,Nov,Temperature anomaly (C),-0.25
+1955,Oct,Temperature anomaly (C),-0.05
+1955,Sep,Temperature anomaly (C),-0.11
+1956,Apr,Temperature anomaly (C),-0.28
+1956,Aug,Temperature anomaly (C),-0.25
+1956,Dec,Temperature anomaly (C),-0.06
+1956,Feb,Temperature anomaly (C),-0.24
+1956,Jan,Temperature anomaly (C),-0.13
+1956,Jul,Temperature anomaly (C),-0.09
+1956,Jun,Temperature anomaly (C),-0.15
+1956,Mar,Temperature anomaly (C),-0.21
+1956,May,Temperature anomaly (C),-0.29
+1956,Nov,Temperature anomaly (C),-0.15
+1956,Oct,Temperature anomaly (C),-0.23
+1956,Sep,Temperature anomaly (C),-0.19
+1957,Apr,Temperature anomaly (C),0
+1957,Aug,Temperature anomaly (C),0.15
+1957,Dec,Temperature anomaly (C),0.15
+1957,Feb,Temperature anomaly (C),-0.03
+1957,Jan,Temperature anomaly (C),-0.09
+1957,Jul,Temperature anomaly (C),0.02
+1957,Jun,Temperature anomaly (C),0.15
+1957,Mar,Temperature anomaly (C),-0.05
+1957,May,Temperature anomaly (C),0.09
+1957,Nov,Temperature anomaly (C),0.08
+1957,Oct,Temperature anomaly (C),0.01
+1957,Sep,Temperature anomaly (C),0.09
+1958,Apr,Temperature anomaly (C),0.01
+1958,Aug,Temperature anomaly (C),-0.05
+1958,Dec,Temperature anomaly (C),0.01
+1958,Feb,Temperature anomaly (C),0.22
+1958,Jan,Temperature anomaly (C),0.39
+1958,Jul,Temperature anomaly (C),0.05
+1958,Jun,Temperature anomaly (C),-0.09
+1958,Mar,Temperature anomaly (C),0.08
+1958,May,Temperature anomaly (C),0.06
+1958,Nov,Temperature anomaly (C),0.02
+1958,Oct,Temperature anomaly (C),0.04
+1958,Sep,Temperature anomaly (C),-0.03
+1959,Apr,CO2 (ppm),317.72
+1959,Apr,Temperature anomaly (C),0.16
+1959,Aug,CO2 (ppm),314.8
+1959,Aug,Temperature anomaly (C),-0.01
+1959,Dec,CO2 (ppm),315.58
+1959,Dec,Temperature anomaly (C),0
+1959,Feb,CO2 (ppm),316.49
+1959,Feb,Temperature anomaly (C),0.07
+1959,Jan,CO2 (ppm),315.58
+1959,Jan,Temperature anomaly (C),0.08
+1959,Jul,CO2 (ppm),316.54
+1959,Jul,Temperature anomaly (C),0.03
+1959,Jun,CO2 (ppm),318.15
+1959,Jun,Temperature anomaly (C),0.03
+1959,Mar,CO2 (ppm),316.65
+1959,Mar,Temperature anomaly (C),0.18
+1959,May,CO2 (ppm),318.29
+1959,May,Temperature anomaly (C),0.04
+1959,Nov,CO2 (ppm),314.81
+1959,Nov,Temperature anomaly (C),-0.08
+1959,Oct,CO2 (ppm),313.33
+1959,Oct,Temperature anomaly (C),-0.07
+1959,Sep,CO2 (ppm),313.84
+1959,Sep,Temperature anomaly (C),-0.06
+1960,Apr,CO2 (ppm),319.03
+1960,Apr,Temperature anomaly (C),-0.15
+1960,Aug,CO2 (ppm),315.9
+1960,Aug,Temperature anomaly (C),0.02
+1960,Dec,CO2 (ppm),316.19
+1960,Dec,Temperature anomaly (C),0.19
+1960,Feb,CO2 (ppm),316.98
+1960,Feb,Temperature anomaly (C),0.13
+1960,Jan,CO2 (ppm),316.43
+1960,Jan,Temperature anomaly (C),0
+1960,Jul,CO2 (ppm),318.18
+1960,Jul,Temperature anomaly (C),-0.04
+1960,Jun,CO2 (ppm),319.58
+1960,Jun,Temperature anomaly (C),-0.04
+1960,Mar,CO2 (ppm),317.58
+1960,Mar,Temperature anomaly (C),-0.35
+1960,May,CO2 (ppm),320.03
+1960,May,Temperature anomaly (C),-0.08
+1960,Nov,CO2 (ppm),315
+1960,Nov,Temperature anomaly (C),-0.11
+1960,Oct,CO2 (ppm),313.83
+1960,Oct,Temperature anomaly (C),0.06
+1960,Sep,CO2 (ppm),314.17
+1960,Sep,Temperature anomaly (C),0.07
+1961,Apr,CO2 (ppm),319.48
+1961,Apr,Temperature anomaly (C),0.13
+1961,Aug,CO2 (ppm),316.79
+1961,Aug,Temperature anomaly (C),0.01
+1961,Dec,CO2 (ppm),317.01
+1961,Dec,Temperature anomaly (C),-0.16
+1961,Feb,CO2 (ppm),317.7
+1961,Feb,Temperature anomaly (C),0.19
+1961,Jan,CO2 (ppm),316.89
+1961,Jan,Temperature anomaly (C),0.07
+1961,Jul,CO2 (ppm),318.56
+1961,Jul,Temperature anomaly (C),0.01
+1961,Jun,CO2 (ppm),319.77
+1961,Jun,Temperature anomaly (C),0.11
+1961,Mar,CO2 (ppm),318.54
+1961,Mar,Temperature anomaly (C),0.09
+1961,May,CO2 (ppm),320.58
+1961,May,Temperature anomaly (C),0.12
+1961,Nov,CO2 (ppm),316.1
+1961,Nov,Temperature anomaly (C),0.03
+1961,Oct,CO2 (ppm),315.31
+1961,Oct,Temperature anomaly (C),0
+1961,Sep,CO2 (ppm),314.99
+1961,Sep,Temperature anomaly (C),0.08
+1962,Apr,CO2 (ppm),320.57
+1962,Apr,Temperature anomaly (C),0.05
+1962,Aug,CO2 (ppm),317.4
+1962,Aug,Temperature anomaly (C),-0.01
+1962,Dec,CO2 (ppm),317.7
+1962,Dec,Temperature anomaly (C),-0.03
+1962,Feb,CO2 (ppm),318.55
+1962,Feb,Temperature anomaly (C),0.15
+1962,Jan,CO2 (ppm),317.94
+1962,Jan,Temperature anomaly (C),0.05
+1962,Jul,CO2 (ppm),319.61
+1962,Jul,Temperature anomaly (C),0.02
+1962,Jun,CO2 (ppm),320.62
+1962,Jun,Temperature anomaly (C),0.03
+1962,Mar,CO2 (ppm),319.68
+1962,Mar,Temperature anomaly (C),0.1
+1962,May,CO2 (ppm),321.02
+1962,May,Temperature anomaly (C),-0.06
+1962,Nov,CO2 (ppm),316.69
+1962,Nov,Temperature anomaly (C),0.06
+1962,Oct,CO2 (ppm),315.42
+1962,Oct,Temperature anomaly (C),0.01
+1962,Sep,CO2 (ppm),316.24
+1962,Sep,Temperature anomaly (C),0
+1963,Apr,CO2 (ppm),321.38
+1963,Apr,Temperature anomaly (C),-0.07
+1963,Aug,CO2 (ppm),317.77
+1963,Aug,Temperature anomaly (C),0.22
+1963,Dec,CO2 (ppm),318.35
+1963,Dec,Temperature anomaly (C),-0.03
+1963,Feb,CO2 (ppm),319.07
+1963,Feb,Temperature anomaly (C),0.18
+1963,Jan,CO2 (ppm),318.74
+1963,Jan,Temperature anomaly (C),-0.03
+1963,Jul,CO2 (ppm),319.74
+1963,Jul,Temperature anomaly (C),0.06
+1963,Jun,CO2 (ppm),321.49
+1963,Jun,Temperature anomaly (C),0.05
+1963,Mar,CO2 (ppm),319.86
+1963,Mar,Temperature anomaly (C),-0.14
+1963,May,CO2 (ppm),322.24
+1963,May,Temperature anomaly (C),-0.06
+1963,Nov,CO2 (ppm),317.07
+1963,Nov,Temperature anomaly (C),0.15
+1963,Oct,CO2 (ppm),315.99
+1963,Oct,Temperature anomaly (C),0.15
+1963,Sep,CO2 (ppm),316.21
+1963,Sep,Temperature anomaly (C),0.17
+1964,Apr,CO2 (ppm),321.84
+1964,Apr,Temperature anomaly (C),-0.32
+1964,Aug,CO2 (ppm),318.69
+1964,Aug,Temperature anomaly (C),-0.22
+1964,Dec,CO2 (ppm),318.71
+1964,Dec,Temperature anomaly (C),-0.3
+1964,Feb,CO2 (ppm),320.04
+1964,Feb,Temperature anomaly (C),-0.1
+1964,Jan,CO2 (ppm),319.57
+1964,Jan,Temperature anomaly (C),-0.09
+1964,Jul,CO2 (ppm),320.44
+1964,Jul,Temperature anomaly (C),-0.04
+1964,Jun,CO2 (ppm),321.89
+1964,Jun,Temperature anomaly (C),-0.04
+1964,Mar,CO2 (ppm),320.75
+1964,Mar,Temperature anomaly (C),-0.21
+1964,May,CO2 (ppm),322.25
+1964,May,Temperature anomaly (C),-0.25
+1964,Nov,CO2 (ppm),317.68
+1964,Nov,Temperature anomaly (C),-0.21
+1964,Oct,CO2 (ppm),316.87
+1964,Oct,Temperature anomaly (C),-0.31
+1964,Sep,CO2 (ppm),316.71
+1964,Sep,Temperature anomaly (C),-0.3
+1965,Apr,CO2 (ppm),322.14
+1965,Apr,Temperature anomaly (C),-0.19
+1965,Aug,CO2 (ppm),318.87
+1965,Aug,Temperature anomaly (C),-0.04
+1965,Dec,CO2 (ppm),319.42
+1965,Dec,Temperature anomaly (C),-0.08
+1965,Feb,CO2 (ppm),320.44
+1965,Feb,Temperature anomaly (C),-0.17
+1965,Jan,CO2 (ppm),319.44
+1965,Jan,Temperature anomaly (C),-0.08
+1965,Jul,CO2 (ppm),321.21
+1965,Jul,Temperature anomaly (C),-0.13
+1965,Jun,CO2 (ppm),321.87
+1965,Jun,Temperature anomaly (C),-0.08
+1965,Mar,CO2 (ppm),320.89
+1965,Mar,Temperature anomaly (C),-0.13
+1965,May,CO2 (ppm),322.17
+1965,May,Temperature anomaly (C),-0.12
+1965,Nov,CO2 (ppm),318.87
+1965,Nov,Temperature anomaly (C),-0.06
+1965,Oct,CO2 (ppm),317.3
+1965,Oct,Temperature anomaly (C),-0.05
+1965,Sep,CO2 (ppm),317.82
+1965,Sep,Temperature anomaly (C),-0.15
+1966,Apr,CO2 (ppm),323.7
+1966,Apr,Temperature anomaly (C),-0.13
+1966,Aug,CO2 (ppm),320.36
+1966,Aug,Temperature anomaly (C),-0.09
+1966,Dec,CO2 (ppm),321.02
+1966,Dec,Temperature anomaly (C),-0.03
+1966,Feb,CO2 (ppm),321.6
+1966,Feb,Temperature anomaly (C),-0.04
+1966,Jan,CO2 (ppm),320.62
+1966,Jan,Temperature anomaly (C),-0.19
+1966,Jul,CO2 (ppm),322.37
+1966,Jul,Temperature anomaly (C),0.08
+1966,Jun,CO2 (ppm),323.75
+1966,Jun,Temperature anomaly (C),0.01
+1966,Mar,CO2 (ppm),322.39
+1966,Mar,Temperature anomaly (C),0.03
+1966,May,CO2 (ppm),324.08
+1966,May,Temperature anomaly (C),-0.12
+1966,Nov,CO2 (ppm),319.78
+1966,Nov,Temperature anomaly (C),-0.01
+1966,Oct,CO2 (ppm),318.1
+1966,Oct,Temperature anomaly (C),-0.17
+1966,Sep,CO2 (ppm),318.64
+1966,Sep,Temperature anomaly (C),-0.03
+1967,Apr,CO2 (ppm),324.41
+1967,Apr,Temperature anomaly (C),-0.05
+1967,Aug,CO2 (ppm),320.92
+1967,Aug,Temperature anomaly (C),0.01
+1967,Dec,CO2 (ppm),321.96
+1967,Dec,Temperature anomaly (C),-0.05
+1967,Feb,CO2 (ppm),322.5
+1967,Feb,Temperature anomaly (C),-0.21
+1967,Jan,CO2 (ppm),322.33
+1967,Jan,Temperature anomaly (C),-0.08
+1967,Jul,CO2 (ppm),322.54
+1967,Jul,Temperature anomaly (C),0.02
+1967,Jun,CO2 (ppm),324.09
+1967,Jun,Temperature anomaly (C),-0.08
+1967,Mar,CO2 (ppm),323.03
+1967,Mar,Temperature anomaly (C),0.05
+1967,May,CO2 (ppm),325
+1967,May,Temperature anomaly (C),0.12
+1967,Nov,CO2 (ppm),320.73
+1967,Nov,Temperature anomaly (C),-0.05
+1967,Oct,CO2 (ppm),319.39
+1967,Oct,Temperature anomaly (C),0.09
+1967,Sep,CO2 (ppm),319.25
+1967,Sep,Temperature anomaly (C),-0.06
+1968,Apr,CO2 (ppm),325.02
+1968,Apr,Temperature anomaly (C),-0.06
+1968,Aug,CO2 (ppm),322.11
+1968,Aug,Temperature anomaly (C),-0.08
+1968,Dec,CO2 (ppm),322.89
+1968,Dec,Temperature anomaly (C),-0.14
+1968,Feb,CO2 (ppm),323.15
+1968,Feb,Temperature anomaly (C),-0.14
+1968,Jan,CO2 (ppm),322.57
+1968,Jan,Temperature anomaly (C),-0.26
+1968,Jul,CO2 (ppm),324.14
+1968,Jul,Temperature anomaly (C),-0.13
+1968,Jun,CO2 (ppm),325.36
+1968,Jun,Temperature anomaly (C),-0.09
+1968,Mar,CO2 (ppm),323.89
+1968,Mar,Temperature anomaly (C),0.2
+1968,May,CO2 (ppm),325.57
+1968,May,Temperature anomaly (C),-0.14
+1968,Nov,CO2 (ppm),321.32
+1968,Nov,Temperature anomaly (C),-0.05
+1968,Oct,CO2 (ppm),320.25
+1968,Oct,Temperature anomaly (C),0.09
+1968,Sep,CO2 (ppm),320.33
+1968,Sep,Temperature anomaly (C),-0.19
+1969,Apr,CO2 (ppm),326.66
+1969,Apr,Temperature anomaly (C),0.17
+1969,Aug,CO2 (ppm),323.66
+1969,Aug,Temperature anomaly (C),0.04
+1969,Dec,CO2 (ppm),324.11
+1969,Dec,Temperature anomaly (C),0.24
+1969,Feb,CO2 (ppm),324.41
+1969,Feb,Temperature anomaly (C),-0.18
+1969,Jan,CO2 (ppm),324
+1969,Jan,Temperature anomaly (C),-0.11
+1969,Jul,CO2 (ppm),325.88
+1969,Jul,Temperature anomaly (C),-0.04
+1969,Jun,CO2 (ppm),326.71
+1969,Jun,Temperature anomaly (C),0.03
+1969,Mar,CO2 (ppm),325.63
+1969,Mar,Temperature anomaly (C),0.01
+1969,May,CO2 (ppm),327.38
+1969,May,Temperature anomaly (C),0.18
+1969,Nov,CO2 (ppm),322.85
+1969,Nov,Temperature anomaly (C),0.12
+1969,Oct,CO2 (ppm),321.78
+1969,Oct,Temperature anomaly (C),0.09
+1969,Sep,CO2 (ppm),322.38
+1969,Sep,Temperature anomaly (C),0.08
+1970,Apr,CO2 (ppm),328.13
+1970,Apr,Temperature anomaly (C),0.05
+1970,Aug,CO2 (ppm),324.68
+1970,Aug,Temperature anomaly (C),-0.1
+1970,Dec,CO2 (ppm),325.13
+1970,Dec,Temperature anomaly (C),-0.12
+1970,Feb,CO2 (ppm),325.99
+1970,Feb,Temperature anomaly (C),0.22
+1970,Jan,CO2 (ppm),325.06
+1970,Jan,Temperature anomaly (C),0.08
+1970,Jul,CO2 (ppm),326.34
+1970,Jul,Temperature anomaly (C),0.02
+1970,Jun,CO2 (ppm),327.67
+1970,Jun,Temperature anomaly (C),-0.02
+1970,Mar,CO2 (ppm),326.93
+1970,Mar,Temperature anomaly (C),0.06
+1970,May,CO2 (ppm),328.08
+1970,May,Temperature anomaly (C),-0.03
+1970,Nov,CO2 (ppm),324.01
+1970,Nov,Temperature anomaly (C),0.02
+1970,Oct,CO2 (ppm),323.06
+1970,Oct,Temperature anomaly (C),0.03
+1970,Sep,CO2 (ppm),323.1
+1970,Sep,Temperature anomaly (C),0.12
+1971,Apr,CO2 (ppm),327.78
+1971,Apr,Temperature anomaly (C),-0.07
+1971,Aug,CO2 (ppm),325.43
+1971,Aug,Temperature anomaly (C),-0.01
+1971,Dec,CO2 (ppm),326.01
+1971,Dec,Temperature anomaly (C),-0.08
+1971,Feb,CO2 (ppm),326.69
+1971,Feb,Temperature anomaly (C),-0.15
+1971,Jan,CO2 (ppm),326.17
+1971,Jan,Temperature anomaly (C),-0.02
+1971,Jul,CO2 (ppm),327.36
+1971,Jul,Temperature anomaly (C),-0.07
+1971,Jun,CO2 (ppm),328.57
+1971,Jun,Temperature anomaly (C),-0.16
+1971,Mar,CO2 (ppm),327.18
+1971,Mar,Temperature anomaly (C),-0.18
+1971,May,CO2 (ppm),328.93
+1971,May,Temperature anomaly (C),-0.05
+1971,Nov,CO2 (ppm),324.8
+1971,Nov,Temperature anomaly (C),-0.07
+1971,Oct,CO2 (ppm),323.56
+1971,Oct,Temperature anomaly (C),-0.04
+1971,Sep,CO2 (ppm),323.36
+1971,Sep,Temperature anomaly (C),-0.05
+1972,Apr,CO2 (ppm),329.72
+1972,Apr,Temperature anomaly (C),0
+1972,Aug,CO2 (ppm),326.32
+1972,Aug,Temperature anomaly (C),0.16
+1972,Dec,CO2 (ppm),327.55
+1972,Dec,Temperature anomaly (C),0.18
+1972,Feb,CO2 (ppm),327.63
+1972,Feb,Temperature anomaly (C),-0.18
+1972,Jan,CO2 (ppm),326.77
+1972,Jan,Temperature anomaly (C),-0.22
+1972,Jul,CO2 (ppm),328.04
+1972,Jul,Temperature anomaly (C),0.01
+1972,Jun,CO2 (ppm),329.09
+1972,Jun,Temperature anomaly (C),0.04
+1972,Mar,CO2 (ppm),327.75
+1972,Mar,Temperature anomaly (C),0.03
+1972,May,CO2 (ppm),330.07
+1972,May,Temperature anomaly (C),-0.03
+1972,Nov,CO2 (ppm),326.5
+1972,Nov,Temperature anomaly (C),0.02
+1972,Oct,CO2 (ppm),325.2
+1972,Oct,Temperature anomaly (C),0.08
+1972,Sep,CO2 (ppm),324.84
+1972,Sep,Temperature anomaly (C),0.02
+1973,Apr,CO2 (ppm),331.5
+1973,Apr,Temperature anomaly (C),0.27
+1973,Aug,CO2 (ppm),329.31
+1973,Aug,Temperature anomaly (C),0.05
+1973,Dec,CO2 (ppm),328.65
+1973,Dec,Temperature anomaly (C),-0.07
+1973,Feb,CO2 (ppm),329.57
+1973,Feb,Temperature anomaly (C),0.32
+1973,Jan,CO2 (ppm),328.55
+1973,Jan,Temperature anomaly (C),0.29
+1973,Jul,CO2 (ppm),330.87
+1973,Jul,Temperature anomaly (C),0.13
+1973,Jun,CO2 (ppm),332.07
+1973,Jun,Temperature anomaly (C),0.19
+1973,Mar,CO2 (ppm),330.3
+1973,Mar,Temperature anomaly (C),0.29
+1973,May,CO2 (ppm),332.48
+1973,May,Temperature anomaly (C),0.23
+1973,Nov,CO2 (ppm),328.17
+1973,Nov,Temperature anomaly (C),0.04
+1973,Oct,CO2 (ppm),327.19
+1973,Oct,Temperature anomaly (C),0.1
+1973,Sep,CO2 (ppm),327.52
+1973,Sep,Temperature anomaly (C),0.09
+1974,Apr,CO2 (ppm),332.65
+1974,Apr,Temperature anomaly (C),-0.12
+1974,Aug,CO2 (ppm),329.15
+1974,Aug,Temperature anomaly (C),0.1
+1974,Dec,CO2 (ppm),329.58
+1974,Dec,Temperature anomaly (C),-0.08
+1974,Feb,CO2 (ppm),330.71
+1974,Feb,Temperature anomaly (C),-0.27
+1974,Jan,CO2 (ppm),329.36
+1974,Jan,Temperature anomaly (C),-0.1
+1974,Jul,CO2 (ppm),331.07
+1974,Jul,Temperature anomaly (C),-0.03
+1974,Jun,CO2 (ppm),332.2
+1974,Jun,Temperature anomaly (C),-0.05
+1974,Mar,CO2 (ppm),331.49
+1974,Mar,Temperature anomaly (C),-0.05
+1974,May,CO2 (ppm),333.19
+1974,May,Temperature anomaly (C),-0.04
+1974,Nov,CO2 (ppm),328.31
+1974,Nov,Temperature anomaly (C),-0.08
+1974,Oct,CO2 (ppm),327.28
+1974,Oct,Temperature anomaly (C),-0.06
+1974,Sep,CO2 (ppm),327.33
+1974,Sep,Temperature anomaly (C),-0.08
+1975,Apr,CO2 (ppm),333.11
+1975,Apr,Temperature anomaly (C),0.04
+1975,Aug,CO2 (ppm),329.95
+1975,Aug,Temperature anomaly (C),-0.17
+1975,Dec,CO2 (ppm),330.77
+1975,Dec,Temperature anomaly (C),-0.17
+1975,Feb,CO2 (ppm),331.46
+1975,Feb,Temperature anomaly (C),0.08
+1975,Jan,CO2 (ppm),330.73
+1975,Jan,Temperature anomaly (C),0.1
+1975,Jul,CO2 (ppm),331.97
+1975,Jul,Temperature anomaly (C),-0.01
+1975,Jun,CO2 (ppm),333.42
+1975,Jun,Temperature anomaly (C),-0.01
+1975,Mar,CO2 (ppm),331.94
+1975,Mar,Temperature anomaly (C),0.12
+1975,May,CO2 (ppm),333.95
+1975,May,Temperature anomaly (C),0.16
+1975,Nov,CO2 (ppm),329.38
+1975,Nov,Temperature anomaly (C),-0.17
+1975,Oct,CO2 (ppm),328.36
+1975,Oct,Temperature anomaly (C),-0.11
+1975,Sep,CO2 (ppm),328.49
+1975,Sep,Temperature anomaly (C),-0.02
+1976,Apr,CO2 (ppm),334.74
+1976,Apr,Temperature anomaly (C),-0.07
+1976,Aug,CO2 (ppm),330.68
+1976,Aug,Temperature anomaly (C),-0.12
+1976,Dec,CO2 (ppm),331.62
+1976,Dec,Temperature anomaly (C),0.11
+1976,Feb,CO2 (ppm),332.74
+1976,Feb,Temperature anomaly (C),-0.06
+1976,Jan,CO2 (ppm),331.56
+1976,Jan,Temperature anomaly (C),-0.03
+1976,Jul,CO2 (ppm),333.08
+1976,Jul,Temperature anomaly (C),-0.1
+1976,Jun,CO2 (ppm),333.97
+1976,Jun,Temperature anomaly (C),-0.12
+1976,Mar,CO2 (ppm),333.36
+1976,Mar,Temperature anomaly (C),-0.22
+1976,May,CO2 (ppm),334.72
+1976,May,Temperature anomaly (C),-0.2
+1976,Nov,CO2 (ppm),330.16
+1976,Nov,Temperature anomaly (C),-0.06
+1976,Oct,CO2 (ppm),328.72
+1976,Oct,Temperature anomaly (C),-0.24
+1976,Sep,CO2 (ppm),328.96
+1976,Sep,Temperature anomaly (C),-0.06
+1977,Apr,CO2 (ppm),336.14
+1977,Apr,Temperature anomaly (C),0.26
+1977,Aug,CO2 (ppm),332.56
+1977,Aug,Temperature anomaly (C),0.18
+1977,Dec,CO2 (ppm),333.6
+1977,Dec,Temperature anomaly (C),0.03
+1977,Feb,CO2 (ppm),333.17
+1977,Feb,Temperature anomaly (C),0.23
+1977,Jan,CO2 (ppm),332.68
+1977,Jan,Temperature anomaly (C),0.19
+1977,Jul,CO2 (ppm),334.89
+1977,Jul,Temperature anomaly (C),0.2
+1977,Jun,CO2 (ppm),336.17
+1977,Jun,Temperature anomaly (C),0.27
+1977,Mar,CO2 (ppm),334.96
+1977,Mar,Temperature anomaly (C),0.24
+1977,May,CO2 (ppm),336.93
+1977,May,Temperature anomaly (C),0.33
+1977,Nov,CO2 (ppm),332.46
+1977,Nov,Temperature anomaly (C),0.16
+1977,Oct,CO2 (ppm),331.28
+1977,Oct,Temperature anomaly (C),0.03
+1977,Sep,CO2 (ppm),331.29
+1977,Sep,Temperature anomaly (C),0.02
+1978,Apr,CO2 (ppm),337.69
+1978,Apr,Temperature anomaly (C),0.17
+1978,Aug,CO2 (ppm),334.42
+1978,Aug,Temperature anomaly (C),-0.14
+1978,Dec,CO2 (ppm),334.91
+1978,Dec,Temperature anomaly (C),0.08
+1978,Feb,CO2 (ppm),335.26
+1978,Feb,Temperature anomaly (C),0.1
+1978,Jan,CO2 (ppm),334.94
+1978,Jan,Temperature anomaly (C),0.06
+1978,Jul,CO2 (ppm),336.5
+1978,Jul,Temperature anomaly (C),0.04
+1978,Jun,CO2 (ppm),338.01
+1978,Jun,Temperature anomaly (C),-0.01
+1978,Mar,CO2 (ppm),336.66
+1978,Mar,Temperature anomaly (C),0.19
+1978,May,CO2 (ppm),338.02
+1978,May,Temperature anomaly (C),0.09
+1978,Nov,CO2 (ppm),333.76
+1978,Nov,Temperature anomaly (C),0.13
+1978,Oct,CO2 (ppm),332.45
+1978,Oct,Temperature anomaly (C),0.03
+1978,Sep,CO2 (ppm),332.36
+1978,Sep,Temperature anomaly (C),0.06
+1979,Apr,CO2 (ppm),338.82
+1979,Apr,Temperature anomaly (C),0.15
+1979,Aug,CO2 (ppm),335.72
+1979,Aug,Temperature anomaly (C),0.17
+1979,Dec,CO2 (ppm),336.81
+1979,Dec,Temperature anomaly (C),0.47
+1979,Feb,CO2 (ppm),336.69
+1979,Feb,Temperature anomaly (C),-0.1
+1979,Jan,CO2 (ppm),336.14
+1979,Jan,Temperature anomaly (C),0.09
+1979,Jul,CO2 (ppm),337.54
+1979,Jul,Temperature anomaly (C),0.04
+1979,Jun,CO2 (ppm),339.26
+1979,Jun,Temperature anomaly (C),0.14
+1979,Mar,CO2 (ppm),338.27
+1979,Mar,Temperature anomaly (C),0.19
+1979,May,CO2 (ppm),339.24
+1979,May,Temperature anomaly (C),0.03
+1979,Nov,CO2 (ppm),335.32
+1979,Nov,Temperature anomaly (C),0.28
+1979,Oct,CO2 (ppm),334.24
+1979,Oct,Temperature anomaly (C),0.26
+1979,Sep,CO2 (ppm),333.97
+1979,Sep,Temperature anomaly (C),0.25
+1980,Apr,CO2 (ppm),340.93
+1980,Apr,Temperature anomaly (C),0.3
+1980,Aug,CO2 (ppm),337.67
+1980,Aug,Temperature anomaly (C),0.18
+1980,Dec,CO2 (ppm),338.29
+1980,Dec,Temperature anomaly (C),0.21
+1980,Feb,CO2 (ppm),338.34
+1980,Feb,Temperature anomaly (C),0.39
+1980,Jan,CO2 (ppm),337.9
+1980,Jan,Temperature anomaly (C),0.3
+1980,Jul,CO2 (ppm),339.45
+1980,Jul,Temperature anomaly (C),0.22
+1980,Jun,CO2 (ppm),341.36
+1980,Jun,Temperature anomaly (C),0.2
+1980,Mar,CO2 (ppm),340.07
+1980,Mar,Temperature anomaly (C),0.29
+1980,May,CO2 (ppm),341.45
+1980,May,Temperature anomaly (C),0.35
+1980,Nov,CO2 (ppm),337.3
+1980,Nov,Temperature anomaly (C),0.3
+1980,Oct,CO2 (ppm),336.14
+1980,Oct,Temperature anomaly (C),0.13
+1980,Sep,CO2 (ppm),336.25
+1980,Sep,Temperature anomaly (C),0.2
+1981,Apr,CO2 (ppm),342.6
+1981,Apr,Temperature anomaly (C),0.32
+1981,Aug,CO2 (ppm),338.48
+1981,Aug,Temperature anomaly (C),0.35
+1981,Dec,CO2 (ppm),339.91
+1981,Dec,Temperature anomaly (C),0.41
+1981,Feb,CO2 (ppm),340.55
+1981,Feb,Temperature anomaly (C),0.42
+1981,Jan,CO2 (ppm),339.29
+1981,Jan,Temperature anomaly (C),0.53
+1981,Jul,CO2 (ppm),340.82
+1981,Jul,Temperature anomaly (C),0.33
+1981,Jun,CO2 (ppm),342.54
+1981,Jun,Temperature anomaly (C),0.29
+1981,Mar,CO2 (ppm),341.63
+1981,Mar,Temperature anomaly (C),0.48
+1981,May,CO2 (ppm),343.04
+1981,May,Temperature anomaly (C),0.25
+1981,Nov,CO2 (ppm),338.58
+1981,Nov,Temperature anomaly (C),0.23
+1981,Oct,CO2 (ppm),337.05
+1981,Oct,Temperature anomaly (C),0.12
+1981,Sep,CO2 (ppm),336.95
+1981,Sep,Temperature anomaly (C),0.15
+1982,Apr,CO2 (ppm),343.96
+1982,Apr,Temperature anomaly (C),0.15
+1982,Aug,CO2 (ppm),340.24
+1982,Aug,Temperature anomaly (C),0.03
+1982,Dec,CO2 (ppm),340.78
+1982,Dec,Temperature anomaly (C),0.43
+1982,Feb,CO2 (ppm),341.76
+1982,Feb,Temperature anomaly (C),0.15
+1982,Jan,CO2 (ppm),340.93
+1982,Jan,Temperature anomaly (C),0.05
+1982,Jul,CO2 (ppm),342.42
+1982,Jul,Temperature anomaly (C),0.14
+1982,Jun,CO2 (ppm),343.88
+1982,Jun,Temperature anomaly (C),0.06
+1982,Mar,CO2 (ppm),342.78
+1982,Mar,Temperature anomaly (C),0.03
+1982,May,CO2 (ppm),344.77
+1982,May,Temperature anomaly (C),0.18
+1982,Nov,CO2 (ppm),339.44
+1982,Nov,Temperature anomaly (C),0.18
+1982,Oct,CO2 (ppm),338.41
+1982,Oct,Temperature anomaly (C),0.13
+1982,Sep,CO2 (ppm),338.37
+1982,Sep,Temperature anomaly (C),0.14
+1983,Apr,CO2 (ppm),345.4
+1983,Apr,Temperature anomaly (C),0.28
+1983,Aug,CO2 (ppm),342.51
+1983,Aug,Temperature anomaly (C),0.36
+1983,Dec,CO2 (ppm),343.2
+1983,Dec,Temperature anomaly (C),0.17
+1983,Feb,CO2 (ppm),342.78
+1983,Feb,Temperature anomaly (C),0.43
+1983,Jan,CO2 (ppm),341.57
+1983,Jan,Temperature anomaly (C),0.53
+1983,Jul,CO2 (ppm),344.32
+1983,Jul,Temperature anomaly (C),0.18
+1983,Jun,CO2 (ppm),345.76
+1983,Jun,Temperature anomaly (C),0.23
+1983,Mar,CO2 (ppm),343.37
+1983,Mar,Temperature anomaly (C),0.42
+1983,May,CO2 (ppm),346.14
+1983,May,Temperature anomaly (C),0.34
+1983,Nov,CO2 (ppm),341.79
+1983,Nov,Temperature anomaly (C),0.3
+1983,Oct,CO2 (ppm),340.53
+1983,Oct,Temperature anomaly (C),0.17
+1983,Sep,CO2 (ppm),340.46
+1983,Sep,Temperature anomaly (C),0.37
+1984,Apr,CO2 (ppm),347.37
+1984,Apr,Temperature anomaly (C),0.06
+1984,Aug,CO2 (ppm),343.74
+1984,Aug,Temperature anomaly (C),0.19
+1984,Dec,CO2 (ppm),345
+1984,Dec,Temperature anomaly (C),-0.04
+1984,Feb,CO2 (ppm),344.92
+1984,Feb,Temperature anomaly (C),0.14
+1984,Jan,CO2 (ppm),344.21
+1984,Jan,Temperature anomaly (C),0.31
+1984,Jul,CO2 (ppm),345.79
+1984,Jul,Temperature anomaly (C),0.19
+1984,Jun,CO2 (ppm),347.16
+1984,Jun,Temperature anomaly (C),0.02
+1984,Mar,CO2 (ppm),345.68
+1984,Mar,Temperature anomaly (C),0.26
+1984,May,CO2 (ppm),347.77
+1984,May,Temperature anomaly (C),0.33
+1984,Nov,CO2 (ppm),343.31
+1984,Nov,Temperature anomaly (C),0.06
+1984,Oct,CO2 (ppm),341.86
+1984,Oct,Temperature anomaly (C),0.13
+1984,Sep,CO2 (ppm),341.59
+1984,Sep,Temperature anomaly (C),0.21
+1985,Apr,CO2 (ppm),348.66
+1985,Apr,Temperature anomaly (C),0.12
+1985,Aug,CO2 (ppm),345.26
+1985,Aug,Temperature anomaly (C),0.17
+1985,Dec,CO2 (ppm),346.12
+1985,Dec,Temperature anomaly (C),0.14
+1985,Feb,CO2 (ppm),346.41
+1985,Feb,Temperature anomaly (C),-0.04
+1985,Jan,CO2 (ppm),345.48
+1985,Jan,Temperature anomaly (C),0.22
+1985,Jul,CO2 (ppm),346.9
+1985,Jul,Temperature anomaly (C),0.04
+1985,Jun,CO2 (ppm),348.65
+1985,Jun,Temperature anomaly (C),0.15
+1985,Mar,CO2 (ppm),347.91
+1985,Mar,Temperature anomaly (C),0.17
+1985,May,CO2 (ppm),349.28
+1985,May,Temperature anomaly (C),0.15
+1985,Nov,CO2 (ppm),344.73
+1985,Nov,Temperature anomaly (C),0.05
+1985,Oct,CO2 (ppm),343.35
+1985,Oct,Temperature anomaly (C),0.12
+1985,Sep,CO2 (ppm),343.47
+1985,Sep,Temperature anomaly (C),0.13
+1986,Apr,CO2 (ppm),349.86
+1986,Apr,Temperature anomaly (C),0.22
+1986,Aug,CO2 (ppm),346.17
+1986,Aug,Temperature anomaly (C),0.16
+1986,Dec,CO2 (ppm),347.48
+1986,Dec,Temperature anomaly (C),0.13
+1986,Feb,CO2 (ppm),347.48
+1986,Feb,Temperature anomaly (C),0.37
+1986,Jan,CO2 (ppm),346.78
+1986,Jan,Temperature anomaly (C),0.26
+1986,Jul,CO2 (ppm),348.25
+1986,Jul,Temperature anomaly (C),0.11
+1986,Jun,CO2 (ppm),349.98
+1986,Jun,Temperature anomaly (C),0.12
+1986,Mar,CO2 (ppm),348.25
+1986,Mar,Temperature anomaly (C),0.3
+1986,May,CO2 (ppm),350.52
+1986,May,Temperature anomaly (C),0.21
+1986,Nov,CO2 (ppm),346.22
+1986,Nov,Temperature anomaly (C),0.1
+1986,Oct,CO2 (ppm),344.82
+1986,Oct,Temperature anomaly (C),0.15
+1986,Sep,CO2 (ppm),345.48
+1986,Sep,Temperature anomaly (C),0.03
+1987,Apr,CO2 (ppm),351.4
+1987,Apr,Temperature anomaly (C),0.24
+1987,Aug,CO2 (ppm),348.2
+1987,Aug,Temperature anomaly (C),0.25
+1987,Dec,CO2 (ppm),349.28
+1987,Dec,Temperature anomaly (C),0.46
+1987,Feb,CO2 (ppm),348.92
+1987,Feb,Temperature anomaly (C),0.43
+1987,Jan,CO2 (ppm),348.73
+1987,Jan,Temperature anomaly (C),0.32
+1987,Jul,CO2 (ppm),350.21
+1987,Jul,Temperature anomaly (C),0.4
+1987,Jun,CO2 (ppm),351.58
+1987,Jun,Temperature anomaly (C),0.35
+1987,Mar,CO2 (ppm),349.81
+1987,Mar,Temperature anomaly (C),0.18
+1987,May,CO2 (ppm),352.15
+1987,May,Temperature anomaly (C),0.26
+1987,Nov,CO2 (ppm),348.08
+1987,Nov,Temperature anomaly (C),0.29
+1987,Oct,CO2 (ppm),346.72
+1987,Oct,Temperature anomaly (C),0.33
+1987,Sep,CO2 (ppm),346.66
+1987,Sep,Temperature anomaly (C),0.35
+1988,Apr,CO2 (ppm),353.67
+1988,Apr,Temperature anomaly (C),0.43
+1988,Aug,CO2 (ppm),350.49
+1988,Aug,Temperature anomaly (C),0.39
+1988,Dec,CO2 (ppm),351.62
+1988,Dec,Temperature anomaly (C),0.29
+1988,Feb,CO2 (ppm),351.7
+1988,Feb,Temperature anomaly (C),0.44
+1988,Jan,CO2 (ppm),350.51
+1988,Jan,Temperature anomaly (C),0.57
+1988,Jul,CO2 (ppm),352.8
+1988,Jul,Temperature anomaly (C),0.33
+1988,Jun,CO2 (ppm),353.88
+1988,Jun,Temperature anomaly (C),0.4
+1988,Mar,CO2 (ppm),352.5
+1988,Mar,Temperature anomaly (C),0.52
+1988,May,CO2 (ppm),354.35
+1988,May,Temperature anomaly (C),0.44
+1988,Nov,CO2 (ppm),350.42
+1988,Nov,Temperature anomaly (C),0.12
+1988,Oct,CO2 (ppm),349.37
+1988,Oct,Temperature anomaly (C),0.38
+1988,Sep,CO2 (ppm),348.97
+1988,Sep,Temperature anomaly (C),0.37
+1989,Apr,CO2 (ppm),355.72
+1989,Apr,Temperature anomaly (C),0.29
+1989,Aug,CO2 (ppm),351.84
+1989,Aug,Temperature anomaly (C),0.33
+1989,Dec,CO2 (ppm),352.91
+1989,Dec,Temperature anomaly (C),0.37
+1989,Feb,CO2 (ppm),353.43
+1989,Feb,Temperature anomaly (C),0.3
+1989,Jan,CO2 (ppm),353.07
+1989,Jan,Temperature anomaly (C),0.12
+1989,Jul,CO2 (ppm),354.05
+1989,Jul,Temperature anomaly (C),0.35
+1989,Jun,CO2 (ppm),355.44
+1989,Jun,Temperature anomaly (C),0.15
+1989,Mar,CO2 (ppm),354.08
+1989,Mar,Temperature anomaly (C),0.36
+1989,May,CO2 (ppm),355.95
+1989,May,Temperature anomaly (C),0.18
+1989,Nov,CO2 (ppm),351.55
+1989,Nov,Temperature anomaly (C),0.2
+1989,Oct,CO2 (ppm),350.33
+1989,Oct,Temperature anomaly (C),0.29
+1989,Sep,CO2 (ppm),350.09
+1989,Sep,Temperature anomaly (C),0.35
+1990,Apr,CO2 (ppm),356.38
+1990,Apr,Temperature anomaly (C),0.56
+1990,Aug,CO2 (ppm),353.06
+1990,Aug,Temperature anomaly (C),0.34
+1990,Dec,CO2 (ppm),354.41
+1990,Dec,Temperature anomaly (C),0.4
+1990,Feb,CO2 (ppm),355.1
+1990,Feb,Temperature anomaly (C),0.44
+1990,Jan,CO2 (ppm),353.86
+1990,Jan,Temperature anomaly (C),0.42
+1990,Jul,CO2 (ppm),354.89
+1990,Jul,Temperature anomaly (C),0.46
+1990,Jun,CO2 (ppm),356.39
+1990,Jun,Temperature anomaly (C),0.37
+1990,Mar,CO2 (ppm),355.75
+1990,Mar,Temperature anomaly (C),0.8
+1990,May,CO2 (ppm),357.38
+1990,May,Temperature anomaly (C),0.46
+1990,Nov,CO2 (ppm),353.14
+1990,Nov,Temperature anomaly (C),0.46
+1990,Oct,CO2 (ppm),351.69
+1990,Oct,Temperature anomaly (C),0.45
+1990,Sep,CO2 (ppm),351.38
+1990,Sep,Temperature anomaly (C),0.23
+1991,Apr,CO2 (ppm),358.77
+1991,Apr,Temperature anomaly (C),0.51
+1991,Aug,CO2 (ppm),353.97
+1991,Aug,Temperature anomaly (C),0.39
+1991,Dec,CO2 (ppm),355.21
+1991,Dec,Temperature anomaly (C),0.32
+1991,Feb,CO2 (ppm),355.82
+1991,Feb,Temperature anomaly (C),0.5
+1991,Jan,CO2 (ppm),354.93
+1991,Jan,Temperature anomaly (C),0.43
+1991,Jul,CO2 (ppm),356.3
+1991,Jul,Temperature anomaly (C),0.48
+1991,Jun,CO2 (ppm),358.23
+1991,Jun,Temperature anomaly (C),0.53
+1991,Mar,CO2 (ppm),357.33
+1991,Mar,Temperature anomaly (C),0.36
+1991,May,CO2 (ppm),359.23
+1991,May,Temperature anomaly (C),0.34
+1991,Nov,CO2 (ppm),353.89
+1991,Nov,Temperature anomaly (C),0.3
+1991,Oct,CO2 (ppm),352.43
+1991,Oct,Temperature anomaly (C),0.29
+1991,Sep,CO2 (ppm),352.34
+1991,Sep,Temperature anomaly (C),0.44
+1992,Apr,CO2 (ppm),359.22
+1992,Apr,Temperature anomaly (C),0.28
+1992,Aug,CO2 (ppm),354.99
+1992,Aug,Temperature anomaly (C),0.08
+1992,Dec,CO2 (ppm),355.68
+1992,Dec,Temperature anomaly (C),0.22
+1992,Feb,CO2 (ppm),357.21
+1992,Feb,Temperature anomaly (C),0.4
+1992,Jan,CO2 (ppm),356.34
+1992,Jan,Temperature anomaly (C),0.48
+1992,Jul,CO2 (ppm),357.15
+1992,Jul,Temperature anomaly (C),0.09
+1992,Jun,CO2 (ppm),359.44
+1992,Jun,Temperature anomaly (C),0.26
+1992,Mar,CO2 (ppm),357.97
+1992,Mar,Temperature anomaly (C),0.48
+1992,May,CO2 (ppm),359.71
+1992,May,Temperature anomaly (C),0.31
+1992,Nov,CO2 (ppm),354.42
+1992,Nov,Temperature anomaly (C),0.03
+1992,Oct,CO2 (ppm),353.4
+1992,Oct,Temperature anomaly (C),0.07
+1992,Sep,CO2 (ppm),353.01
+1992,Sep,Temperature anomaly (C),-0.01
+1993,Apr,CO2 (ppm),359.39
+1993,Apr,Temperature anomaly (C),0.28
+1993,Aug,CO2 (ppm),355.76
+1993,Aug,Temperature anomaly (C),0.11
+1993,Dec,CO2 (ppm),357.03
+1993,Dec,Temperature anomaly (C),0.18
+1993,Feb,CO2 (ppm),357.42
+1993,Feb,Temperature anomaly (C),0.37
+1993,Jan,CO2 (ppm),357.1
+1993,Jan,Temperature anomaly (C),0.35
+1993,Jul,CO2 (ppm),357.45
+1993,Jul,Temperature anomaly (C),0.25
+1993,Jun,CO2 (ppm),359.64
+1993,Jun,Temperature anomaly (C),0.23
+1993,Mar,CO2 (ppm),358.59
+1993,Mar,Temperature anomaly (C),0.36
+1993,May,CO2 (ppm),360.3
+1993,May,Temperature anomaly (C),0.28
+1993,Nov,CO2 (ppm),355.53
+1993,Nov,Temperature anomaly (C),0.04
+1993,Oct,CO2 (ppm),354.23
+1993,Oct,Temperature anomaly (C),0.24
+1993,Sep,CO2 (ppm),354.14
+1993,Sep,Temperature anomaly (C),0.11
+1994,Apr,CO2 (ppm),361.36
+1994,Apr,Temperature anomaly (C),0.41
+1994,Aug,CO2 (ppm),357.59
+1994,Aug,Temperature anomaly (C),0.22
+1994,Dec,CO2 (ppm),359.1
+1994,Dec,Temperature anomaly (C),0.39
+1994,Feb,CO2 (ppm),359.04
+1994,Feb,Temperature anomaly (C),0.02
+1994,Jan,CO2 (ppm),358.36
+1994,Jan,Temperature anomaly (C),0.26
+1994,Jul,CO2 (ppm),359.51
+1994,Jul,Temperature anomaly (C),0.3
+1994,Jun,CO2 (ppm),360.94
+1994,Jun,Temperature anomaly (C),0.43
+1994,Mar,CO2 (ppm),360.11
+1994,Mar,Temperature anomaly (C),0.29
+1994,May,CO2 (ppm),361.78
+1994,May,Temperature anomaly (C),0.28
+1994,Nov,CO2 (ppm),357.65
+1994,Nov,Temperature anomaly (C),0.45
+1994,Oct,CO2 (ppm),356.21
+1994,Oct,Temperature anomaly (C),0.43
+1994,Sep,CO2 (ppm),355.86
+1994,Sep,Temperature anomaly (C),0.31
+1995,Apr,CO2 (ppm),363.44
+1995,Apr,Temperature anomaly (C),0.47
+1995,Aug,CO2 (ppm),359.33
+1995,Aug,Temperature anomaly (C),0.45
+1995,Dec,CO2 (ppm),360.82
+1995,Dec,Temperature anomaly (C),0.26
+1995,Feb,CO2 (ppm),361
+1995,Feb,Temperature anomaly (C),0.79
+1995,Jan,CO2 (ppm),360.04
+1995,Jan,Temperature anomaly (C),0.53
+1995,Jul,CO2 (ppm),361.78
+1995,Jul,Temperature anomaly (C),0.46
+1995,Jun,CO2 (ppm),363.33
+1995,Jun,Temperature anomaly (C),0.43
+1995,Mar,CO2 (ppm),361.98
+1995,Mar,Temperature anomaly (C),0.47
+1995,May,CO2 (ppm),363.83
+1995,May,Temperature anomaly (C),0.27
+1995,Nov,CO2 (ppm),359.61
+1995,Nov,Temperature anomaly (C),0.45
+1995,Oct,CO2 (ppm),358.14
+1995,Oct,Temperature anomaly (C),0.46
+1995,Sep,CO2 (ppm),358.32
+1995,Sep,Temperature anomaly (C),0.33
+1996,Apr,CO2 (ppm),364.69
+1996,Apr,Temperature anomaly (C),0.33
+1996,Aug,CO2 (ppm),361.55
+1996,Aug,Temperature anomaly (C),0.48
+1996,Dec,CO2 (ppm),362.39
+1996,Dec,Temperature anomaly (C),0.37
+1996,Feb,CO2 (ppm),363.36
+1996,Feb,Temperature anomaly (C),0.46
+1996,Jan,CO2 (ppm),362.2
+1996,Jan,Temperature anomaly (C),0.24
+1996,Jul,CO2 (ppm),363.69
+1996,Jul,Temperature anomaly (C),0.37
+1996,Jun,CO2 (ppm),365.06
+1996,Jun,Temperature anomaly (C),0.26
+1996,Mar,CO2 (ppm),364.28
+1996,Mar,Temperature anomaly (C),0.33
+1996,May,CO2 (ppm),365.25
+1996,May,Temperature anomaly (C),0.27
+1996,Nov,CO2 (ppm),361.04
+1996,Nov,Temperature anomaly (C),0.42
+1996,Oct,CO2 (ppm),359.72
+1996,Oct,Temperature anomaly (C),0.22
+1996,Sep,CO2 (ppm),359.69
+1996,Sep,Temperature anomaly (C),0.26
+1997,Apr,CO2 (ppm),366.49
+1997,Apr,Temperature anomaly (C),0.34
+1997,Aug,CO2 (ppm),362.4
+1997,Aug,Temperature anomaly (C),0.41
+1997,Dec,CO2 (ppm),364.51
+1997,Dec,Temperature anomaly (C),0.59
+1997,Feb,CO2 (ppm),364.21
+1997,Feb,Temperature anomaly (C),0.41
+1997,Jan,CO2 (ppm),363.24
+1997,Jan,Temperature anomaly (C),0.32
+1997,Jul,CO2 (ppm),364.46
+1997,Jul,Temperature anomaly (C),0.34
+1997,Jun,CO2 (ppm),365.73
+1997,Jun,Temperature anomaly (C),0.55
+1997,Mar,CO2 (ppm),364.65
+1997,Mar,Temperature anomaly (C),0.52
+1997,May,CO2 (ppm),366.77
+1997,May,Temperature anomaly (C),0.35
+1997,Nov,CO2 (ppm),362.65
+1997,Nov,Temperature anomaly (C),0.65
+1997,Oct,CO2 (ppm),360.97
+1997,Oct,Temperature anomaly (C),0.61
+1997,Sep,CO2 (ppm),360.44
+1997,Sep,Temperature anomaly (C),0.52
+1998,Apr,CO2 (ppm),368.79
+1998,Apr,Temperature anomaly (C),0.64
+1998,Aug,CO2 (ppm),366.1
+1998,Aug,Temperature anomaly (C),0.65
+1998,Dec,CO2 (ppm),367.3
+1998,Dec,Temperature anomaly (C),0.55
+1998,Feb,CO2 (ppm),366.1
+1998,Feb,Temperature anomaly (C),0.88
+1998,Jan,CO2 (ppm),365.39
+1998,Jan,Temperature anomaly (C),0.58
+1998,Jul,CO2 (ppm),367.98
+1998,Jul,Temperature anomaly (C),0.66
+1998,Jun,CO2 (ppm),369.13
+1998,Jun,Temperature anomaly (C),0.77
+1998,Mar,CO2 (ppm),367.36
+1998,Mar,Temperature anomaly (C),0.63
+1998,May,CO2 (ppm),369.56
+1998,May,Temperature anomaly (C),0.68
+1998,Nov,CO2 (ppm),365.67
+1998,Nov,Temperature anomaly (C),0.43
+1998,Oct,CO2 (ppm),364.54
+1998,Oct,Temperature anomaly (C),0.42
+1998,Sep,CO2 (ppm),364.16
+1998,Sep,Temperature anomaly (C),0.42
+1999,Apr,CO2 (ppm),371.15
+1999,Apr,Temperature anomaly (C),0.32
+1999,Aug,CO2 (ppm),367.06
+1999,Aug,Temperature anomaly (C),0.31
+1999,Dec,CO2 (ppm),368.26
+1999,Dec,Temperature anomaly (C),0.4
+1999,Feb,CO2 (ppm),369.28
+1999,Feb,Temperature anomaly (C),0.64
+1999,Jan,CO2 (ppm),368.35
+1999,Jan,Temperature anomaly (C),0.48
+1999,Jul,CO2 (ppm),369.61
+1999,Jul,Temperature anomaly (C),0.39
+1999,Jun,CO2 (ppm),370.46
+1999,Jun,Temperature anomaly (C),0.36
+1999,Mar,CO2 (ppm),369.84
+1999,Mar,Temperature anomaly (C),0.33
+1999,May,CO2 (ppm),371.12
+1999,May,Temperature anomaly (C),0.26
+1999,Nov,CO2 (ppm),366.88
+1999,Nov,Temperature anomaly (C),0.37
+1999,Oct,CO2 (ppm),365.52
+1999,Oct,Temperature anomaly (C),0.34
+1999,Sep,CO2 (ppm),364.95
+1999,Sep,Temperature anomaly (C),0.39
+2000,Apr,CO2 (ppm),371.98
+2000,Apr,Temperature anomaly (C),0.56
+2000,Aug,CO2 (ppm),368.27
+2000,Aug,Temperature anomaly (C),0.42
+2000,Dec,CO2 (ppm),369.83
+2000,Dec,Temperature anomaly (C),0.28
+2000,Feb,CO2 (ppm),369.71
+2000,Feb,Temperature anomaly (C),0.56
+2000,Jan,CO2 (ppm),369.45
+2000,Jan,Temperature anomaly (C),0.25
+2000,Jul,CO2 (ppm),370.02
+2000,Jul,Temperature anomaly (C),0.39
+2000,Jun,CO2 (ppm),371.87
+2000,Jun,Temperature anomaly (C),0.4
+2000,Mar,CO2 (ppm),370.75
+2000,Mar,Temperature anomaly (C),0.55
+2000,May,CO2 (ppm),371.75
+2000,May,Temperature anomaly (C),0.35
+2000,Nov,CO2 (ppm),368.53
+2000,Nov,Temperature anomaly (C),0.3
+2000,Oct,CO2 (ppm),367.18
+2000,Oct,Temperature anomaly (C),0.27
+2000,Sep,CO2 (ppm),367.15
+2000,Sep,Temperature anomaly (C),0.39
+2001,Apr,CO2 (ppm),373.55
+2001,Apr,Temperature anomaly (C),0.5
+2001,Aug,CO2 (ppm),369.78
+2001,Aug,Temperature anomaly (C),0.48
+2001,Dec,CO2 (ppm),371.42
+2001,Dec,Temperature anomaly (C),0.55
+2001,Feb,CO2 (ppm),371.69
+2001,Feb,Temperature anomaly (C),0.44
+2001,Jan,CO2 (ppm),370.76
+2001,Jan,Temperature anomaly (C),0.45
+2001,Jul,CO2 (ppm),371.68
+2001,Jul,Temperature anomaly (C),0.59
+2001,Jun,CO2 (ppm),373.4
+2001,Jun,Temperature anomaly (C),0.53
+2001,Mar,CO2 (ppm),372.63
+2001,Mar,Temperature anomaly (C),0.55
+2001,May,CO2 (ppm),374.03
+2001,May,Temperature anomaly (C),0.57
+2001,Nov,CO2 (ppm),369.94
+2001,Nov,Temperature anomaly (C),0.72
+2001,Oct,CO2 (ppm),368.61
+2001,Oct,Temperature anomaly (C),0.5
+2001,Sep,CO2 (ppm),368.34
+2001,Sep,Temperature anomaly (C),0.52
+2002,Apr,CO2 (ppm),375.19
+2002,Apr,Temperature anomaly (C),0.58
+2002,Aug,CO2 (ppm),372.03
+2002,Aug,Temperature anomaly (C),0.53
+2002,Dec,CO2 (ppm),373.98
+2002,Dec,Temperature anomaly (C),0.44
+2002,Feb,CO2 (ppm),373.37
+2002,Feb,Temperature anomaly (C),0.78
+2002,Jan,CO2 (ppm),372.7
+2002,Jan,Temperature anomaly (C),0.77
+2002,Jul,CO2 (ppm),374.16
+2002,Jul,Temperature anomaly (C),0.61
+2002,Jun,CO2 (ppm),375.69
+2002,Jun,Temperature anomaly (C),0.53
+2002,Mar,CO2 (ppm),374.3
+2002,Mar,Temperature anomaly (C),0.88
+2002,May,CO2 (ppm),375.93
+2002,May,Temperature anomaly (C),0.64
+2002,Nov,CO2 (ppm),372.43
+2002,Nov,Temperature anomaly (C),0.59
+2002,Oct,CO2 (ppm),370.73
+2002,Oct,Temperature anomaly (C),0.54
+2002,Sep,CO2 (ppm),370.92
+2002,Sep,Temperature anomaly (C),0.64
+2003,Apr,CO2 (ppm),377.92
+2003,Apr,Temperature anomaly (C),0.55
+2003,Aug,CO2 (ppm),374.57
+2003,Aug,Temperature anomaly (C),0.64
+2003,Dec,CO2 (ppm),376.17
+2003,Dec,Temperature anomaly (C),0.75
+2003,Feb,CO2 (ppm),375.82
+2003,Feb,Temperature anomaly (C),0.58
+2003,Jan,CO2 (ppm),375.07
+2003,Jan,Temperature anomaly (C),0.75
+2003,Jul,CO2 (ppm),376.88
+2003,Jul,Temperature anomaly (C),0.58
+2003,Jun,CO2 (ppm),378.46
+2003,Jun,Temperature anomaly (C),0.48
+2003,Mar,CO2 (ppm),376.64
+2003,Mar,Temperature anomaly (C),0.6
+2003,May,CO2 (ppm),378.78
+2003,May,Temperature anomaly (C),0.6
+2003,Nov,CO2 (ppm),374.84
+2003,Nov,Temperature anomaly (C),0.53
+2003,Oct,CO2 (ppm),373.31
+2003,Oct,Temperature anomaly (C),0.72
+2003,Sep,CO2 (ppm),373.34
+2003,Sep,Temperature anomaly (C),0.62
+2004,Apr,CO2 (ppm),380.54
+2004,Apr,Temperature anomaly (C),0.61
+2004,Aug,CO2 (ppm),376.17
+2004,Aug,Temperature anomaly (C),0.45
+2004,Dec,CO2 (ppm),377.68
+2004,Dec,Temperature anomaly (C),0.51
+2004,Feb,CO2 (ppm),378.05
+2004,Feb,Temperature anomaly (C),0.72
+2004,Jan,CO2 (ppm),377.17
+2004,Jan,Temperature anomaly (C),0.58
+2004,Jul,CO2 (ppm),377.65
+2004,Jul,Temperature anomaly (C),0.26
+2004,Jun,CO2 (ppm),379.87
+2004,Jun,Temperature anomaly (C),0.44
+2004,Mar,CO2 (ppm),379.06
+2004,Mar,Temperature anomaly (C),0.63
+2004,May,CO2 (ppm),380.8
+2004,May,Temperature anomaly (C),0.37
+2004,Nov,CO2 (ppm),376.33
+2004,Nov,Temperature anomaly (C),0.73
+2004,Oct,CO2 (ppm),374.63
+2004,Oct,Temperature anomaly (C),0.61
+2004,Sep,CO2 (ppm),374.43
+2004,Sep,Temperature anomaly (C),0.5
+2005,Apr,CO2 (ppm),382.48
+2005,Apr,Temperature anomaly (C),0.67
+2005,Aug,CO2 (ppm),378.93
+2005,Aug,Temperature anomaly (C),0.6
+2005,Dec,CO2 (ppm),380.31
+2005,Dec,Temperature anomaly (C),0.68
+2005,Feb,CO2 (ppm),379.91
+2005,Feb,Temperature anomaly (C),0.6
+2005,Jan,CO2 (ppm),378.63
+2005,Jan,Temperature anomaly (C),0.75
+2005,Jul,CO2 (ppm),380.93
+2005,Jul,Temperature anomaly (C),0.61
+2005,Jun,CO2 (ppm),382.4
+2005,Jun,Temperature anomaly (C),0.65
+2005,Mar,CO2 (ppm),380.95
+2005,Mar,Temperature anomaly (C),0.74
+2005,May,CO2 (ppm),382.64
+2005,May,Temperature anomaly (C),0.63
+2005,Nov,CO2 (ppm),378.54
+2005,Nov,Temperature anomaly (C),0.74
+2005,Oct,CO2 (ppm),377.19
+2005,Oct,Temperature anomaly (C),0.76
+2005,Sep,CO2 (ppm),376.89
+2005,Sep,Temperature anomaly (C),0.72
+2006,Apr,CO2 (ppm),384.8
+2006,Apr,Temperature anomaly (C),0.47
+2006,Aug,CO2 (ppm),380.6
+2006,Aug,Temperature anomaly (C),0.71
+2006,Dec,CO2 (ppm),382.02
+2006,Dec,Temperature anomaly (C),0.79
+2006,Feb,CO2 (ppm),382.4
+2006,Feb,Temperature anomaly (C),0.74
+2006,Jan,CO2 (ppm),381.58
+2006,Jan,Temperature anomaly (C),0.56
+2006,Jul,CO2 (ppm),382.65
+2006,Jul,Temperature anomaly (C),0.54
+2006,Jun,CO2 (ppm),384.24
+2006,Jun,Temperature anomaly (C),0.67
+2006,Mar,CO2 (ppm),382.86
+2006,Mar,Temperature anomaly (C),0.63
+2006,May,CO2 (ppm),385.22
+2006,May,Temperature anomaly (C),0.48
+2006,Nov,CO2 (ppm),380.35
+2006,Nov,Temperature anomaly (C),0.73
+2006,Oct,CO2 (ppm),379.33
+2006,Oct,Temperature anomaly (C),0.71
+2006,Sep,CO2 (ppm),379.04
+2006,Sep,Temperature anomaly (C),0.66
+2007,Apr,CO2 (ppm),386.73
+2007,Apr,Temperature anomaly (C),0.77
+2007,Aug,CO2 (ppm),382.24
+2007,Aug,Temperature anomaly (C),0.6
+2007,Dec,CO2 (ppm),384.19
+2007,Dec,Temperature anomaly (C),0.5
+2007,Feb,CO2 (ppm),384.12
+2007,Feb,Temperature anomaly (C),0.7
+2007,Jan,CO2 (ppm),383.1
+2007,Jan,Temperature anomaly (C),1.01
+2007,Jul,CO2 (ppm),384.73
+2007,Jul,Temperature anomaly (C),0.6
+2007,Jun,CO2 (ppm),386.33
+2007,Jun,Temperature anomaly (C),0.61
+2007,Mar,CO2 (ppm),384.81
+2007,Mar,Temperature anomaly (C),0.71
+2007,May,CO2 (ppm),386.78
+2007,May,Temperature anomaly (C),0.69
+2007,Nov,CO2 (ppm),382.7
+2007,Nov,Temperature anomaly (C),0.59
+2007,Oct,CO2 (ppm),381.37
+2007,Oct,Temperature anomaly (C),0.59
+2007,Sep,CO2 (ppm),381.2
+2007,Sep,Temperature anomaly (C),0.6
+2008,Apr,CO2 (ppm),387.33
+2008,Apr,Temperature anomaly (C),0.54
+2008,Aug,CO2 (ppm),384.32
+2008,Aug,Temperature anomaly (C),0.45
+2008,Dec,CO2 (ppm),385.79
+2008,Dec,Temperature anomaly (C),0.54
+2008,Feb,CO2 (ppm),386.06
+2008,Feb,Temperature anomaly (C),0.38
+2008,Jan,CO2 (ppm),385.78
+2008,Jan,Temperature anomaly (C),0.3
+2008,Jul,CO2 (ppm),386.62
+2008,Jul,Temperature anomaly (C),0.6
+2008,Jun,CO2 (ppm),387.99
+2008,Jun,Temperature anomaly (C),0.5
+2008,Mar,CO2 (ppm),386.28
+2008,Mar,Temperature anomaly (C),0.75
+2008,May,CO2 (ppm),388.78
+2008,May,Temperature anomaly (C),0.5
+2008,Nov,CO2 (ppm),384.41
+2008,Nov,Temperature anomaly (C),0.69
+2008,Oct,CO2 (ppm),383.22
+2008,Oct,Temperature anomaly (C),0.67
+2008,Sep,CO2 (ppm),383.41
+2008,Sep,Temperature anomaly (C),0.6
+2009,Apr,CO2 (ppm),389.76
+2009,Apr,Temperature anomaly (C),0.61
+2009,Aug,CO2 (ppm),386.29
+2009,Aug,Temperature anomaly (C),0.69
+2009,Dec,CO2 (ppm),387.63
+2009,Dec,Temperature anomaly (C),0.67
+2009,Feb,CO2 (ppm),387.7
+2009,Feb,Temperature anomaly (C),0.53
+2009,Jan,CO2 (ppm),387.17
+2009,Jan,Temperature anomaly (C),0.65
+2009,Jul,CO2 (ppm),388.24
+2009,Jul,Temperature anomaly (C),0.74
+2009,Jun,CO2 (ppm),389.7
+2009,Jun,Temperature anomaly (C),0.63
+2009,Mar,CO2 (ppm),389.04
+2009,Mar,Temperature anomaly (C),0.53
+2009,May,CO2 (ppm),390.36
+2009,May,Temperature anomaly (C),0.65
+2009,Nov,CO2 (ppm),386.23
+2009,Nov,Temperature anomaly (C),0.8
+2009,Oct,CO2 (ppm),384.64
+2009,Oct,Temperature anomaly (C),0.65
+2009,Sep,CO2 (ppm),384.95
+2009,Sep,Temperature anomaly (C),0.72
+2010,Apr,CO2 (ppm),392.67
+2010,Apr,Temperature anomaly (C),0.85
+2010,Aug,CO2 (ppm),388.54
+2010,Aug,Temperature anomaly (C),0.67
+2010,Dec,CO2 (ppm),389.99
+2010,Dec,Temperature anomaly (C),0.45
+2010,Feb,CO2 (ppm),390.41
+2010,Feb,Temperature anomaly (C),0.84
+2010,Jan,CO2 (ppm),388.91
+2010,Jan,Temperature anomaly (C),0.75
+2010,Jul,CO2 (ppm),390.41
+2010,Jul,Temperature anomaly (C),0.63
+2010,Jun,CO2 (ppm),392.38
+2010,Jun,Temperature anomaly (C),0.68
+2010,Mar,CO2 (ppm),391.37
+2010,Mar,Temperature anomaly (C),0.92
+2010,May,CO2 (ppm),393.21
+2010,May,Temperature anomaly (C),0.75
+2010,Nov,CO2 (ppm),388.87
+2010,Nov,Temperature anomaly (C),0.81
+2010,Oct,CO2 (ppm),387.43
+2010,Oct,Temperature anomaly (C),0.71
+2010,Sep,CO2 (ppm),387.03
+2010,Sep,Temperature anomaly (C),0.63
+2011,Apr,CO2 (ppm),393.44
+2011,Apr,Temperature anomaly (C),0.64
+2011,Aug,CO2 (ppm),390.33
+2011,Aug,Temperature anomaly (C),0.74
+2011,Dec,CO2 (ppm),392.06
+2011,Dec,Temperature anomaly (C),0.6
+2011,Feb,CO2 (ppm),392.05
+2011,Feb,Temperature anomaly (C),0.47
+2011,Jan,CO2 (ppm),391.5
+2011,Jan,Temperature anomaly (C),0.52
+2011,Jul,CO2 (ppm),392.72
+2011,Jul,Temperature anomaly (C),0.71
+2011,Jun,CO2 (ppm),393.95
+2011,Jun,Temperature anomaly (C),0.62
+2011,Mar,CO2 (ppm),392.8
+2011,Mar,Temperature anomaly (C),0.65
+2011,May,CO2 (ppm),394.41
+2011,May,Temperature anomaly (C),0.53
+2011,Nov,CO2 (ppm),390.48
+2011,Nov,Temperature anomaly (C),0.6
+2011,Oct,CO2 (ppm),389.19
+2011,Oct,Temperature anomaly (C),0.65
+2011,Sep,CO2 (ppm),389.28
+2011,Sep,Temperature anomaly (C),0.56
+2012,Apr,CO2 (ppm),396.38
+2012,Apr,Temperature anomaly (C),0.73
+2012,Aug,CO2 (ppm),392.59
+2012,Aug,Temperature anomaly (C),0.66
+2012,Dec,CO2 (ppm),394.57
+2012,Dec,Temperature anomaly (C),0.53
+2012,Feb,CO2 (ppm),394.04
+2012,Feb,Temperature anomaly (C),0.48
+2012,Jan,CO2 (ppm),393.31
+2012,Jan,Temperature anomaly (C),0.47
+2012,Jul,CO2 (ppm),394.56
+2012,Jul,Temperature anomaly (C),0.59
+2012,Jun,CO2 (ppm),395.91
+2012,Jun,Temperature anomaly (C),0.65
+2012,Mar,CO2 (ppm),394.59
+2012,Mar,Temperature anomaly (C),0.57
+2012,May,CO2 (ppm),396.93
+2012,May,Temperature anomaly (C),0.78
+2012,Nov,CO2 (ppm),393.2
+2012,Nov,Temperature anomaly (C),0.78
+2012,Oct,CO2 (ppm),391.27
+2012,Oct,Temperature anomaly (C),0.8
+2012,Sep,CO2 (ppm),391.32
+2012,Sep,Temperature anomaly (C),0.72
+2013,Apr,CO2 (ppm),398.64
+2013,Apr,Temperature anomaly (C),0.53
+2013,Aug,CO2 (ppm),395.39
+2013,Aug,Temperature anomaly (C),0.7
+2013,Dec,CO2 (ppm),397.03
+2013,Dec,Temperature anomaly (C),0.7
+2013,Feb,CO2 (ppm),397.03
+2013,Feb,Temperature anomaly (C),0.62
+2013,Jan,CO2 (ppm),395.78
+2013,Jan,Temperature anomaly (C),0.71
+2013,Jul,CO2 (ppm),397.51
+2013,Jul,Temperature anomaly (C),0.6
+2013,Jun,CO2 (ppm),398.81
+2013,Jun,Temperature anomaly (C),0.7
+2013,Mar,CO2 (ppm),397.66
+2013,Mar,Temperature anomaly (C),0.67
+2013,May,CO2 (ppm),400.02
+2013,May,Temperature anomaly (C),0.6
+2013,Nov,CO2 (ppm),395.36
+2013,Nov,Temperature anomaly (C),0.83
+2013,Oct,CO2 (ppm),393.9
+2013,Oct,Temperature anomaly (C),0.69
+2013,Sep,CO2 (ppm),393.72
+2013,Sep,Temperature anomaly (C),0.77
+2014,Apr,CO2 (ppm),401.51
+2014,Apr,Temperature anomaly (C),0.81
+2014,Aug,CO2 (ppm),397.18
+2014,Aug,Temperature anomaly (C),0.83
+2014,Dec,CO2 (ppm),399.08
+2014,Dec,Temperature anomaly (C),0.79
+2014,Feb,CO2 (ppm),398.27
+2014,Feb,Temperature anomaly (C),0.55
+2014,Jan,CO2 (ppm),398.04
+2014,Jan,Temperature anomaly (C),0.76
+2014,Jul,CO2 (ppm),399.27
+2014,Jul,Temperature anomaly (C),0.58
+2014,Jun,CO2 (ppm),401.43
+2014,Jun,Temperature anomaly (C),0.67
+2014,Mar,CO2 (ppm),399.91
+2014,Mar,Temperature anomaly (C),0.78
+2014,May,CO2 (ppm),401.96
+2014,May,Temperature anomaly (C),0.87
+2014,Nov,CO2 (ppm),397.4
+2014,Nov,Temperature anomaly (C),0.67
+2014,Oct,CO2 (ppm),396.16
+2014,Oct,Temperature anomaly (C),0.8
+2014,Sep,CO2 (ppm),395.54
+2014,Sep,Temperature anomaly (C),0.88
+2015,Apr,CO2 (ppm),403.35
+2015,Apr,Temperature anomaly (C),0.75
+2015,Aug,CO2 (ppm),399.11
+2015,Aug,Temperature anomaly (C),0.8
+2015,Dec,CO2 (ppm),402.06
+2015,Dec,Temperature anomaly (C),1.17
+2015,Feb,CO2 (ppm),400.55
+2015,Feb,Temperature anomaly (C),0.91
+2015,Jan,CO2 (ppm),400.18
+2015,Jan,Temperature anomaly (C),0.86
+2015,Jul,CO2 (ppm),401.46
+2015,Jul,Temperature anomaly (C),0.73
+2015,Jun,CO2 (ppm),402.97
+2015,Jun,Temperature anomaly (C),0.82
+2015,Mar,CO2 (ppm),401.74
+2015,Mar,Temperature anomaly (C),0.96
+2015,May,CO2 (ppm),404.15
+2015,May,Temperature anomaly (C),0.8
+2015,Nov,CO2 (ppm),400.27
+2015,Nov,Temperature anomaly (C),1.06
+2015,Oct,CO2 (ppm),398.49
+2015,Oct,Temperature anomaly (C),1.08
+2015,Sep,CO2 (ppm),397.82
+2015,Sep,Temperature anomaly (C),0.84
+2016,Apr,CO2 (ppm),407.6
+2016,Apr,Temperature anomaly (C),1.09
+2016,Aug,CO2 (ppm),402.45
+2016,Aug,Temperature anomaly (C),1.01
+2016,Dec,CO2 (ppm),404.64
+2016,Dec,Temperature anomaly (C),0.86
+2016,Feb,CO2 (ppm),404.25
+2016,Feb,Temperature anomaly (C),1.37
+2016,Jan,CO2 (ppm),402.73
+2016,Jan,Temperature anomaly (C),1.18
+2016,Jul,CO2 (ppm),404.59
+2016,Jul,Temperature anomaly (C),0.84
+2016,Jun,CO2 (ppm),406.99
+2016,Jun,Temperature anomaly (C),0.81
+2016,Mar,CO2 (ppm),405.06
+2016,Mar,Temperature anomaly (C),1.35
+2016,May,CO2 (ppm),407.9
+2016,May,Temperature anomaly (C),0.96
+2016,Nov,CO2 (ppm),403.72
+2016,Nov,Temperature anomaly (C),0.91
+2016,Oct,CO2 (ppm),401.79
+2016,Oct,Temperature anomaly (C),0.87
+2016,Sep,CO2 (ppm),401.23
+2016,Sep,Temperature anomaly (C),0.9
+2017,Apr,CO2 (ppm),409.22
+2017,Apr,Temperature anomaly (C),0.94
+2017,Aug,CO2 (ppm),405.32
+2017,Aug,Temperature anomaly (C),0.87
+2017,Dec,CO2 (ppm),407
+2017,Dec,Temperature anomaly (C),0.93
+2017,Feb,CO2 (ppm),406.66
+2017,Feb,Temperature anomaly (C),1.13
+2017,Jan,CO2 (ppm),406.36
+2017,Jan,Temperature anomaly (C),1.02
+2017,Jul,CO2 (ppm),407.33
+2017,Jul,Temperature anomaly (C),0.82
+2017,Jun,CO2 (ppm),409.08
+2017,Jun,Temperature anomaly (C),0.71
+2017,Mar,CO2 (ppm),407.54
+2017,Mar,Temperature anomaly (C),1.16
+2017,May,CO2 (ppm),409.89
+2017,May,Temperature anomaly (C),0.91
+2017,Nov,CO2 (ppm),405.31
+2017,Nov,Temperature anomaly (C),0.87
+2017,Oct,CO2 (ppm),403.82
+2017,Oct,Temperature anomaly (C),0.88
+2017,Sep,CO2 (ppm),403.57
+2017,Sep,Temperature anomaly (C),0.74
+2018,Apr,CO2 (ppm),410.45
+2018,Apr,Temperature anomaly (C),0.88
+2018,Aug,CO2 (ppm),407.16
+2018,Aug,Temperature anomaly (C),0.78
+2018,Dec,CO2 (ppm),409.27
+2018,Dec,Temperature anomaly (C),0.93
+2018,Feb,CO2 (ppm),408.52
+2018,Feb,Temperature anomaly (C),0.85
+2018,Jan,CO2 (ppm),408.15
+2018,Jan,Temperature anomaly (C),0.82
+2018,Jul,CO2 (ppm),408.9
+2018,Jul,Temperature anomaly (C),0.84
+2018,Jun,CO2 (ppm),410.99
+2018,Jun,Temperature anomaly (C),0.77
+2018,Mar,CO2 (ppm),409.59
+2018,Mar,Temperature anomaly (C),0.88
+2018,May,CO2 (ppm),411.44
+2018,May,Temperature anomaly (C),0.81
+2018,Nov,CO2 (ppm),408.21
+2018,Nov,Temperature anomaly (C),0.83
+2018,Oct,CO2 (ppm),406.19
+2018,Oct,Temperature anomaly (C),1.02
+2018,Sep,CO2 (ppm),405.71
+2018,Sep,Temperature anomaly (C),0.8
+2019,Apr,CO2 (ppm),413.54
+2019,Apr,Temperature anomaly (C),1.01
+2019,Aug,CO2 (ppm),410.17
+2019,Aug,Temperature anomaly (C),0.95
+2019,Dec,CO2 (ppm),411.97
+2019,Dec,Temperature anomaly (C),1.12
+2019,Feb,CO2 (ppm),411.96
+2019,Feb,Temperature anomaly (C),0.96
+2019,Jan,CO2 (ppm),411.03
+2019,Jan,Temperature anomaly (C),0.93
+2019,Jul,CO2 (ppm),411.96
+2019,Jul,Temperature anomaly (C),0.94
+2019,Jun,CO2 (ppm),414.15
+2019,Jun,Temperature anomaly (C),0.9
+2019,Mar,CO2 (ppm),412.18
+2019,Mar,Temperature anomaly (C),1.17
+2019,May,CO2 (ppm),414.86
+2019,May,Temperature anomaly (C),0.86
+2019,Nov,CO2 (ppm),410.47
+2019,Nov,Temperature anomaly (C),0.99
+2019,Oct,CO2 (ppm),408.74
+2019,Oct,Temperature anomaly (C),1
+2019,Sep,CO2 (ppm),408.76
+2019,Sep,Temperature anomaly (C),0.93
+2020,Apr,CO2 (ppm),416.42
+2020,Apr,Temperature anomaly (C),1.12
+2020,Aug,CO2 (ppm),412.75
+2020,Aug,Temperature anomaly (C),0.86
+2020,Dec,CO2 (ppm),414.23
+2020,Dec,Temperature anomaly (C),0.8
+2020,Feb,CO2 (ppm),414.32
+2020,Feb,Temperature anomaly (C),1.24
+2020,Jan,CO2 (ppm),413.59
+2020,Jan,Temperature anomaly (C),1.18
+2020,Jul,CO2 (ppm),414.58
+2020,Jul,Temperature anomaly (C),0.89
+2020,Jun,CO2 (ppm),416.58
+2020,Jun,Temperature anomaly (C),0.91
+2020,Mar,CO2 (ppm),414.72
+2020,Mar,Temperature anomaly (C),1.18
+2020,May,CO2 (ppm),417.28
+2020,May,Temperature anomaly (C),0.99
+2020,Nov,CO2 (ppm),413.1
+2020,Nov,Temperature anomaly (C),1.09
+2020,Oct,CO2 (ppm),411.49
+2020,Oct,Temperature anomaly (C),0.87
+2020,Sep,CO2 (ppm),411.5
+2020,Sep,Temperature anomaly (C),0.96
+2021,Apr,CO2 (ppm),419.01
+2021,Apr,Temperature anomaly (C),0.76
+2021,Aug,CO2 (ppm),414.42
+2021,Aug,Temperature anomaly (C),0.81
+2021,Dec,CO2 (ppm),416.67
+2021,Dec,Temperature anomaly (C),0.88
+2021,Feb,CO2 (ppm),416.72
+2021,Feb,Temperature anomaly (C),0.64
+2021,Jan,CO2 (ppm),415.49
+2021,Jan,Temperature anomaly (C),0.82
+2021,Jul,CO2 (ppm),416.9
+2021,Jul,Temperature anomaly (C),0.92
+2021,Jun,CO2 (ppm),418.93
+2021,Jun,Temperature anomaly (C),0.85
+2021,Mar,CO2 (ppm),417.61
+2021,Mar,Temperature anomaly (C),0.89
+2021,May,CO2 (ppm),419.09
+2021,May,Temperature anomaly (C),0.79
+2021,Nov,CO2 (ppm),414.97
+2021,Nov,Temperature anomaly (C),0.93
+2021,Oct,CO2 (ppm),413.9
+2021,Oct,Temperature anomaly (C),0.98
+2021,Sep,CO2 (ppm),413.26
+2021,Sep,Temperature anomaly (C),0.92
+2022,Apr,CO2 (ppm),420.19
+2022,Apr,Temperature anomaly (C),0.83
+2022,Aug,CO2 (ppm),417.15
+2022,Aug,Temperature anomaly (C),0.94
+2022,Dec,CO2 (ppm),418.99
+2022,Dec,Temperature anomaly (C),0.8
+2022,Feb,CO2 (ppm),419.24
+2022,Feb,Temperature anomaly (C),0.89
+2022,Jan,CO2 (ppm),418.13
+2022,Jan,Temperature anomaly (C),0.91
+2022,Jul,CO2 (ppm),418.85
+2022,Jul,Temperature anomaly (C),0.94
+2022,Jun,CO2 (ppm),420.94
+2022,Jun,Temperature anomaly (C),0.93
+2022,Mar,CO2 (ppm),418.76
+2022,Mar,Temperature anomaly (C),1.05
+2022,May,CO2 (ppm),420.97
+2022,May,Temperature anomaly (C),0.84
+2022,Nov,CO2 (ppm),417.47
+2022,Nov,Temperature anomaly (C),0.73
+2022,Oct,CO2 (ppm),415.74
+2022,Oct,Temperature anomaly (C),0.97
+2022,Sep,CO2 (ppm),415.91
+2022,Sep,Temperature anomaly (C),0.88
+2023,Apr,CO2 (ppm),423.35
+2023,Apr,Temperature anomaly (C),0.99
+2023,Aug,CO2 (ppm),419.68
+2023,Aug,Temperature anomaly (C),1.19
+2023,Dec,CO2 (ppm),421.86
+2023,Dec,Temperature anomaly (C),1.36
+2023,Feb,CO2 (ppm),420.31
+2023,Feb,Temperature anomaly (C),0.97
+2023,Jan,CO2 (ppm),419.48
+2023,Jan,Temperature anomaly (C),0.88
+2023,Jul,CO2 (ppm),421.83
+2023,Jul,Temperature anomaly (C),1.19
+2023,Jun,CO2 (ppm),423.68
+2023,Jun,Temperature anomaly (C),1.09
+2023,Mar,CO2 (ppm),420.99
+2023,Mar,Temperature anomaly (C),1.23
+2023,May,CO2 (ppm),424
+2023,May,Temperature anomaly (C),0.94
+2023,Nov,CO2 (ppm),420.46
+2023,Nov,Temperature anomaly (C),1.4
+2023,Oct,CO2 (ppm),418.82
+2023,Oct,Temperature anomaly (C),1.35
+2023,Sep,CO2 (ppm),418.5
+2023,Sep,Temperature anomaly (C),1.48
+2024,Apr,CO2 (ppm),426.51
+2024,Apr,Temperature anomaly (C),1.32
+2024,Aug,CO2 (ppm),422.99
+2024,Aug,Temperature anomaly (C),1.3
+2024,Dec,CO2 (ppm),425.4
+2024,Dec,Temperature anomaly (C),1.27
+2024,Feb,CO2 (ppm),424.55
+2024,Feb,Temperature anomaly (C),1.44
+2024,Jan,CO2 (ppm),422.8
+2024,Jan,Temperature anomaly (C),1.25
+2024,Jul,CO2 (ppm),425.55
+2024,Jul,Temperature anomaly (C),1.2
+2024,Jun,CO2 (ppm),426.91
+2024,Jun,Temperature anomaly (C),1.23
+2024,Mar,CO2 (ppm),425.38
+2024,Mar,Temperature anomaly (C),1.4
+2024,May,CO2 (ppm),426.9
+2024,May,Temperature anomaly (C),1.16
+2024,Nov,CO2 (ppm),423.85
+2024,Nov,Temperature anomaly (C),1.3
+2024,Oct,CO2 (ppm),422.38
+2024,Oct,Temperature anomaly (C),1.35
+2024,Sep,CO2 (ppm),422.03
+2024,Sep,Temperature anomaly (C),1.21
+2025,Apr,CO2 (ppm),429.64
+2025,Apr,Temperature anomaly (C),1.25
+2025,Aug,CO2 (ppm),425.48
+2025,Aug,Temperature anomaly (C),1.18
+2025,Dec,CO2 (ppm),427.49
+2025,Dec,Temperature anomaly (C),1.06
+2025,Feb,CO2 (ppm),427.09
+2025,Feb,Temperature anomaly (C),1.26
+2025,Jan,CO2 (ppm),426.65
+2025,Jan,Temperature anomaly (C),1.38
+2025,Jul,CO2 (ppm),427.87
+2025,Jul,Temperature anomaly (C),1.02
+2025,Jun,CO2 (ppm),429.61
+2025,Jun,Temperature anomaly (C),1.07
+2025,Mar,CO2 (ppm),428.15
+2025,Mar,Temperature anomaly (C),1.37
+2025,May,CO2 (ppm),430.51
+2025,May,Temperature anomaly (C),1.08
+2025,Nov,CO2 (ppm),426.46
+2025,Nov,Temperature anomaly (C),1.21
+2025,Oct,CO2 (ppm),424.87
+2025,Oct,Temperature anomaly (C),1.19
+2025,Sep,CO2 (ppm),424.37
+2025,Sep,Temperature anomaly (C),1.25

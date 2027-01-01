@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<element name="connection" type="c:connectiontype" />
+
+	<simpleType name="filelocation">
+		<restriction base="string">
+			<enumeration value="FileSystem" />
+			<enumeration value="URL" />
+			<enumeration value="FileManager" />
+			<enumeration value="S3" />
+			<enumeration value="SFTP" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="password">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="encrypted" type="boolean" default="false" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+	<simpleType name="filesslmode">
+		<restriction base="string">
+			<enumeration value="verify" />
+			<enumeration value="trust" />
+			<enumeration value="off" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="connectiontype">
+		<all>
+			<element name="location" type="c:filelocation" minOccurs="1" maxOccurs="1"
+				default="FileSystem">
+				<annotation>
+					<appinfo>filelist:database</appinfo>
+				</annotation>
+			</element>
+			<element name="database" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="user" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="password" type="c:password" minOccurs="0" maxOccurs="1" />
+			<element name="ssl" type="c:filesslmode" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+
+</schema>

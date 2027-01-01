@@ -1,0 +1,67 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+
+	<h:form id="accessPanel" enctype="multipart/form-data">
+
+		<p:panel rendered="#{editor.selectedDimensionAccess.managed}" header="Dimension Access" visible="#{editor.accessPanel.expanded}" widgetVar="#{editor.accessPanel.clientWidgetVar}" styleClass="settingsPanel centralEditor tabsPanel" closable="false" closeSpeed="0" toggleSpeed="0" style="height:calc(100vh - 120px);overflow-y:auto;">
+
+
+			<ui:param name="element" value="#{editor.selectedDimensionAccess}" />
+
+			<f:facet name="actions">
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{editor.accessPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{element.persist()}">
+					<span class="material-symbols-outlined">done</span>
+				</p:commandLink>
+				<colibri:helpLink topic="project-access" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+			</f:facet>
+
+
+			<div class="editorHead">
+				<div style="box-sizing:border-box;display:grid;grid-gap:10px;grid-template-columns: max-content 1fr;grid-template-rows:1fr;align-items:baseline;">
+
+					<h:outputText value="Name" styleClass="label" />
+					<ui:decorate id="name" styleClass="fieldvalidation" template="/layout/fieldvalidation.xhtml">
+						<p:inputText id="nameField" styleClass="gma-input input name" style="width:100%;" value="#{element.entity.name}" placeholder="enter name.." required="true">
+							<p:ajax global="false" process="@this" update="@this @next" event="change" />
+						</p:inputText>
+					</ui:decorate>
+
+					<h:outputText value="User Group" styleClass="label" />
+					<ui:decorate template="/layout/fieldvalidation.xhtml">
+						<p:selectOneMenu value="#{element.userGroupSelector.selection}" required="true" style="width:100%" filter="true" filterMatchMode="contains" styleClass="gma-input input">
+							<p:ajax process="@this" update="@this @next" />
+							<f:selectItem value="#{null}" itemLabel="Select Group..." />
+							<f:selectItems value="#{element.userGroupSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem.label}" itemValue="#{selectitem}" />
+							<o:selectItemsIndexConverter />
+						</p:selectOneMenu>
+					</ui:decorate>
+
+				</div>
+				<div style="display:grid;">
+					<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" style="grid-area:2/1/-1/-1;display:grid;height:100%;">
+						<p:inputTextarea value="#{element.entity.description}" rows="3" styleClass="gma-input input" style="width:100%;min-height: 61px;max-height: 61px;resize: none;overflow:auto" required="false">
+							<p:ajax global="false" process="@this" event="change" placeholder="enter description.." />
+						</p:inputTextarea>
+					</ui:decorate>
+				</div>
+			</div>
+
+			<ui:include src="/KJUB/project/elements/dynamicPanel/filterPanel.xhtml">
+			</ui:include>
+
+			<p:focus for="nameField" />
+
+
+
+		</p:panel>
+	</h:form>
+
+
+
+
+
+</ui:composition>

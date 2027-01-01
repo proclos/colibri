@@ -1,0 +1,291 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui">
+
+    <div class="analytics-chart-props" style="#{chartSetting.propertyWidth}">
+        <fieldset class="analytics-chart-props-group">
+            <legend>General</legend>
+            <span class="label">Title</span>
+            <p:inputText value="#{chartSetting.title}" style="width:100%">
+                <p:ajax event="change" process="@this" update="container" />
+            </p:inputText>
+
+            <span class="label">Type</span>
+            <p:selectOneMenu value="#{chart.chartType}" style="width:100%">
+                <f:selectItem itemLabel="table" itemValue="-1" itemDisabled="#{not chartEditor.canUseTableChart(chartSetting)}" />
+                <f:selectItem itemLabel="bars" itemValue="0" />
+                <f:selectItem itemLabel="bars acc" itemValue="1" />
+                <f:selectItem itemLabel="lines" itemValue="2" />
+                <f:selectItem itemLabel="lines acc" itemValue="3" />
+                <f:selectItem itemLabel="pie" itemValue="6" />
+                <f:selectItem itemLabel="ring" itemValue="7" />
+                <f:selectItem itemLabel="polar area" itemValue="8" />
+                <f:selectItem itemLabel="kpi" itemValue="9" />
+                <f:selectItem itemLabel="event list" itemValue="10" itemDisabled="#{not chartEditor.isTypeOffered(chartSetting, 10)}" />
+                <f:selectItem itemLabel="ranking" itemValue="11" />
+                <p:ajax process="@this" listener="#{chartEditor.onChartTypeChanged(chartSetting)}" update="container" />
+            </p:selectOneMenu>
+
+            <span class="label">Description</span>
+            <p:inputTextarea value="#{chartSetting.description}" rows="2" autoResize="false" style="width:100%;resize:vertical;">
+                <p:ajax event="change" process="@this" update="container" />
+            </p:inputTextarea>
+
+            <!-- the widget's own text when it has nothing to show (a chart, list or table without data; KPI cards show 0) -->
+            <ui:fragment rendered="#{chart.chartType != 9}">
+                <span class="label" title="Shown when the widget has no data, e.g. 'No tickets sold today yet.'; empty = the theme's text">No-Data Title</span>
+                <p:inputText value="#{chartSetting.noDataTitle}" style="width:100%">
+                    <p:ajax event="change" process="@this" update="container" />
+                </p:inputText>
+                <span class="label" title="A second line below the no-data title; optional">No-Data Text</span>
+                <p:inputTextarea value="#{chartSetting.noDataText}" rows="2" autoResize="false" style="width:100%;resize:vertical;">
+                    <p:ajax event="change" process="@this" update="container" />
+                </p:inputTextarea>
+            </ui:fragment>
+
+            <span class="label">Width</span>
+            <p:spinner value="#{chartSetting.width}" min="0" stepFactor="10" style="width:100%">
+                <p:ajax process="@this" update="#{treeId}" />
+            </p:spinner>
+
+            <span class="label" title="#{chartSetting.heightInherited ? 'The widgets of a block take the height of the leftmost one' : ''}">Height</span>
+            <!-- right of a widget with a height: that height, the widget's own rests (ChartViewSetting.isHeightInherited) -->
+            <p:spinner value="#{chartSetting.height}" min="0" stepFactor="10" style="width:100%" rendered="#{not chartSetting.heightInherited}">
+                <p:ajax process="@this" update="container" />
+            </p:spinner>
+            <p:inputText value="#{chartSetting.effectiveHeight}" disabled="true" style="width:100%" rendered="#{chartSetting.heightInherited}" title="The widgets of a block take the height of the leftmost one" />
+        </fieldset>
+
+        <fieldset class="analytics-chart-props-group">
+            <ui:fragment rendered="#{chart.chartType == -1}">
+                <legend>Table</legend>
+                <span class="label">Min Width Column</span>
+                <p:inputText value="#{chartSetting.minWidthCol}" style="width:100%">
+                    <p:ajax event="change" process="@this" update="container" listener="#{chartEditor.resampleWidth()}" />
+                </p:inputText>
+                <span class="label">Max Width Column</span>
+                <p:inputText value="#{chartSetting.maxWidthCol}" style="width:100%">
+                    <p:ajax event="change" process="@this" update="container" listener="#{chartEditor.resampleWidth()}" />
+                </p:inputText>
+                <span class="label">Font Size</span>
+                <p:inputText value="#{chartSetting.fontSize}" style="width:100%">
+                    <p:ajax event="change" process="@this" update="container" listener="#{chartEditor.resampleWidth()}" />
+                </p:inputText>
+                <span class="label">Sortable</span>
+                <p:selectBooleanCheckbox value="#{chartSetting.sortable}" styleClass="checkboxRow">
+                    <p:ajax process="@this" update="container" />
+                </p:selectBooleanCheckbox>
+                <span class="label">Searchable</span>
+                <p:selectBooleanCheckbox value="#{chartSetting.searchable}" styleClass="checkboxRow">
+                    <p:ajax process="@this" update="container" />
+                </p:selectBooleanCheckbox>
+                <span class="label">Drillable</span>
+                <p:selectBooleanCheckbox value="#{chartSetting.drillable}" styleClass="checkboxRow">
+                    <p:ajax process="@this" update="container" />
+                </p:selectBooleanCheckbox>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.eventList}">
+                <legend>Event List</legend>
+                <span class="label" title="Number of the value column (1 = first) whose cells hold a percentage 0..100, shown as each row's bar; 0 = no bar">Progress Column</span>
+                <p:spinner value="#{chartSetting.columnCount}" min="0" max="999" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.ranking}">
+                <legend>Ranking</legend>
+                <span class="label" title="Number of the value column (1 = first) shown as each row's bar">Value Column</span>
+                <p:spinner value="#{chartSetting.columnCount}" min="0" max="999" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1 and not chart.eventList and not chart.ranking}">
+                <legend>Chart</legend>
+                <ui:fragment rendered="#{chart.chartJs}">
+                    <span class="label">Label</span>
+                    <p:inputText value="#{chartSetting.label}" style="width:100%">
+                        <p:ajax event="change" process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:inputText>
+                </ui:fragment>
+                <span class="label">Swap Axes</span>
+                <p:selectBooleanCheckbox value="#{chartSetting.swapAxes}" styleClass="checkboxRow">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:selectBooleanCheckbox>
+
+                <ui:fragment rendered="#{chart.chartJs}">
+                    <span class="label">Swap Data</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.swapData}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{chart.chartType == 9}">
+                    <span class="label" title="Columns come in pairs: a value, then its comparison (e.g. the previous period); the comparison gives the trend and is not shown">Comparison</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.kpiComparison}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                    <span class="label" title="Number of KPI cards per line; 0 = all cards in one line">Columns</span>
+                    <p:spinner value="#{chartSetting.kpiColumns}" min="0" max="99" stepFactor="1" style="width:100%">
+                        <p:ajax process="@this" update="container" />
+                    </p:spinner>
+                    <span class="label" title="A card whose value is below zero is not shown (e.g. more cancellations than sales)">Hide Negative</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.hideNegative}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{chart.multiAxisAvailable}">
+                    <span class="label">Multi Axis</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.multiAxis}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{chart.chartType ge 0 and chart.chartType le 3}">
+                    <span class="label">Aggregation</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.aggregateValues}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                </ui:fragment>
+                <ui:fragment rendered="#{chart.chartType == 6 or chart.chartType == 7 or chart.chartType == 8}">
+                    <span class="label">Circular Columns</span>
+                    <p:spinner value="#{chartSetting.circularColumns}" min="1" max="9" stepFactor="1" style="width:100%">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:spinner>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{chart.chartJs}">
+                    <span class="label">Compression</span>
+                    <p:spinner value="#{chartSetting.compression}" min="0" max="100" stepFactor="1" style="width:100%">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:spinner>
+                </ui:fragment>
+
+                <ui:fragment rendered="#{chart.chartType == 3 or chart.chartType == 5}">
+                    <span class="label">Fill Area</span>
+                    <p:selectBooleanCheckbox value="#{chartSetting.fillAccumulatedLineArea}" styleClass="checkboxRow">
+                        <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                    </p:selectBooleanCheckbox>
+                </ui:fragment>
+
+            </ui:fragment>
+        </fieldset>
+
+        <fieldset class="analytics-chart-props-group">
+            <legend>Special</legend>
+            <ui:fragment rendered="#{chart.chartType == -1}">
+                <span class="label">Widget-Type</span>
+                <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                    <p:selectOneMenu value="#{chartSetting.chartViewTypeSelector.selection}" style="width:100%">
+                        <p:ajax process="@this" update=":analyticsPanel" listener="#{editor.onChartViewTypeChanged(chartSetting)}" />
+                        <f:selectItems value="#{chartSetting.chartViewTypeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item}" />
+                        <o:genericEnumConverter />
+                    </p:selectOneMenu>
+                </ui:decorate>
+                <ui:fragment rendered="#{chartEditor.isPdfMode(chartSetting)}">
+                    <span class="label">Report</span>
+                    <p:inputText value="#{chartSetting.pdfFetcherAttribute}" style="width:100%">
+                        <p:ajax process="@this" update="container" listener="#{chartEditor.onPdfFetcherAttributeChanged(chartSetting)}" />
+                    </p:inputText>
+                    <span class="label">PDF Name Attribute</span>
+                    <p:selectOneMenu value="#{chartSetting.pdfNameAttribute}" style="width:100%">
+                        <f:selectItem itemLabel="(default)" itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{chartEditor.pdfAttributeOptions}" />
+                        <p:ajax process="@this" update="container" />
+                    </p:selectOneMenu>
+                </ui:fragment>
+                <ui:fragment rendered="#{chartEditor.isSelectionMode(chartSetting)}">
+                    <span class="label">Selection</span>
+                    <p:selectOneMenu value="#{chartSetting.olapSelectionMode}" style="width:100%">
+                        <f:selectItem itemLabel="NONE" itemValue="0" />
+                        <f:selectItem itemLabel="SINGLE" itemValue="1" />
+                        <f:selectItem itemLabel="MULTIPLE" itemValue="2" />
+                        <p:ajax process="@this" update=":analyticsPanel" listener="#{chartEditor.onPreselectChanged(chartSetting)}" />
+                    </p:selectOneMenu>
+                </ui:fragment>
+                <ui:fragment rendered="#{chartEditor.isSelectionMode(chartSetting)}">
+                    <span class="label">Preselect</span>
+                    <p:spinner value="#{chartSetting.preSelectedOlapRows}" min="0" max="99" stepFactor="1" style="width:100%">
+                        <p:ajax process="@this" update=":analyticsPanel" listener="#{chartEditor.onPreselectChanged(chartSetting)}" />
+                    </p:spinner>
+                </ui:fragment>
+                <ui:fragment rendered="#{chartEditor.isSelectionMode(chartSetting) and chartSetting.olapSelectionMode eq 2}">
+                    <span class="label">Aggregate</span>
+                    <ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+                        <p:selectOneMenu value="#{chartSetting.aggregateModeSelector.selection}" style="width:100%">
+                            <p:ajax process="@this" update="@none" listener="#{editor.onAggregateModeChanged(chartSetting)}" />
+                            <f:selectItem itemLabel="NONE" itemValue="#{null}" noSelectionOption="true" />
+                            <f:selectItems value="#{chartSetting.aggregateModeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item}" />
+                            <o:genericEnumConverter />
+                        </p:selectOneMenu>
+                    </ui:decorate>
+                </ui:fragment>
+                <ui:fragment>
+                    <span class="label">Style</span>
+                    <p:selectOneMenu value="#{chartSetting.styleClass}" style="width:100%">
+                        <f:selectItem itemLabel="Colibri" itemValue="" />
+                        <f:selectItem itemLabel="PowerBi" itemValue="powerbi" />
+                        <p:ajax process="@this" update=":analyticsPanel" />
+                    </p:selectOneMenu>
+                </ui:fragment>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartJs}">
+                <span class="label">Show Legend</span>
+                <p:spinner value="#{chartSetting.showLegend}" min="0" max="99" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartJs}">
+                <span class="label">Column Select</span>
+                <p:spinner value="#{chartSetting.columnCount}" min="0" max="999" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1}">
+                <span class="label">Row Count</span>
+                <p:spinner value="#{chartSetting.rowCount}" min="0" max="9999" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1 and chart.chartType != 9}">
+                <span class="label" title="The reader can switch between the top rows and the bottom rows (the lowest values of the column shown, without empty and 0 ones); needs a row count. The choice lasts for the reader's session">Top/Bottom Switch</span>
+                <p:selectBooleanCheckbox value="#{chartSetting.orderSwitch}" styleClass="checkboxRow">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:selectBooleanCheckbox>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1 and chart.chartType != 9 and chartSetting.orderSwitch}">
+                <span class="label" title="The title while the bottom rows are shown; empty = the title">Bottom Title</span>
+                <p:inputText value="#{chartSetting.bottomTitle}" style="width:100%">
+                    <p:ajax event="change" process="@this" update="container" />
+                </p:inputText>
+                <span class="label" title="The description while the bottom rows are shown; empty = the description">Bottom Description</span>
+                <p:inputTextarea value="#{chartSetting.bottomDescription}" rows="2" autoResize="false" style="width:100%;resize:vertical;">
+                    <p:ajax event="change" process="@this" update="container" />
+                </p:inputTextarea>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1}">
+                <span class="label" title="The widget is shown only if its view has at least this many rows (the designer always sees it); 0 = always">Min Rows</span>
+                <p:spinner value="#{chartSetting.minRows}" min="0" max="9999" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1}">
+                <span class="label">Column Level</span>
+                <p:spinner value="#{chartSetting.columnLevel}" min="0" max="99" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+            <ui:fragment rendered="#{chart.chartType != -1}">
+                <span class="label">Row Level</span>
+                <p:spinner value="#{chartSetting.rowLevel}" min="0" max="99" stepFactor="1" style="width:100%">
+                    <p:ajax process="@this" update="container" listener="#{chartSetting.setChart(null)}" />
+                </p:spinner>
+            </ui:fragment>
+
+            <!-- an inactive widget is left out of the presented dashboard and its XLSX; the designer shows it dimmed -->
+            <span class="label">Active</span>
+            <p:selectBooleanCheckbox value="#{chartSetting.active}" styleClass="checkboxRow">
+                <p:ajax process="@this" update="container" />
+            </p:selectBooleanCheckbox>
+        </fieldset>
+    </div>
+
+</ui:composition>

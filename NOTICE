@@ -1,0 +1,61 @@
+colibri
+Copyright (C) 2005-2026 proclos flexco and the contributors listed in CONTRIBUTORS.md
+
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public
+License, version 2, as published by the Free Software Foundation (LICENSE).
+
+
+Origin of parts of the code
+---------------------------
+
+etlcore, etlcomponents
+  Derived from the open-source ETL server of Jedox AG (Freiburg, Germany; today Jedox GmbH), published under the
+  GNU General Public License version 2 in the Palo source repository http://svn.code.sf.net/p/palo/code/ (offline
+  today; a git mirror of it: https://github.com/abraneo/jedox-mirror, folder etl/etlserver). Copyright (C) 2008-2016
+  Jedox AG for the parts that come from it; their file headers say so.
+
+joc (submodule: joc-api, joc-core, joc-palo)
+  Derived in part from Jedox's palojlib (Copyright 2008-2013 Jedox AG). On 2013-07-04 Jedox AG confirmed in writing
+  that all Palo client libraries, palojlib among them, are licensed under the GNU Lesser General Public License
+  version 2, also where a file header still names the GPL. These modules are under the LGPL 2.1 or later; see each
+  module's LICENSE and NOTICE.
+
+joc-xmla
+  MIT OR Apache-2.0, at your option.
+
+
+Third-party files shipped in this repository
+---------------------------------------------
+
+Dependencies resolved by Maven keep their own licences; `mvn license:aggregate-third-party-report` lists them.
+These files are part of the source tree itself:
+
+  Mermaid 12 (colibriweb .../js/mermaid.min.js)              MIT License
+  PDF.js 3.11.174 (colibriweb .../js/pdf.min.js, pdf.worker.min.js)
+                                                             Apache License 2.0
+  Roboto, Roboto Condensed, Roboto Mono, Roboto Slab
+    (colibriweb .../resources/design/fonts)                  Apache License 2.0 (LICENSE.txt beside the fonts)
+  Material Icons, Material Symbols (same folder)             Apache License 2.0
+  Background images (colibriweb .../resources/design/img/pix)
+    by Bettina Grass                                         GNU General Public License version 2
+  fluxolap (not in this repository; the OLAP server image ghcr.io/vherolf/fluxolap)
+                                                             MIT OR Apache-2.0
+
+
+Sample data
+-----------
+
+resource/samples/climate: real data, a snapshot of October 2026 (resource/samples/climate/README.md lists the files):
+  CO2 emissions per country, year and source: Global Carbon Budget (Friedlingstein et al., Global Carbon Project),
+    via Our World in Data, https://github.com/owid/co2-data                Creative Commons Attribution 4.0 (CC BY 4.0)
+  Continents of the countries: Our World in Data                          CC BY 4.0
+  Monthly CO2 concentration at Mauna Loa: NOAA Global Monitoring Laboratory (Lan, Tans, Thoning),
+    https://gml.noaa.gov/ccgg/trends/
+                                                                          free public use; citation requested
+  Global surface temperature anomaly: NASA GISS Surface Temperature Analysis (GISTEMP v4), GISTEMP Team,
+    NASA Goddard Institute for Space Studies, https://data.giss.nasa.gov/gistemp/
+                                                                          free use; citation requested
+  The files are rearranged (one row per cell); the values are as published.
+
+resource/samples/hummingsun: a fictitious company; its base files and generated figures are part of colibri (GPLv2).
+

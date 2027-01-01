@@ -1,0 +1,185 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- Planning in a view (colibriweb-architecture §3.15): the dialog of a clicked cell (value, splash mode, its last
+     changes), the copy dialog and the take-over dialog (a forecast into a planning cube); the bar of the user's edit
+     sessions is part of the View table's header (planBar.xhtml). For a user with
+     the plan permission, on a cube with a plan dimension or in a database with a planning cube; the cells are clickable
+     while planning is switched on (viewTable.xhtml). -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+
+	<p:dialog id="planDialog" styleClass="planningDialog" closeOnEscape="true" widgetVar="planDialog" header="Change a cell" modal="true" resizable="false" width="520" appendTo="@(body)">
+	<h:form id="planDialogForm">
+		<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;">
+			<span class="label">Cell</span>
+			<h:outputText styleClass="value" value="#{editor.planning.planCellLabel}" />
+			<span class="label">Now</span>
+			<h:outputText styleClass="value" value="#{editor.planning.planCurrent}">
+				<f:convertNumber pattern="#,##0.##" />
+			</h:outputText>
+		</div>
+		<ui:fragment rendered="#{not empty editor.planning.planRefusal}">
+			<p class="olapLive__hint" style="padding-top:10px;">#{editor.planning.planRefusal}</p>
+		</ui:fragment>
+		<ui:fragment rendered="#{empty editor.planning.planRefusal}">
+			<ui:fragment rendered="#{editor.planning.planConsolidated}">
+				<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;padding-top:10px;">
+					<span class="label">Spread</span>
+					<p:selectOneMenu id="planMode" value="#{editor.planning.planMode}">
+						<f:selectItems value="#{editor.planning.getPlanModes(editor.planning.planConsolidated)}" var="planModeItem" itemValue="#{planModeItem}" itemLabel="#{editor.planning.planModeLabel(planModeItem)}" />
+						<p:ajax process="@this" listener="#{editor.planning.onPlanModeChanged()}" update="planLike planInput" />
+					</p:selectOneMenu>
+				</div>
+			</ui:fragment>
+			<!-- like a reference: the version and period the value is spread like, only onto the cells the reference has -->
+			<h:panelGroup id="planLike" layout="block">
+				<ui:fragment rendered="#{editor.planning.planLike}">
+					<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;padding-top:10px;">
+						<span class="label">Like</span>
+						<p:selectOneMenu id="planReference" value="#{editor.planning.planReference}">
+							<f:selectItems value="#{editor.planning.planCopySources}" />
+							<p:ajax process="@this" listener="#{editor.planning.onPlanModeChanged()}" update="planReferenceLabel planInput" />
+						</p:selectOneMenu>
+						<ui:fragment rendered="#{editor.planning.planHasPeriods}">
+						<span class="label">Period</span>
+						<span style="display:flex;gap:8px;align-items:center;">
+							<p:inputText id="planFrom" value="#{editor.planning.planFrom}" style="width:90px;" title="the period in the reference, e.g. 2025">
+								<p:ajax event="change" process="@this" listener="#{editor.planning.onPlanModeChanged()}" update="planReferenceLabel planInput" />
+							</p:inputText>
+							<span>→</span>
+							<p:inputText id="planTo" value="#{editor.planning.planTo}" style="width:90px;" title="the period of this cell, e.g. 2026; empty: the same period">
+								<p:ajax event="change" process="@this" listener="#{editor.planning.onPlanModeChanged()}" update="planReferenceLabel planInput" />
+							</p:inputText>
+						</span>
+						</ui:fragment>
+						<span class="label">Reference</span>
+						<h:outputText id="planReferenceLabel" styleClass="value" value="#{editor.planning.planReferenceLabel}" />
+					</div>
+				</ui:fragment>
+			</h:panelGroup>
+			<!-- the number: a change of the base in %, a change by an amount, or the new total; the base is the current value
+			     or, like a reference, the reference's -->
+			<h:panelGroup id="planInput" layout="block">
+				<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;padding-top:10px;">
+					<span class="label">Value</span>
+					<span style="display:grid;grid-template-columns:max-content 1fr;gap:8px;align-items:center;">
+						<p:selectOneMenu id="planKind" value="#{editor.planning.planKind}">
+							<f:selectItems value="#{editor.planning.valueKinds}" var="kindItem" itemValue="#{kindItem}" itemLabel="#{editor.planning.valueKindLabel(kindItem)}" />
+							<p:ajax process="@this" listener="#{editor.planning.onPlanKindChanged()}" update="planInput" />
+						</p:selectOneMenu>
+						<p:inputNumber id="planValue" value="#{editor.planning.planValue}" decimalPlaces="2" thousandSeparator="">
+							<p:ajax event="keyup" delay="300" process="@this" update="planResult" />
+						</p:inputNumber>
+					</span>
+					<span class="label">Result</span>
+					<h:outputText id="planResult" styleClass="value" value="#{editor.planning.planResult}" />
+				</div>
+			</h:panelGroup>
+			<div style="padding-top:14px;text-align:right;">
+				<p:commandButton value="write" icon="pi pi-check" action="#{editor.planning.applyPlanWrite()}" process="@this planInput planLike #{editor.planning.planConsolidated ? 'planMode' : ''}" update=":messages" />
+			</div>
+		</ui:fragment>
+		<ui:fragment rendered="#{not empty editor.planning.planHistory}">
+			<h3 class="olapPanel__title olapPanel__title--table">Last changes</h3>
+			<p:dataTable value="#{editor.planning.planHistory}" var="planChange" styleClass="moduleList fit-height">
+				<p:column headerText="When">#{planChange.at}</p:column>
+				<p:column headerText="Who">#{planChange.username}</p:column>
+				<p:column headerText="From" styleClass="gma-align-right">#{planChange.oldValue}</p:column>
+				<p:column headerText="To" styleClass="gma-align-right">#{planChange.newValue}</p:column>
+				<p:column headerText="Mode">#{planChange.mode}</p:column>
+			</p:dataTable>
+		</ui:fragment>
+	</h:form>
+	</p:dialog>
+
+	<p:dialog id="takeoverDialog" styleClass="planningDialog" closeOnEscape="true" widgetVar="takeoverDialog" header="Take forecasts over" modal="true" resizable="false" width="760" appendTo="@(body)">
+	<h:form id="takeoverForm">
+		<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;">
+			<span class="label">Planning cube</span>
+			<p:selectOneMenu id="takeoverCube" value="#{editor.planning.takeoverCube}">
+				<f:selectItems value="#{editor.planning.takeoverCubes}" />
+				<p:ajax listener="#{editor.planning.onTakeoverCubeChanged()}" process="@this" update="@form" />
+			</p:selectOneMenu>
+			<span class="label">Plan variant</span>
+			<p:selectOneMenu id="takeoverVariant" value="#{editor.planning.takeoverVariant}">
+				<f:selectItems value="#{editor.planning.takeoverVariants}" />
+				<p:ajax listener="#{editor.planning.resolveTakeover()}" process="@this" update="@form" />
+			</p:selectOneMenu>
+		</div>
+		<p:dataTable value="#{editor.planning.takeoverItems}" var="item" styleClass="moduleList fit-height" style="margin-top:12px;">
+			<p:column headerText="Forecast of">#{item.source}</p:column>
+			<p:column headerText="Value" styleClass="gma-align-right">
+				<h:outputText value="#{item.value}"><f:convertNumber pattern="#,##0.##" /></h:outputText>
+			</p:column>
+			<p:column headerText="Into">#{empty item.refusal ? item.targetLabel : item.refusal}</p:column>
+			<p:column headerText="There now" styleClass="gma-align-right">
+				<h:outputText value="#{item.current}"><f:convertNumber pattern="#,##0.##" /></h:outputText>
+			</p:column>
+		</p:dataTable>
+		<p class="olapLive__hint">A consolidated cell is spread proportionally onto its base cells. The changes stay in your edit session until you save them in the planning bar.</p>
+		<div style="padding-top:10px;text-align:right;">
+			<p:commandButton value="take over" icon="pi pi-check" action="#{editor.planning.applyTakeover()}" process="@this" update=":viewForm:viewTable:planBar :messages" disabled="#{not editor.planning.takeoverPossible}" />
+		</div>
+	</h:form>
+	</p:dialog>
+
+	<p:dialog id="planCopyDialog" styleClass="planningDialog" closeOnEscape="true" widgetVar="planCopyDialog" header="Copy a version" modal="true" resizable="false" width="460" appendTo="@(body)">
+	<h:form id="planCopyForm">
+		<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;">
+			<span class="label">From</span>
+			<p:selectOneMenu id="copyFrom" value="#{editor.planning.copyFrom}">
+				<f:selectItems value="#{editor.planning.planCopySources}" />
+			</p:selectOneMenu>
+			<span class="label">Onto</span>
+			<p:selectOneMenu id="copyTo" value="#{editor.planning.copyTo}">
+				<f:selectItems value="#{editor.planning.planCopyTargets}" />
+			</p:selectOneMenu>
+			<span class="label">Value</span>
+			<span style="display:grid;grid-template-columns:max-content 1fr;gap:8px;align-items:center;">
+				<p:selectOneMenu id="copyKind" value="#{editor.planning.copyKind}">
+					<f:selectItems value="#{editor.planning.valueKinds}" var="kindItem" itemValue="#{kindItem}" itemLabel="#{editor.planning.valueKindLabel(kindItem)}" />
+					<p:ajax process="@this" listener="#{editor.planning.onCopyKindChanged()}" update="copyValue copyMeasureRow" />
+				</p:selectOneMenu>
+				<p:inputNumber id="copyValue" value="#{editor.planning.copyValue}" decimalPlaces="2" thousandSeparator="" />
+			</span>
+			<!-- an amount ("change by", "set to") is for one measure: only it is copied, scaled to the amount -->
+			<h:panelGroup id="copyMeasureRow" style="display:contents;">
+				<ui:fragment rendered="#{editor.planning.copyNeedsMeasure}">
+					<span class="label">Measure</span>
+					<p:selectOneMenu id="copyMeasure" value="#{editor.planning.copyMeasure}" filter="true" filterMatchMode="contains">
+						<f:selectItems value="#{editor.planning.planMeasures}" />
+					</p:selectOneMenu>
+				</ui:fragment>
+			</h:panelGroup>
+			<ui:fragment rendered="#{editor.planning.planHasPeriods}">
+				<span class="label">Period in</span>
+				<p:selectOneMenu id="copyPeriodDimension" value="#{editor.planning.copyPeriodDimension}">
+					<f:selectItem itemLabel="(the whole version)" itemValue="" />
+					<f:selectItems value="#{editor.planning.planPeriodDimensions}" />
+					<p:ajax process="@this" listener="#{editor.planning.onCopyPeriodDimensionChanged()}" update="copyPeriod" />
+				</p:selectOneMenu>
+			</ui:fragment>
+		</div>
+		<!-- a period: the source version's cells in "from" onto the variant in "onto", time elements mapped by name (2025 → 2026) -->
+		<h:panelGroup id="copyPeriod" layout="block">
+			<ui:fragment rendered="#{not empty editor.planning.copyPeriodDimension}">
+				<div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr;align-items:center;padding-top:10px;">
+					<span class="label">From period</span>
+					<p:selectOneMenu id="copyPeriodFrom" value="#{editor.planning.copyPeriodFrom}" filter="true" filterMatchMode="contains">
+						<f:selectItems value="#{editor.planning.planPeriodElements}" />
+					</p:selectOneMenu>
+					<span class="label">Onto period</span>
+					<p:selectOneMenu id="copyPeriodTo" value="#{editor.planning.copyPeriodTo}" filter="true" filterMatchMode="contains">
+						<f:selectItems value="#{editor.planning.planPeriodElements}" />
+					</p:selectOneMenu>
+				</div>
+			</ui:fragment>
+			<p class="olapLive__hint">#{empty editor.planning.copyPeriodDimension ? 'The cells of the plan variant you copy onto are replaced' : 'The cells of the plan variant in the period you copy onto are replaced; its other periods stay'}; with "change by" or "set to" only the chosen measure. "set to" spreads the value in the proportions of what you copy from.</p>
+		</h:panelGroup>
+		<div style="padding-top:10px;text-align:right;">
+			<p:commandButton value="copy" icon="pi pi-copy" action="#{editor.planning.copyPlanVersion()}" process="@this copyFrom copyTo copyKind copyValue copyMeasureRow #{editor.planning.planHasPeriods ? 'copyPeriodDimension' : ''} copyPeriod" update=":messages :viewForm:viewTable">
+				<p:confirm type="popup" message="Replace the cells of the chosen plan variant?" />
+			</p:commandButton>
+		</div>
+	</h:form>
+	</p:dialog>
+</ui:composition>

@@ -1,0 +1,27 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:panelGroup id="baseData" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr; grid-template-rows:max-content; padding:var(--padding)">
+		<div class="infoGrid">
+
+			<span class="label">Name</span>
+			<span class="value no-wrap" title="#{entity.name}">#{entity.name}</span>
+
+			<span class="label">Owner</span>
+			<span class="value no-wrap" title="#{entity.creator}">#{entity.creator.completeName}</span>
+
+			<span class="label">Responsible</span>
+			<span class="value no-wrap" title="#{entity.contactPerson}">#{entity.contactPerson}</span>
+
+			<span class="label">Mail</span>
+			<span class="value no-wrap" title="#{entity.contactOnError}">#{entity.contactOnError}</span>
+
+			<span class="label">Access</span>
+			<span class="value no-wrap">#{editor.groupList.moduleSelection.size()} of
+				#{editor.groupList.getMasterDataCount()} Groups</span>
+
+		</div>
+
+	</h:panelGroup>
+
+</ui:composition>

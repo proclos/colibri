@@ -1,0 +1,10 @@
+/target/
+/.settings/
+/.classpath
+/.project
+/hibernate-console.properties
+/.metadata/
+/.env
+/.api
+# sample files uploaded into the dev data folder (the samples live in resource/samples)
+/src/main/resources/META-INF/resources/WEB-INF/data/files/samples/

@@ -1,0 +1,110 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{executionModule.takeScope()}" />
+		<o:viewParam name="id" value="#{executionModule.editor.id}" />
+		<f:viewAction action="#{executionModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="execution executionPage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:execution" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="execution" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+
+		<!--====================================================-->
+		<!-- content: center-area, variable-size				-->
+		<!--====================================================-->
+
+		<ui:include src="/ETL/execution/elements/messagesPanel.xhtml">
+			<ui:param name="styleClass" value="panel centralEditor #{pageName} #{scopeClass}" />
+			<ui:param name="widgetVar" value="execution-" />
+			<ui:param name="bean" value="#{executionModule}" />
+			<ui:param name="module" value="#{executionModule}" />
+		</ui:include>
+
+
+		<ui:fragment rendered="#{executionModule.editor.executing}">
+			<div style="--panel-height: calc(100vh - 180px)" class="panel centralEditor #{pageName} #{scopeClass}">
+				<ui:include src="/ETL/panels/logPanel.xhtml">
+					<ui:param name="module" value="#{executionModule}" />
+					<ui:param name="editor" value="#{executionModule.editor}" />
+					<ui:param name="fixed" value="true" />
+					<ui:param name="headerPrefix" value="Execution" />
+				</ui:include>
+			</div>
+			<h:form id="pollForm">
+				<p:poll id="poll" widgetVar="executionPoll" interval="3" listener="#{executionModule.editor.checkMessages()}" global="false" process="@this" update="settingsPanel" oncomplete="scrollLogs();" autoStart="#{executionModule.editor.executing}" onstart="return !confirmOpen();" />
+			</h:form>
+		</ui:fragment>
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("execution");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="left">
+		<ui:include src="/ETL/execution/elements/settingsPanel/content.xhtml">
+			<ui:param name="module" value="#{executionModule}" />
+			<ui:param name="editor" value="#{executionModule.editor}" />
+			<ui:param name="entity" value="#{executionModule.editor.entity}" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+			<ui:param name="componentName" value="#{executionModule.editor.entity.name}" />
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="additionalPanels">
+		<ui:include src="/ETL/panels/flowGraph.xhtml">
+			<ui:param name="editor" value="#{executionModule.editor}" />
+			<ui:param name="entity" value="#{executionModule.editor.entity.component}" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+
+
+</ui:composition>

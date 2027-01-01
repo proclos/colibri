@@ -1,0 +1,27 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<ui:include src="/ETL/admin/elements/selectionItemEditor.xhtml">
+	</ui:include>
+
+	<span style="grid-column:1/-1;" />
+
+
+	<span class="label">Value</span>
+	<ui:decorate template="/layout/fieldvalidation.xhtml">
+		<div style="display:grid;grid-gap:5px;grid-template-columns:1fr repeat(2,max-content);align-items:center;">
+			<p:inputText value="#{editor.instance.value}" styleClass="gma-input input" style="" required="true" requiredMessage="" id="valueField">
+				<p:ajax process="@this" event="change" listener="#{editor.instance.checkEncrypt()}" update="valueField" global="false" />
+			</p:inputText>
+			<span class="label">Encrypt</span>
+			<p:commandLink action="#{editor.instance.toggleEncryption(not editor.instance.encrypted)}" process="@this" update="@this valueField" styleClass="commandLink icon-x" style="">
+				<span class="material-symbols-outlined">#{editor.instance.encrypted ? 'check_box' :
+					'check_box_outline_blank'}</span>
+			</p:commandLink>
+		</div>
+	</ui:decorate>
+
+
+
+
+</ui:composition>

@@ -1,0 +1,105 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui" xmlns:pt="jakarta.faces.passthrough">
+
+    <!-- reportMode (the report page, role reporter): the dashboard as it is saved. The filters are text, the widgets cannot be
+         moved, their tables are in report mode (viewTable.xhtml); what stays is the download -->
+    <h:form id="analyticsDropForm" rendered="#{not reportMode}">
+        <p:remoteCommand name="onChartPanelDrop" process="@this" update="@none" actionListener="#{editor.onChartPanelDrop}" />
+    </h:form>
+    <p:panel id="analyticsPanel" layout="block" visible="#{editor.analyticsPanel.expanded}" widgetVar="#{editor.analyticsPanel.clientWidgetVar}" closable="false" closeSpeed="0" toggleSpeed="0" styleClass="inlinePanel">
+        <div class="analytics-workspace">
+            <h:form id="analyticsCommonFilterForm" style="--grid-gap:2px;">
+                <div class="analytics-common-filter-row">
+                    <p:outputPanel id="commonFilterPanel" styleClass="analytics-common-filter-panel">
+                        <div class="analytics-common-filter-grid">
+                            <p:importConstants type="com.proclos.colibriweb.util.calendar.CalendarEdit" var="Presets" />
+                            <ui:repeat value="#{editor.getCommonFilters()}" var="dim">
+                                <h:panelGroup layout="block" styleClass="analytics-common-filter-item" rendered="#{dim.showSelection()}">
+                                    <h:outputText styleClass="label" value="#{dim.dimension.friendlyName}" />
+                                    <h:panelGroup layout="block" styleClass="analytics-common-filter-value">
+                                        <h:outputText rendered="#{reportMode eq true}" styleClass="analytics-common-filter-text" value="#{dim.filterText}" />
+                                        <h:panelGroup rendered="#{not reportMode}" layout="block" styleClass="analytics-common-filter-input#{dim.dimension.managedDimension.isTimeDimension() ? ' time' : ''}">
+                                            <p:commandButton rendered="#{dim.dimension.managedDimension.isTimeDimension()}" title="toggle time selection" process="@this" update="commonFilterPanel" actionListener="#{dim.toggleCalendarPanelExpanded()}" icon="pi pi-calendar-times" style="width:20px;">
+                                            </p:commandButton>
+                                            <p:autoComplete autocomplete="off" global="false" pt:aria-label="#{dim.dimension.friendlyName}" widgetVar="analyticsFilterSelect#{dim.dimension.id}" panelStyleClass="analytics-common-filter-menu" scrollHeight="300" inputStyle="width:100%" value="#{dim.filterId}" dropdown="false" var="selectitem" itemLabel="#{dim.getFilterLabel(selectitem)}" itemValue="#{selectitem.id}" lazyModel="#{dim.elementSelector}" lazyField="weUseAttributeInstead" forceSelection="true" maxResults="500" onclick="if (PF('analyticsFilterSelect#{dim.dimension.id}').jq.find('>:first-child').attr('aria-expanded') == 'false') {this.value='';PF('analyticsFilterSelect#{dim.dimension.id}').search('');}" onfocus="autoCompleteSnapshotValid('analyticsFilterSelect#{dim.dimension.id}'); autoCompleteSetupRestore('analyticsFilterSelect#{dim.dimension.id}');">
+                                                <p:ajax event="itemSelect" process="@this" update=":analyticsPanel" listener="#{dim.handleSelect}" oncomplete="autoCompleteSnapshotValid('analyticsFilterSelect#{dim.dimension.id}'); autoCompleteShowLabelStart('analyticsFilterSelect#{dim.dimension.id}'); if (window.refreshAnalyticsAutoTableHeights) { window.refreshAnalyticsAutoTableHeights(document); }" />
+                                            </p:autoComplete>
+                                        </h:panelGroup>
+                                        <ui:fragment rendered="#{dim.dimension.managedDimension.isTimeDimension() and dim.calendarPanelExpanded and not reportMode}">
+                                            <ui:include src="/KJUB/view/elements/timeSelector.xhtml" />
+                                        </ui:fragment>
+                                    </h:panelGroup>
+                                </h:panelGroup>
+                            </ui:repeat>
+                            <!-- portal pages: the filters are remembered per user (DashboardEditor, "Remembered filters"); back to the dashboard's own -->
+                            <p:commandLink id="forgetFilters" rendered="#{editor.filtersRemembered}" value="#{pageTheme.text('dashboard.resetFilters', 'Reset filters')}" action="#{editor.forgetFilters()}" process="@this" update=":analyticsPanel" styleClass="analytics-common-filter-reset" />
+                        </div>
+                    </p:outputPanel>
+                    <!-- the state of the data (customer shell only; the kit's status bar): shown by the theme in the row where it has no filters -->
+                    <ui:fragment rendered="#{pageTheme.shellActive and not empty editor.dataState}">
+                        <p class="#{pageTheme.classPrefix}status-bar__text analytics-data-state">#{widgetSupport.dataState(editor.dataState, editor.liveData)}</p>
+                    </ui:fragment>
+                    <p:outputPanel id="actions" styleClass="analytics-common-filter-actions">
+                        <!-- the dashboard's help icon, first of the buttons, in the KJUB editor only: the portal pages include this
+                             panel too -->
+                        <ui:param name="kjubEditor" value="#{view.viewId.startsWith('/KJUB/')}" />
+                        <h:panelGroup class="analytics-chart-header" style="display:grid;grid-template-rows: auto auto;grid-template-columns: #{kjubEditor ? 'repeat(4, max-content)' : '1fr 1fr'};align-items: center;justify-items: center;grid-gap:#{kjubEditor ? '8px' : '0px'};">
+                            <ui:fragment rendered="#{kjubEditor}">
+                                <ui:include src="/KJUB/dashboard/elements/favoriteStar.xhtml">
+                                    <ui:param name="favorites" value="#{module.list}" />
+                                    <ui:param name="entityId" value="#{editor.instance.id}" />
+                                </ui:include>
+                            </ui:fragment>
+                            <ui:fragment rendered="#{kjubEditor and not reportMode}">
+                                <colibri:helpLink topic="dashboard" styleClass="commandLink icon-x" />
+                            </ui:fragment>
+                            <ui:fragment rendered="#{kjubEditor and reportMode}">
+                                <colibri:helpLink topic="dashboard-report" styleClass="commandLink icon-x" />
+                            </ui:fragment>
+                            <p:commandLink type="submit" styleClass="commandLink button-x #{editor.settingsPanel.expanded ? 'active' : ''}" title="toggle Settings" delay="100" global="false" action="#{editor.settingsPanel.toggleExpanded()}" process="@this" update="@this" rendered="#{security.hasManagePermission() and not editor.presentationMode and not reportMode}">
+                                <span class="gma-icon material-symbols-outlined">#{editor.settingsPanel.expanded ? 'fullscreen' : 'fullscreen_exit'}</span>
+                            </p:commandLink>
+                            <h:panelGroup rendered="#{not security.hasManagePermission() or editor.presentationMode or reportMode}">
+                                <span></span>
+                            </h:panelGroup>
+                            <p:commandButton id="xlsButton" process="@this" title="download xlsx" ajax="false" onclick="skipUnsavedGuard()" icon="pi pi-arrow-down" styleClass="button-x" style="margin-right:10px;background-color:black;">
+                                <p:fileDownload value="#{editor.downloadXLSX()}" />
+                            </p:commandButton>
+                        </h:panelGroup>
+                    </p:outputPanel>
+                </div>
+                <!-- the same state below the filter row, for a dashboard with filters (the design company, 2026-10-16); the theme
+                     shows one of the two -->
+                <ui:fragment rendered="#{pageTheme.shellActive and not empty editor.dataState}">
+                    <p class="#{pageTheme.classPrefix}status-bar__text analytics-data-state analytics-data-state--below">#{widgetSupport.dataState(editor.dataState, editor.liveData)}</p>
+                </ui:fragment>
+            </h:form>
+
+            <div class="analytics-chart-split-layout">
+                <p:outputPanel id="selectionCanvas" styleClass="analytics-canvas analytics-selection-canvas" rendered="#{not empty editor.selectionChartRoot}">
+                    <ui:include src="/KJUB/dashboard/elements/analyticsChartTree.xhtml">
+                        <ui:param name="treeId" value="selectionChartPanels" />
+                        <ui:param name="treeValue" value="#{editor.selectionChartRoot}" />
+                        <ui:param name="editor" value="#{editor}" />
+                        <ui:param name="reportMode" value="#{reportMode}" />
+                    </ui:include>
+                </p:outputPanel>
+
+                <p:outputPanel id="chartCanvas" styleClass="analytics-canvas analytics-main-canvas">
+                    <ui:include src="/KJUB/dashboard/elements/analyticsChartTree.xhtml">
+                        <ui:param name="treeId" value="chartPanels" />
+                        <ui:param name="treeValue" value="#{editor.chartRoot}" />
+                        <ui:param name="editor" value="#{editor}" />
+                        <ui:param name="reportMode" value="#{reportMode}" />
+                    </ui:include>
+                </p:outputPanel>
+            </div>
+        </div>
+    </p:panel>
+
+    <script type="text/javascript" src="/js/pdfjs-bootstrap.js"></script>
+    <script type="text/javascript" src="/js/analytics-table-height.js"></script>
+
+
+
+</ui:composition>

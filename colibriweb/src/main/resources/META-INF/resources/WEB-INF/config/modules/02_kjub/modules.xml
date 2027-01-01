@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modules xmlns="http://schemas.opensmc.proclos.com/modules"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://schemas.opensmc.proclos.com/modules ../modules.xsd">
+
+	<scope
+		name="kjub"
+		label="kjub"
+		default="false"
+		defaultModule="olapProject"
+		guestModule="view"
+		adminRole="viewadmin"
+		customerAdminRole="viewmanager"
+		userRole="viewer"
+		guestRole="reporter"
+		landingPage="/KJUB/home/home.xhtml"
+		defaultTheme="kjubasic/kjubasic-work.css"
+	>
+
+		<module name="olapProject" label="Project" navigable="true" administrable="false"
+			path="project" permission="manage">
+			<filterDefinition>
+				<selectonemenu name="ETL">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="yes">
+						<condition><![CDATA[id in (select p.id from Component c join c.project p where c.dType < 100 and c.type != 'Olap')]]></condition>
+					</item>
+					<item name="no">
+						<condition><![CDATA[id not in (select p.id from Component c join c.project p where c.dType < 100 and c.type != 'Olap')]]></condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+				<selectonemenu name="Status">
+					<item name="all">
+					</item>
+					<item name="active">
+						<default>true</default>
+						<condition>active = true</condition>
+					</item>
+					<item name="favorite">
+						<condition>id in (select favId from UserFavorit where user.id = #{userSession.currentUser.id})</condition>
+					</item>
+					<item name="inactive">
+						<condition>active = false</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="description"></order>
+				<order name="creationDate"></order>
+				<order name="creatorName"></order>
+				<order name="modificationDate"></order>
+				<order name="modificatorName"></order>
+				<order name="id"></order>
+				<order name="dashboardQuantity"></order>
+				<order name="viewQuantity"></order>
+				<order name="connectionQuantity"></order>
+			</sorterDefinition>
+		</module>
+
+		<module name="view" label="View" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+
+				<selectonemenu name="Status">
+					<item name="all">
+					</item>
+					<item name="active">
+						<default>true</default>
+						<condition>active = true</condition>
+					</item>
+					<item name="favorite">
+						<condition>id in (select favId from UserFavorit where user.id = #{userSession.currentUser.id})</condition>
+					</item>
+					<item name="selected">
+						<condition>id in #{viewModule.getSelectedIdsFilter()}</condition>
+					</item>
+					<item name="inactive">
+						<condition>active = false</condition>
+					</item>
+				</selectonemenu>
+
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" mode="asc"></order>
+				<order name="projectName"></order>
+				<order name="description"></order>
+				<order name="type"></order>
+				<order name="creationDate"></order>
+				<order name="creatorName"></order>
+				<order name="modificationDate"></order>
+				<order name="modificatorName"></order>
+				<order name="id"></order>
+			</sorterDefinition>
+
+		</module>
+
+		<module name="dashboard" label="Analytics" navigable="true" administrable="false">
+			<filterDefinition>
+				<selectonemenu name="Owner">
+					<item name="all">
+						<default>true</default>
+					</item>
+					<item name="mine">
+						<condition>creator.id = #{userSession.currentUser.id}</condition>
+					</item>
+					<item name="others">
+						<condition>creator.id != #{userSession.currentUser.id}</condition>
+					</item>
+				</selectonemenu>
+
+				<selectonemenu name="Status">
+					<item name="all">
+					</item>
+					<item name="active">
+						<default>true</default>
+						<condition>active = true</condition>
+					</item>
+					<item name="favorite">
+						<condition>id in (select favId from UserFavorit where user.id = #{userSession.currentUser.id})</condition>
+					</item>
+					<item name="inactive">
+						<condition>active = false</condition>
+					</item>
+				</selectonemenu>
+			</filterDefinition>
+			<sorterDefinition>
+				<order name="name" label="Analytics" mode="asc"></order>
+				<order name="label"></order>
+				<order name="description"></order>
+				<order name="projectName"></order>
+				<order name="producerPage"></order>
+				<order name="creationDate"></order>
+				<order name="creatorName"></order>
+				<order name="modificationDate"></order>
+				<order name="modificatorName"></order>
+				<order name="id"></order>
+				<order name="chartQuantity"></order>
+			</sorterDefinition>
+		</module>
+	</scope>
+	<!-- these are defined in ETL now. We need to import them here to allow kjub roles to match on
+	them -->
+	<imports>
+		<import scope="etl" name="account" navigable="false"></import>
+		<import scope="etl" name="role" navigable="false"></import>
+		<import scope="etl" name="group" navigable="false"></import>
+		<import scope="etl" name="cellFormat" navigable="false"></import>
+	</imports>
+</modules>

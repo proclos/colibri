@@ -1,0 +1,191 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The OLAP explorer's detail panel when nothing is selected: the engine's statistics (OlapEngineMonitor, a reading every
+     5 s, 10 minutes of history), as fluxoterm's stats view shows them. Included in olapEditor.xhtml's liveStats block,
+     which its poll refreshes, and the OLAP reads running now and stopped in the last hour. Styles in css/default/admin.css. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html"
+	xmlns:p="primefaces">
+
+	<ui:param name="om" value="#{etlAdminEditor.getOlapManager()}" />
+	<ui:param name="mon" value="#{om.monitor()}" />
+	<ui:param name="es" value="#{om.engineStatistics}" />
+
+	<ui:fragment rendered="#{empty es}">
+		<p class="olapLive__hint">This OLAP connection has no statistics (the legacy Palo connector), or none were read yet.</p>
+	</ui:fragment>
+
+	<ui:fragment rendered="#{not empty es}">
+		<div class="olapPanels">
+			<section class="olapPanel">
+				<h3 class="olapPanel__title">Engine</h3>
+				<dl class="olapLive__list">
+					<dt>fluxolap</dt>
+					<dd>#{es.engine().version()}</dd>
+					<dt>Up</dt>
+					<dd>#{om.duration(es.engine().uptimeSecs())}</dd>
+					<dt>Data directory</dt>
+					<dd>#{empty es.engine().dataDir() ? 'none (in memory only)' : es.engine().dataDir()}</dd>
+					<dt>CPUs</dt>
+					<dd>#{es.engine().cpus()}</dd>
+					<dt>Databases</dt>
+					<dd>#{es.engine().totals().databases()}, #{om.loadedDatabaseCount} loaded</dd>
+					<dt>Cubes loaded</dt>
+					<dd>#{es.engine().totals().cubes()}</dd>
+					<dt>Filled cells</dt>
+					<dd><h:outputText value="#{es.engine().totals().cells()}"><f:convertNumber pattern="#,###" /></h:outputText></dd>
+				</dl>
+			</section>
+
+			<section class="olapPanel">
+				<h3 class="olapPanel__title">Memory</h3>
+				<ui:param name="mem" value="#{es.engine().memory()}" />
+				<ui:param name="jvm" value="#{mon.latestJvm()}" />
+				<ui:param name="nat" value="#{empty jvm ? null : jvm.nativeBytes(mem.rssBytes())}" />
+				<dl class="olapLive__list">
+					<dt title="resident memory of the whole process: Java and the engine">Process</dt>
+					<dd>#{empty mem.rssBytes() ? '–' : om.bytes(mem.rssBytes())}<ui:fragment rendered="#{not empty mem.peakRssBytes()}"><span class="olapLive__hint"> (peak #{om.bytes(mem.peakRssBytes())})</span></ui:fragment></dd>
+					<ui:fragment rendered="#{not empty jvm}">
+						<dt class="olapLive__sub" title="committed Java heap: colibri's objects; the collector keeps freed heap for reuse">Java heap</dt>
+						<dd>#{om.bytes(jvm.heapCommitted())}<span class="olapLive__hint"> (#{om.bytes(jvm.heapUsed())} in use)</span></dd>
+						<dt class="olapLive__sub" title="class metadata and compiled code">JVM other</dt>
+						<dd>#{om.bytes(jvm.nonHeapCommitted())}</dd>
+					</ui:fragment>
+					<ui:fragment rendered="#{not empty nat}">
+						<dt class="olapLive__sub" title="the rest of the process: the OLAP engine, plus thread stacks and the collector's data (an estimate)">Native</dt>
+						<dd>≈ #{om.bytes(nat)}</dd>
+					</ui:fragment>
+					<dt class="#{empty nat ? '' : 'olapLive__sub olapLive__sub--2'}" title="estimated memory of all stored cells#{empty nat ? '' : '; part of native, the rest of which is mostly thread stacks and the collector\'s data (about 370 MB with nothing loaded), then dimensions and indexes'}">Cells</dt>
+					<dd>#{om.bytes(mem.dataBytes())}<ui:fragment rendered="#{not empty nat and nat gt 0}"><span class="olapLive__hint"> (#{om.percent(mem.dataBytes(), nat)}% of native)</span></ui:fragment></dd>
+					<dt>#{empty mem.limitBytes() ? 'Machine' : 'Limit'}</dt>
+					<dd>#{empty mem.limitBytes() ? (empty mem.systemTotalBytes() ? '–' : om.bytes(mem.systemTotalBytes())) : om.bytes(mem.limitBytes())}<ui:fragment rendered="#{not empty mem.systemAvailableBytes()}"><span class="olapLive__hint"> (#{om.bytes(mem.systemAvailableBytes())} available)</span></ui:fragment></dd>
+				</dl>
+				<svg class="olapSpark" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="process memory, last 10 minutes">
+					<polyline class="olapSpark__line" points="#{om.sparkline(mon.rssSeries())}" />
+					<polyline class="olapSpark__line olapSpark__line--second" points="#{om.sparkline(mon.dataSeries())}" />
+				</svg>
+				<p class="olapLive__hint">process / <span class="olapSpark__key">cells</span>, last 10 minutes</p>
+			</section>
+
+			<section class="olapPanel">
+				<h3 class="olapPanel__title">Activity <span class="olapLive__hint">colibri's calls, per second</span></h3>
+				<table class="olapRates">
+					<thead>
+						<tr><th></th><th>calls</th><th>cells</th><th>avg</th></tr>
+					</thead>
+					<tbody>
+						<ui:repeat value="#{['read', 'write', 'structure']}" var="kind">
+							<ui:param name="r" value="#{mon.rate(kind)}" />
+							<tr>
+								<th>#{kind}</th>
+								<td><h:outputText value="#{empty r ? 0 : r.callsPerSecond()}"><f:convertNumber maxFractionDigits="1" /></h:outputText></td>
+								<td><h:outputText value="#{empty r ? 0 : r.cellsPerSecond()}" rendered="#{kind ne 'structure'}"><f:convertNumber maxFractionDigits="0" /></h:outputText></td>
+								<td><h:outputText value="#{r.avgMillis()}" rendered="#{not empty r and not empty r.avgMillis()}"><f:convertNumber maxFractionDigits="2" /></h:outputText><ui:fragment rendered="#{not empty r and not empty r.avgMillis()}"> ms</ui:fragment></td>
+							</tr>
+						</ui:repeat>
+					</tbody>
+				</table>
+				<svg class="olapSpark" viewBox="0 0 240 36" preserveAspectRatio="none" aria-label="reads per interval, last 10 minutes">
+					<polyline class="olapSpark__line" points="#{om.sparkline(mon.callSeries('read'))}" />
+					<polyline class="olapSpark__line olapSpark__line--second" points="#{om.sparkline(mon.callSeries('write'))}" />
+				</svg>
+				<p class="olapLive__hint">reads / <span class="olapSpark__key">writes</span>, last 10 minutes</p>
+			</section>
+		</div>
+
+		<h3 class="olapPanel__title olapPanel__title--table">Loaded databases by memory</h3>
+		<p:dataTable id="engineDatabases" value="#{om.engineTableDatabases}" emptyMessage="No database is loaded." var="db" rowKey="#{db.id()}" styleClass="moduleList fit-height olapDatabases" rowStyleClass="#{db.loaded() ? '' : 'olapDatabases__unloaded'}">
+			<p:column>
+				<f:facet name="header">
+					<h:outputText value="Database" />
+				</f:facet>
+				<p:commandLink value="#{db.name()}" title="select in the tree" action="#{om.selectDatabase(db.name())}" process="@this" update="@form" />
+			</p:column>
+			<p:column styleClass="gma-align-right" style="width:230px;">
+				<f:facet name="header">
+					<h:outputText value="Memory" />
+				</f:facet>
+				<ui:fragment rendered="#{db.loaded()}">
+					<span class="inlineBar"><span style="width:#{om.percent(db.bytes(), om.maxDatabaseBytes)}%"></span></span>
+					#{om.bytes(db.bytes())}
+				</ui:fragment>
+				<ui:fragment rendered="#{not db.loaded()}">not loaded</ui:fragment>
+			</p:column>
+			<p:column styleClass="gma-align-right" style="width:90px;">
+				<f:facet name="header">
+					<h:outputText value="Dimensions" />
+				</f:facet>
+				<h:outputText value="#{db.dimensions()}" rendered="#{db.loaded()}" />
+			</p:column>
+			<p:column styleClass="gma-align-right" style="width:110px;">
+				<f:facet name="header">
+					<h:outputText value="Elements" />
+				</f:facet>
+				<h:outputText value="#{db.elements()}" rendered="#{db.loaded()}"><f:convertNumber pattern="#,###" /></h:outputText>
+			</p:column>
+			<p:column styleClass="gma-align-right" style="width:130px;">
+				<f:facet name="header">
+					<h:outputText value="Filled Cells" />
+				</f:facet>
+				<h:outputText value="#{db.cells()}" rendered="#{db.loaded()}"><f:convertNumber pattern="#,###" /></h:outputText>
+			</p:column>
+		</p:dataTable>
+		<p:commandLink styleClass="olapDatabases__more" action="#{om.toggleShowUnloaded()}" process="@this" update="@form" rendered="#{om.unloadedDatabaseCount gt 0}"
+			value="#{om.showUnloaded ? 'hide the databases that are not loaded' : 'show the ' += om.unloadedDatabaseCount += ' databases that are not loaded'}" />
+	</ui:fragment>
+
+	<!-- OLAP reads of user requests (OlapReadRegistry): those running now, with a cancel, and those stopped in the last hour by their
+	     time limit or a cancel. For both connectors: legacy Palo reads register too (they stop between reads only). A native
+	     confirm, not p:confirm: the 5 s poll re-renders this block, and with it a popup's button. Row variables with long names: the
+	     ui:param above (r, es, mem, ...) are visible in the whole composition and would shadow a short var -->
+	<h3 class="olapPanel__title olapPanel__title--table">Running reads</h3>
+	<p:dataTable id="runningReads" value="#{om.runningReads}" emptyMessage="No read is running." var="olapRead" rowKey="#{olapRead.id()}" styleClass="moduleList fit-height">
+		<p:column headerText="User">#{olapRead.user()}</p:column>
+		<p:column headerText="Source" style="width:100px;">#{olapRead.source().label}</p:column>
+		<p:column headerText="View or dashboard">#{olapRead.target()}<span class="olapLive__hint"> (#{olapRead.project()})</span></p:column>
+		<p:column headerText="Cube">#{olapRead.cube()}</p:column>
+		<p:column headerText="Running" styleClass="gma-align-right" style="width:110px;">#{om.duration(olapRead.running().toSeconds())}</p:column>
+		<p:column headerText="Limit" styleClass="gma-align-right" style="width:80px;">#{empty olapRead.limit() ? 'none' : olapRead.limit().toSeconds() += ' s'}</p:column>
+		<p:column style="width:90px;">
+			<p:commandButton value="cancel" icon="pi pi-times" title="stop this read; its user sees that an administrator cancelled it" disabled="#{not security.hasAdminPermission()}"
+				action="#{om.cancelRead(olapRead.id())}" process="@this" update="runningReads :messages">
+				<p:confirm type="popup" message="Cancel this read? Its user sees that an administrator cancelled it." />
+			</p:commandButton>
+		</p:column>
+	</p:dataTable>
+	<ui:fragment rendered="#{not empty om.stoppedReads}">
+		<h3 class="olapPanel__title olapPanel__title--table">Stopped reads <span class="olapLive__hint">time limit or cancel, last hour: talk to the owners of views that run into the limit</span></h3>
+		<p:dataTable id="stoppedReads" value="#{om.stoppedReads}" var="stoppedRead" styleClass="moduleList fit-height">
+			<p:column headerText="Stopped" style="width:90px;">#{om.time(stoppedRead.stopped())}</p:column>
+			<p:column headerText="User">#{stoppedRead.read().user()}</p:column>
+			<p:column headerText="Source" style="width:100px;">#{stoppedRead.read().source().label}</p:column>
+			<p:column headerText="View or dashboard">#{stoppedRead.read().target()}<span class="olapLive__hint"> (#{stoppedRead.read().project()})</span></p:column>
+			<p:column headerText="Cube">#{stoppedRead.read().cube()}</p:column>
+			<p:column headerText="After" styleClass="gma-align-right" style="width:80px;">#{stoppedRead.elapsed().toSeconds()} s</p:column>
+			<p:column headerText="Why">#{stoppedRead.timedOut() ? 'time limit' : 'cancelled by ' += stoppedRead.cancelledBy()}</p:column>
+		</p:dataTable>
+	</ui:fragment>
+	<!-- Copies of the source installation's databases (OLAP transfer, colibriweb-architecture §3.14): the source's catalog is read
+	     on request (a call to the other installation), the copies' states on every poll, which pauses while a confirmation is open (confirmOpen). -->
+	<ui:fragment rendered="#{om.transferConfigured}">
+		<h3 class="olapPanel__title olapPanel__title--table">Copies from #{om.transferSourceName} <span class="olapLive__hint">#{empty om.sourceReadAt ? 'its databases are read on request' : 'its databases as read at ' += om.time(om.sourceReadAt)}</span></h3>
+		<p:commandButton value="#{empty om.sourceReadAt ? 'show its databases' : 'read again'}" icon="pi pi-refresh" title="read the shareable databases of #{om.transferSourceName}" disabled="#{not security.hasAdminPermission()}"
+			action="#{om.readSource()}" process="@this" update="@form :messages" style="margin-bottom:8px;" />
+		<p:dataTable id="transferRows" value="#{om.transferRows}" emptyMessage="No copies here yet." var="transferRow" rowKey="#{transferRow.name()}" styleClass="moduleList fit-height">
+			<p:column headerText="Database">#{transferRow.name()}</p:column>
+			<p:column headerText="Here" style="width:120px;">#{transferRow.here()}</p:column>
+			<p:column headerText="Source time of the copy" style="width:150px;">#{empty transferRow.copy() ? '' : om.sourceTime(transferRow.copy().sourceModified)}</p:column>
+			<p:column headerText="Taken" style="width:130px;">#{empty transferRow.copy() ? '' : om.dateTime(transferRow.copy().transferredAt)}</p:column>
+			<p:column headerText="Checked" style="width:130px;">#{empty transferRow.copy() ? '' : om.dateTime(transferRow.copy().checkedAt)}</p:column>
+			<p:column headerText="State">#{om.transferState(transferRow)}</p:column>
+			<p:column style="width:200px;">
+				<p:commandButton value="#{empty transferRow.copy() ? 'transfer' : 'refresh now'}" icon="pi pi-download" rendered="#{transferRow.offered() and not transferRow.pending()}" disabled="#{not security.hasAdminPermission()}"
+					title="#{empty transferRow.copy() ? 'take a read-only copy of it' : 'take the source version again now'}" action="#{om.requestTransfer(transferRow.name())}" process="@this" update="transferRows :messages">
+					<p:confirm type="popup" message="#{transferRow.here() == 'own database' ? 'The own database ' += transferRow.name() += ' here is backed up and replaced by a read-only copy from the source. Go on?' : 'Take the source version of ' += transferRow.name() += '?'}" />
+				</p:commandButton>
+				<p:commandButton value="detach" icon="pi pi-link" rendered="#{not empty transferRow.copy() and not transferRow.pending()}" disabled="#{not security.hasAdminPermission()}"
+					title="make it an own database: writable, no longer refreshed" action="#{om.detachCopy(transferRow.name())}" process="@this" update="transferRows :messages">
+					<p:confirm type="popup" message="Make #{transferRow.name()} an own database? It becomes writable and is no longer refreshed from the source." />
+				</p:commandButton>
+			</p:column>
+		</p:dataTable>
+	</ui:fragment>
+</ui:composition>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="default">
+	<variables>
+	    <variable name="colibri.pgw.host" modified="1383649423529" modifiedBy="">
+	      <default>localhost</default>
+	    </variable>
+	    <variable name="colibri.pgw.port" modified="1383649423529" modifiedBy="">
+	      <default>5432</default>
+	    </variable>
+	    <variable name="colibri.pgw.user" modified="1383649423529" modifiedBy="">
+	      <default>colibri</default>
+	    </variable>
+	    <variable name="colibri.pgw.password" modified="1383649423529" modifiedBy="">
+	      <default>irbiloc</default>
+	    </variable>
+	    <variable name="colibri.pgw.drill" modified="1383649423529" modifiedBy="">
+	      <default>colibridrill</default>
+	    </variable>
+	    <variable name="colibri.pgw.store" modified="1383649423529" modifiedBy="">
+	      <default>colibristore</default>
+	    </variable>
+	     <variable name="colibri.pgw.timeout" modified="1383649423529" modifiedBy="">
+	      <default>60000</default>
+	    </variable>
+	</variables>
+	<connections>
+		<connection name="Temporary" type="Postgresql">
+			<comment>backend for store data - schema per context</comment>
+			<host>${colibri.pgw.host}</host>
+			<port>${colibri.pgw.port}</port>
+			<user>${colibri.pgw.user}</user>
+			<password>${colibri.pgw.password}</password>
+			<database>${colibri.pgw.store}</database>
+			<parameters>
+				<parameter name="#keep">true</parameter>
+				<parameter name="#backend">stream</parameter>
+				<parameter name="#createSchemata">true</parameter>
+			</parameters>
+		</connection>
+		<connection name="Drillthrough" type="Postgresql">
+			<comment>backend for cube drillthrough data</comment>
+			<host>${colibri.pgw.host}</host>
+			<port>${colibri.pgw.port}</port>
+			<user>${colibri.pgw.user}</user>
+			<password>${colibri.pgw.password}</password>
+			<database>${colibri.pgw.drill}</database>
+			<parameters>
+				<parameter name="#backend">stream</parameter>
+				<parameter name="#createSchemata">true</parameter>
+				<parameter name="query_timeout">${colibri.pgw.timeout}</parameter>
+			</parameters>
+		</connection>
+	</connections>
+</project>

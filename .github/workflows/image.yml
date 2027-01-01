@@ -1,0 +1,129 @@
+# The container image, on a release tag v<major>.<minor>.<patch> (deployment.md §8.1): ghcr.io/<owner>/colibri with the
+# tags 42.1.0, 42.1, 42 and latest, each for x86-64 and arm64; a pre-release tag (v42.1.0-rc1) gets only its own tag. The tag's GitHub release (made
+# here if it is missing) gets colibri-quickstart.zip, the quick start with this image (resource/doc/quickstart.md §2).
+name: image
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.name.outputs.image }}:${{ steps.name.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Zensical for the documentation sites
+        run: python -m pip install -r resource/doc-site-requirements.txt
+      - name: The tag names the Maven version
+        run: |
+          version="$(mvn -B -ntp -q help:evaluate -Dexpression=project.version -DforceStdout)"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME}, but the poms say ${version}: set the release version first." >&2
+            exit 1
+          fi
+      - name: Build
+        run: mvn -B -ntp package -DskipTests -Ddocsite.mode=require
+      # arm64: the application is Java and built once, above; only the Dockerfile's packages are installed under emulation
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Image name and tags
+        id: name
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/colibri"
+          version="${GITHUB_REF_NAME#v}"
+          tags="${image}:${version}"
+          case "${version}" in
+            *-*) ;; # a pre-release moves no other tag
+            *) IFS=. read -r major minor patch <<< "${version}"
+               tags="${tags},${image}:${major}.${minor},${image}:${major},${image}:latest" ;;
+          esac
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tags=${tags}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: colibriweb
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.name.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.version=${{ steps.name.outputs.version }}
+            org.opencontainers.image.licenses=GPL-2.0-only
+      - name: Quick start bundle on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ steps.name.outputs.image }}
+          VERSION: ${{ steps.name.outputs.version }}
+        run: |
+          bash resource/admin/quickstart/make-bundle.sh "${IMAGE}:${VERSION}" colibri-quickstart.zip
+          if ! gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            prerelease=""
+            case "${GITHUB_REF_NAME}" in *-*) prerelease="--prerelease" ;; esac
+            gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes \
+              --title "colibri ${VERSION}" ${prerelease}
+          fi
+          gh release upload "${GITHUB_REF_NAME}" colibri-quickstart.zip --clobber
+
+  # The pushed image starts on both processors: a native library missing for one shows only there. Without Keycloak and an
+  # OLAP server, which colibri doesn't need to start. Try a release with a pre-release tag first: it moves no other tag.
+  start:
+    needs: image
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    permissions:
+      packages: read
+    env:
+      IMAGE: ${{ needs.image.outputs.image }}
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Start colibri
+        run: |
+          docker network create test
+          docker run -d --name db --network test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=colibri postgres:18
+          for i in $(seq 30); do
+            docker exec db psql -h 127.0.0.1 -U postgres -d colibri -c "select 1" > /dev/null 2>&1 && break
+            sleep 2
+          done
+          docker run -d --name colibri --network test -p 8000:8000 -e COLIBRI_PG_HOST=db -e COLIBRI_PG_PASSWORD=test \
+            -e COLIBRI_ETL_ENCRYPTION_PASSWORD=test -e QUARKUS_OIDC_CREDENTIALS_SECRET=test \
+            -e QUARKUS_OIDC_API_CREDENTIALS_SECRET=test -e COLIBRI_EDITION=public -e COLIBRI_RUN_AS=10001:10001 "${IMAGE}"
+          for i in $(seq 60); do
+            curl -sf http://localhost:8000/api/etl/status && ok=yes && break
+            sleep 2
+          done
+          docker logs colibri 2>&1 | tail -50
+          docker image inspect -f '{{.Architecture}}' "${IMAGE}"
+          [ "${ok:-}" = yes ]
+          curl -sf -H "Accept-Encoding: gzip" -D - -o /dev/null http://localhost:8000/js/mermaid.min.js | grep -i "content-encoding: gzip"

@@ -1,0 +1,14 @@
+element,type,parent,weight
+Annual mean,numeric,,1
+Jan,numeric,Annual mean,0.08333333333333333
+Feb,numeric,Annual mean,0.08333333333333333
+Mar,numeric,Annual mean,0.08333333333333333
+Apr,numeric,Annual mean,0.08333333333333333
+May,numeric,Annual mean,0.08333333333333333
+Jun,numeric,Annual mean,0.08333333333333333
+Jul,numeric,Annual mean,0.08333333333333333
+Aug,numeric,Annual mean,0.08333333333333333
+Sep,numeric,Annual mean,0.08333333333333333
+Oct,numeric,Annual mean,0.08333333333333333
+Nov,numeric,Annual mean,0.08333333333333333
+Dec,numeric,Annual mean,0.08333333333333333

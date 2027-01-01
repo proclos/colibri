@@ -1,0 +1,23 @@
+# The user guide's page descriptions for search engines: document below resource/doc <TAB> text (up to about 155
+# characters). build-doc-site.sh adds them to its copies; the documents themselves stay without front matter, since the
+# MCP servers read them too.
+help.md	The colibri user guide: analysing OLAP data in Views and dashboards with KJUB, and building data loads with ETL components.
+kjub-help/README.md	KJUB, the analysis part of colibri: Views that you drill into, rearrange and filter, and dashboards that combine them.
+kjub-help/navigation.md	The KJUB home page and the lists of projects, Views and dashboards: finding, opening and organising them.
+kjub-help/project.md	The KJUB project editor: connections to OLAP databases, their cubes and dimensions, and the Views and dashboards built on them.
+kjub-help/view.md	The KJUB View editor: arrange rows, columns and filters of an OLAP cube, select elements, change settings and drill through.
+kjub-help/dashboard.md	The KJUB dashboard editor: show several Views as charts, tables, key figures or lists, with filters for all of them.
+kjub-help/dynamic-elements.md	Dynamic elements in KJUB are calculated each time a View opens: time spans, text searches, rankings and more, without writing to the cube.
+kjub-help/attributes.md	Attributes in KJUB: label the elements of a dimension with composite attributes, as one text or as separate columns.
+kjub-help/admin.md	KJUB administration: look up users, groups and roles, and see who works with colibri.
+kjub-help/access-tokens.md	Access tokens let a program, such as a spreadsheet connector, read OLAP data from colibri in your name without your password.
+kjub-help/ai-assistants.md	Connect Claude or another AI assistant to colibri through its MCP server and ask questions about your data.
+kjub-help/glossary.md	The terms used in KJUB, from ABC analysis to View, and answers to common questions.
+etl-components/README.md	Reference of the colibri ETL components: what each connection, extract, transform, function, load and job is for.
+etl-components/common.md	Concepts shared by colibri ETL components: references, variables, tree formats, alias maps, cache, row filters and load modes.
+etl-components/connections.md	ETL connections in colibri: OLAP servers, relational databases, files, services and messaging.
+etl-components/extracts.md	ETL extracts in colibri: read rows or trees from databases, files, OLAP and services, or generate data.
+etl-components/transforms.md	ETL transforms in colibri: change rows, combine sources, and build and change dimension trees.
+etl-components/functions.md	ETL functions in colibri: compute new columns from text, numbers, dates, lookups and scripts.
+etl-components/loads.md	ETL loads in colibri: write data to OLAP cubes and dimensions, databases, files, reports and streams.
+etl-components/jobs.md	ETL jobs in colibri: run loads and other jobs, set up the project, and use the script APIs.

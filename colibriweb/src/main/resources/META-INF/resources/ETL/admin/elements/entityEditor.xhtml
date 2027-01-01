@@ -1,0 +1,24 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<h:form id="entityEditor">
+		<p:panel id="entityEditorPanel" closable="false" header="#{etlAdminEditor.activeModule.moduleConfig.label} Details" visible="#{etlAdminEditor.isPanelExpanded()}" widgetVar="#{etlAdminEditor.entityEditor.clientWidgetVar}" styleClass="panel rightPanel userEditor" rendered="#{not empty etlAdminEditor.activeModule}">
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{etlAdminEditor.closeEntityEditor()}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="#{etlAdminEditor.activeModule.list.config.name}Form" actionListener="#{etlAdminEditor.activeModule.editor.persist}" action="#{etlAdminEditor.entityEditor.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">done</span>
+				</p:commandLink>
+			</f:facet>
+			<div style="box-sizing:border-box;padding:var(--padding);display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+				<ui:include src="/ETL/admin/elements/#{etlAdminEditor.getEditorType()}.xhtml">
+					<ui:param name="editor" value="#{etlAdminEditor.activeModule.editor}" />
+				</ui:include>
+			</div>
+
+		</p:panel>
+	</h:form>
+
+
+</ui:composition>

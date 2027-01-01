@@ -1,0 +1,11 @@
+[
+    {
+        "name": "com.proclos.etl.core.logging.ExecutionAppender",
+        "allDeclaredConstructors": true,
+        "allPublicConstructors": true,
+        "allDeclaredMethods": true,
+        "allPublicMethods": true,
+        "allDeclaredFields": true,
+        "allPublicFields": true
+    }
+]

@@ -1,0 +1,360 @@
+# The path policies (DOOR), every REST endpoint (door | checks | method), MCP tool and page. Written by AccessTableTest, see there.
+DELETE /api/etl/datastores/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project | DatastoreResource.delete
+DELETE /api/etl/executions | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project | ExecutionResource.deleteAll
+DELETE /api/etl/executions/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project | ExecutionResource.delete
+DELETE /api/etl/projects/{project} | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project, support.currentUser | ProjectResource.delete
+DELETE /api/etl/projects/{project}/variables/{name} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | ProjectVariableResource.delete
+DELETE /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project, support.component, support.currentUser | ComponentResource.delete
+DELETE /api/etl/schedules/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | ScheduleResource.delete
+DELETE /api/etl/user-data/{username}/favourites | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.removeFavourite
+DELETE /api/etl/variables/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | VariableResource.delete
+DELETE /api/olap/dashboards/{id} | viewer,viewmanager,viewadmin | requireDeletable(Dashboard), support.currentUser | DashboardResource.deleteDashboard
+DELETE /api/olap/dashboards/{id}/views/{viewId} | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.removeView
+DELETE /api/olap/dashboards/{id}/widgets/{widgetId} | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.removeWidget
+DELETE /api/olap/databases/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.delete
+DELETE /api/olap/databases/{name}/cubes/{cube} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.deleteCube
+DELETE /api/olap/databases/{name}/dimensions/{dimension} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.deleteDimension
+DELETE /api/olap/databases/{name}/locks/{cube}/{id} | viewer,viewmanager,viewadmin | requirePermission(ADMIN), support.currentUser | DatabaseResource.releaseLock
+DELETE /api/olap/dimension-access/{id} | viewer,viewmanager,viewadmin | requirePermission(ADMIN), canRead | DimensionAccessResource.delete
+DELETE /api/olap/dimensions/{id}/synthetic-attributes/{attributeId} | viewer,viewmanager,viewadmin | requireDeletable(ManagedDimension) | DimensionResource.deleteSyntheticAttribute
+DELETE /api/olap/dynamic-elements/{id} | viewer,viewmanager,viewadmin | requireDeletable(DynamicElement) | DynamicElementResource.delete
+DELETE /api/olap/dynamic-elements/{id}/filters/{filterId} | viewer,viewmanager,viewadmin | requireEditable(DynamicElement) | DynamicElementResource.deleteFilter
+DELETE /api/olap/reads/{id} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | OlapReadsResource.cancel
+DELETE /api/olap/transfer/copies/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.detach
+DELETE /api/olap/views/{id} | viewer,viewmanager,viewadmin | support.currentUser, requireDeletable(View) | ViewResource.delete
+DELETE /api/olap/views/{id}/layout/unresolved | viewer,viewmanager,viewadmin | requireEditable(View) | ViewResource.removeUnresolved
+DOOR /* all methods | authenticated
+DOOR /.well-known/* all methods | permit
+DOOR /.well-known/oauth-protected-resource/mcp,/.well-known/oauth-protected-resource/mcp/* all methods | permit
+DOOR /api/client,/api/client/* all methods | authenticated
+DOOR /api/etl,/api/etl/* all methods | etluser,etlmanager,etladmin
+DOOR /api/etl/companies all methods | authenticated
+DOOR /api/etl/status GET | permit
+DOOR /api/olap,/api/olap/* all methods | viewer,viewmanager,viewadmin
+DOOR /back-channel-logout POST | permit
+DOOR /docs/* GET | authenticated
+DOOR /docs/architecture/* GET | etladmin
+DOOR /favicon.ico,/favicon.png,/robots.txt,/sitemap.xml all methods | permit
+DOOR /jakarta.faces.resource/* all methods | permit
+DOOR /js/*,/css/* GET | permit
+DOOR /loggedout.html GET | permit
+DOOR /mcp,/mcp/* all methods | authenticated
+DOOR /q/metrics,/q/metrics/* all methods | etladmin
+DOOR /q/openapi,/q/swagger-ui,/q/swagger-ui/* GET | authenticated
+DOOR /resources/design/* GET | permit
+GET /api/client/v1 | authenticated | support.currentUser | ClientInfoResource.info
+GET /api/client/v1/databases | authenticated | requireOlapRead, lookup().connections | ClientDatabaseResource.databases
+GET /api/client/v1/databases/{db}/cubes | authenticated | requireOlapRead, support.connection | ClientDatabaseResource.cubes
+GET /api/client/v1/databases/{db}/dimensions | authenticated | requireOlapRead, support.connection | ClientDatabaseResource.dimensions
+GET /api/client/v1/databases/{db}/dimensions/{dim}/elements | authenticated | requireOlapRead, support.connection, support.currentUser | ClientDatabaseResource.elements
+GET /api/client/v1/databases/{db}/views | authenticated | requireOlapRead, support.connection, lookup().views | ClientViewResource.views
+GET /api/etl/backups/users | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.currentUser | BackupResource.backup
+GET /api/etl/changes | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.currentUser | ChangeResource.list
+GET /api/etl/changes/{change}/comparison | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.currentUser | ChangeResource.comparison
+GET /api/etl/component-types | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.componentTypes
+GET /api/etl/datastores | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, hasAccess, support.currentUser | DatastoreResource.list
+GET /api/etl/execution-statuses | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.executionStatuses
+GET /api/etl/executions | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, hasPermission(ADMIN) | ExecutionResource.list
+GET /api/etl/executions/{id} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ExecutionResource.get
+GET /api/etl/executions/{id}/analysis | etluser,etlmanager,etladmin | requirePermission(VIEW) | ExecutionResource.analysis
+GET /api/etl/executions/{id}/details | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ExecutionResource.details
+GET /api/etl/executions/{id}/log | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ExecutionResource.log
+GET /api/etl/executions/{id}/log | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ExecutionResource.logText
+GET /api/etl/executions/{id}/progress | etluser,etlmanager,etladmin | requirePermission(VIEW) | ExecutionResource.progress
+GET /api/etl/group-files | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.listFiles
+GET /api/etl/group-files/{id}/content | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.fileContent
+GET /api/etl/projects | etluser,etlmanager,etladmin | requirePermission(VIEW), hasAccess, support.currentUser | ProjectListResource.list
+GET /api/etl/projects/{project} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ProjectResource.get
+GET /api/etl/projects/{project}/backup | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.currentUser | ProjectResource.backup
+GET /api/etl/projects/{project}/components | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ComponentResource.list
+GET /api/etl/projects/{project}/connections/{name}/selectors | etluser,etlmanager,etladmin | requirePermission(VIEW) | CheckResource.selectors
+GET /api/etl/projects/{project}/documentation | etluser,etlmanager,etladmin | requirePermission(VIEW) | ProjectResource.documentation
+GET /api/etl/projects/{project}/jobs/{name}/check | etluser,etlmanager,etladmin | requirePermission(VIEW) | CheckResource.job
+GET /api/etl/projects/{project}/jobs/{name}/schedule | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | JobScheduleResource.get
+GET /api/etl/projects/{project}/olap | etluser,etlmanager,etladmin | requirePermission(VIEW) | CheckResource.olap
+GET /api/etl/projects/{project}/variables | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ProjectVariableResource.list
+GET /api/etl/projects/{project}/variables/{name} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project | ProjectVariableResource.get
+GET /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | ComponentResource.get
+GET /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | ComponentResource.getXml
+GET /api/etl/projects/{project}/{scope}/{name}/dependencies | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | DependencyResource.dependencies
+GET /api/etl/projects/{project}/{scope}/{name}/dependents | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | DependencyResource.dependents
+GET /api/etl/projects/{project}/{scope}/{name}/graph | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | DependencyResource.graph
+GET /api/etl/projects/{project}/{scope}/{name}/history | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | ComponentResource.history
+GET /api/etl/projects/{project}/{scope}/{name}/history/{id} | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component | ComponentResource.historyEntry
+GET /api/etl/reference | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.reference
+GET /api/etl/reference/{page} | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.referencePage
+GET /api/etl/schedules | etluser,etlmanager,etladmin | requirePermission(VIEW) | ScheduleResource.list
+GET /api/etl/schedules/{id} | etluser,etlmanager,etladmin | requirePermission(VIEW) | ScheduleResource.get
+GET /api/etl/scopes | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.scopes
+GET /api/etl/status | permit | no check | EtlStatusResource.status
+GET /api/etl/status/details | etluser,etlmanager,etladmin | requirePermission(ADMIN) | EtlStatusResource.details
+GET /api/etl/tree-formats | etluser,etlmanager,etladmin | requirePermission(VIEW) | CatalogResource.treeFormats
+GET /api/etl/user-data | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.getUserData
+GET /api/etl/user-data/{username} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.getOneUserData
+GET /api/etl/variables | etluser,etlmanager,etladmin | requirePermission(ADMIN) | VariableResource.list
+GET /api/etl/variables/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | VariableResource.get
+GET /api/olap/cell-formats | viewer,viewmanager,viewadmin | support.currentUser | CellFormatResource.list
+GET /api/olap/cell-formats/{id} | viewer,viewmanager,viewadmin | support.currentUser | CellFormatResource.get
+GET /api/olap/changes | viewer,viewmanager,viewadmin | requirePermission(MANAGE), support.currentUser | ChangeResource.list
+GET /api/olap/changes/{change}/comparison | viewer,viewmanager,viewadmin | requirePermission(MANAGE), support.currentUser | ChangeResource.comparison
+GET /api/olap/connections | viewer,viewmanager,viewadmin | readable | ConnectionResource.listConnections
+GET /api/olap/connections/{id} | viewer,viewmanager,viewadmin | requireReadable(Connection) | ConnectionResource.getConnection
+GET /api/olap/connections/{id}/backup | viewer,viewmanager,viewadmin | requirePermission(ADMIN), requireReadable(Connection) | ConnectionResource.backup
+GET /api/olap/connections/{id}/cubes | viewer,viewmanager,viewadmin | requireReadable(Connection) | ConnectionResource.cubes
+GET /api/olap/connections/{id}/cubes/{cube}/description | viewer,viewmanager,viewadmin | requireReadable(Connection), support.currentUser | ConnectionResource.description
+GET /api/olap/connections/{id}/guides | viewer,viewmanager,viewadmin | requireReadable(Connection) | ConnectionResource.guides
+GET /api/olap/dashboards | viewer,viewmanager,viewadmin | readable | DashboardResource.listDashboards
+GET /api/olap/dashboards/{id} | viewer,viewmanager,viewadmin | requireReadable(Dashboard) | DashboardResource.getDashboard
+GET /api/olap/dashboards/{id}/access | viewer,viewmanager,viewadmin | requireReadable(Dashboard) | DashboardResource.getAccess
+GET /api/olap/dashboards/{id}/widgets | viewer,viewmanager,viewadmin | requireReadable(Dashboard) | DashboardResource.listWidgets
+GET /api/olap/dashboards/{id}/xml | viewer,viewmanager,viewadmin | requireReadable(Dashboard) | DashboardResource.exportDashboard
+GET /api/olap/databases | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.list
+GET /api/olap/databases/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.get
+GET /api/olap/databases/{name}/backup | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.backup
+GET /api/olap/databases/{name}/cubes | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.cubes
+GET /api/olap/databases/{name}/locks | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.locks
+GET /api/olap/dimension-access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), canRead | DimensionAccessResource.list
+GET /api/olap/dimension-access/{id} | viewer,viewmanager,viewadmin | requirePermission(MANAGE), canRead | DimensionAccessResource.get
+GET /api/olap/dimension-access/{id}/elements | viewer,viewmanager,viewadmin | requirePermission(MANAGE), canRead | DimensionAccessResource.elements
+GET /api/olap/dimensions | viewer,viewmanager,viewadmin | canRead, readable | DimensionResource.listDimensions
+GET /api/olap/dimensions/{id} | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension) | DimensionResource.getDimension
+GET /api/olap/dimensions/{id}/dynamic-elements | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension), requireReadable(View) | DimensionResource.listDimensionDynamicElements
+GET /api/olap/dimensions/{id}/elements | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension), support.currentUser | DimensionResource.listElements
+GET /api/olap/dimensions/{id}/search | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension), support.currentUser | DimensionResource.search
+GET /api/olap/dimensions/{id}/synthetic-attributes | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension) | DimensionResource.listSyntheticAttributes
+GET /api/olap/dimensions/{id}/synthetic-attributes/{attributeId} | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension) | DimensionResource.getSyntheticAttribute
+GET /api/olap/dynamic-elements | viewer,viewmanager,viewadmin | readable | DynamicElementResource.list
+GET /api/olap/dynamic-elements/{id} | viewer,viewmanager,viewadmin | requireReadable(DynamicElement) | DynamicElementResource.get
+GET /api/olap/dynamic-elements/{id}/filters | viewer,viewmanager,viewadmin | requireReadable(DynamicElement) | DynamicElementResource.listFilters
+GET /api/olap/help | viewer,viewmanager,viewadmin | requirePermission(VIEW) | HelpResource.index
+GET /api/olap/help/{page} | viewer,viewmanager,viewadmin | requirePermission(VIEW) | HelpResource.page
+GET /api/olap/planning/cubes | viewer,viewmanager,viewadmin | requireReadable(Connection), hasPermission(PLAN) | PlanningResource.cubes
+GET /api/olap/planning/sessions | viewer,viewmanager,viewadmin | requirePlanner, support.currentUser | PlanningResource.sessions
+GET /api/olap/projects | viewer,viewmanager,viewadmin | readable | ProjectResource.listProjects
+GET /api/olap/projects/{id} | viewer,viewmanager,viewadmin | requireReadable(Project) | ProjectResource.getProject
+GET /api/olap/projects/{id}/access | viewer,viewmanager,viewadmin | requireReadable(Project) | ProjectResource.getAccess
+GET /api/olap/reads | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | OlapReadsResource.list
+GET /api/olap/status | viewer,viewmanager,viewadmin | hasPermission | OlapStatusResource.status
+GET /api/olap/transfer/catalog | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.catalog
+GET /api/olap/transfer/copies | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.copies
+GET /api/olap/transfer/databases/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.database
+GET /api/olap/transfer/databases/{name}/export | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.export
+GET /api/olap/transfer/drillthrough/{database}/{cube} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.drillthroughAvailability
+GET /api/olap/transfer/source | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.source
+GET /api/olap/views | viewer,viewmanager,viewadmin | readable | ViewResource.list
+GET /api/olap/views/layouts/conversion | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | ViewResource.layoutConversionState
+GET /api/olap/views/{id} | viewer,viewmanager,viewadmin | requireReadable(View) | ViewResource.get
+GET /api/olap/views/{id}/access | viewer,viewmanager,viewadmin | requireReadable(View) | ViewResource.getAccess
+GET /api/olap/views/{id}/dynamic-elements | viewer,viewmanager,viewadmin | requireReadable(View) | ViewResource.listDynamicElements
+GET /api/olap/views/{id}/layout/unresolved | viewer,viewmanager,viewadmin | requireReadable(View) | ViewResource.listUnresolved
+GET /etl-documentation/{project} | authenticated | support.project, support.currentUser | DocumentationResource.get
+MCP prompt build_cube_load | no check | EtlDesignTools.buildCubeLoad
+MCP prompt build_dashboard | no check | KjubDashboardTools.buildDashboard
+MCP prompt build_job | no check | EtlDesignTools.buildJob
+MCP prompt build_view | no check | KjubViewTools.buildView
+MCP prompt design_cube | no check | EtlDesignTools.designCube
+MCP resourcetemplate cube_profile | support.connection, kjubUser | KjubMcpTools.cubeProfile
+MCP tool add_dashboard_view | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.addDashboardView
+MCP tool analyze_log | etlUser(VIEW) | EtlRunTools.analyzeLog
+MCP tool arrange_dashboard | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.arrangeDashboard
+MCP tool check_cube_load | etlUser(VIEW) | EtlDesignTools.checkCubeLoad
+MCP tool check_dashboard | support.connection, lookup().dashboard, kjubUser | KjubDashboardTools.checkDashboard
+MCP tool check_job | etlUser(VIEW) | EtlDesignTools.checkJob
+MCP tool component_types | etlUser(VIEW) | EtlMcpTools.componentTypes
+MCP tool copy_dashboard | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.copyDashboard
+MCP tool copy_plan_version | kjubUser, support.connection | KjubPlanTools.copyPlanVersion
+MCP tool delete_component | etlUser(MANAGE), support.project | EtlWriteTools.deleteComponent
+MCP tool describe_connection | etlUser(VIEW) | EtlDesignTools.describeConnection
+MCP tool describe_cube | support.connection, kjubUser | KjubMcpTools.describeCube
+MCP tool describe_olap | etlUser(VIEW) | EtlDesignTools.describeOlap
+MCP tool describe_project | etlUser(VIEW), support.project, support.currentUser | EtlMcpTools.describeProject
+MCP tool edit_job | etlUser(MANAGE), support.project | EtlWriteTools.editJob
+MCP tool find_elements | support.connection, kjubUser | KjubMcpTools.findElements
+MCP tool get_component | etlUser(VIEW) | EtlMcpTools.getComponent
+MCP tool get_dashboard | support.connection, lookup().dashboard | KjubDashboardTools.getDashboard
+MCP tool get_view | support.connection, lookup().view | KjubViewTools.getView
+MCP tool list_changes | etlUser(MANAGE) | EtlWriteTools.listChanges
+MCP tool list_changes | kjubWriter | KjubViewTools.listChanges
+MCP tool list_cubes | readableConnections | KjubMcpTools.listCubes
+MCP tool list_dashboards | support.connection, lookup().dashboards | KjubViewTools.listDashboards
+MCP tool list_executions | etlUser(VIEW) | EtlMcpTools.listExecutions
+MCP tool list_planning_cubes | kjubUser, support.connection | KjubPlanTools.listPlanningCubes
+MCP tool list_projects | etlUser(VIEW) | EtlMcpTools.listProjects
+MCP tool list_views | support.connection, lookup().views | KjubMcpTools.listViews
+MCP tool plan_history | kjubUser, support.connection | KjubPlanTools.planHistory
+MCP tool preview_data | etlUser(VIEW) | EtlMcpTools.previewData
+MCP tool preview_view | support.connection, lookup().view, kjubUser | KjubViewTools.previewView
+MCP tool profile_data | etlUser(VIEW) | EtlDesignTools.profileData
+MCP tool query_cells | support.connection, kjubUser | KjubMcpTools.queryCells
+MCP tool rank_elements | support.connection, kjubUser | KjubMcpTools.rankElements
+MCP tool read_attributes | support.connection, kjubUser | KjubMcpTools.readAttributes
+MCP tool read_execution | etlUser(VIEW) | EtlMcpTools.readExecution
+MCP tool read_guide | support.connection | KjubMcpTools.readGuide
+MCP tool read_help | kjubUser | KjubMcpTools.readHelp
+MCP tool read_reference | etlUser(VIEW) | EtlMcpTools.readReference
+MCP tool reconcile_cube | etlUser(VIEW) | EtlDesignTools.reconcileCube
+MCP tool redo_change | etlUser(MANAGE) | EtlWriteTools.redoChange
+MCP tool redo_change | kjubWriter | KjubViewTools.redoChange
+MCP tool remove_from_dashboard | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.removeFromDashboard
+MCP tool repair_view | kjubWriter, support.connection, lookup().view | KjubViewTools.repairView
+MCP tool run_component | etlUser(MANAGE) | EtlRunTools.runComponent
+MCP tool run_view | support.connection, lookup().view, kjubUser, readable | KjubMcpTools.runView
+MCP tool save_attribute | kjubWriter, support.connection, kjubUser | KjubViewTools.saveAttribute
+MCP tool save_component | etlUser(MANAGE), support.project | EtlWriteTools.saveComponent
+MCP tool save_dashboard | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.saveDashboard
+MCP tool save_dynamic_element | kjubWriter, support.connection, lookup().view, kjubUser | KjubViewTools.saveDynamicElement
+MCP tool save_plan | kjubUser, support.connection | KjubPlanTools.savePlan
+MCP tool save_view | kjubWriter, support.connection, lookup().view | KjubViewTools.saveView
+MCP tool save_widget | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.saveWidget
+MCP tool schedule_job | etlUser(MANAGE/VIEW) | EtlDesignTools.scheduleJob
+MCP tool set_component_info | etlUser(MANAGE) | EtlWriteTools.setComponentInfo
+MCP tool set_dashboard_filters | kjubWriter, support.connection, lookup().dashboard | KjubDashboardTools.setDashboardFilters
+MCP tool set_project_guide | etlUser(MANAGE), support.project | EtlWriteTools.setProjectGuide
+MCP tool set_project_info | etlUser(MANAGE), support.project | EtlWriteTools.setProjectInfo
+MCP tool set_project_variable | etlUser(MANAGE), support.project | EtlWriteTools.setProjectVariable
+MCP tool stop_execution | etlUser(EDIT) | EtlRunTools.stopExecution
+MCP tool undo_change | kjubWriter | KjubViewTools.undoChange
+MCP tool undo_component | etlUser(MANAGE), support.project | EtlWriteTools.undoComponent
+MCP tool undo_plan | kjubUser, support.connection | KjubPlanTools.undoPlan
+MCP tool validate_component | etlUser(MANAGE) | EtlMcpTools.validateComponent
+MCP tool watch_execution | etlUser(VIEW) | EtlRunTools.watchExecution
+MCP tool write_plan | kjubUser, support.connection | KjubPlanTools.writePlan
+PAGE /ETL/admin/admin.xhtml | etlAdminEditor ADMIN
+PAGE /ETL/connection/edit.xhtml | connectionModule VIEW
+PAGE /ETL/connection/list.xhtml | connectionModule VIEW
+PAGE /ETL/execution/edit.xhtml | executionModule VIEW
+PAGE /ETL/execution/list.xhtml | executionModule VIEW
+PAGE /ETL/extract/edit.xhtml | extractModule VIEW
+PAGE /ETL/extract/list.xhtml | extractModule VIEW
+PAGE /ETL/home/home.xhtml | executionModule VIEW
+PAGE /ETL/job/edit.xhtml | jobModule VIEW
+PAGE /ETL/job/list.xhtml | jobModule VIEW
+PAGE /ETL/load/edit.xhtml | loadModule VIEW
+PAGE /ETL/load/list.xhtml | loadModule VIEW
+PAGE /ETL/project/edit.xhtml | projectModule VIEW
+PAGE /ETL/project/list.xhtml | projectModule VIEW
+PAGE /ETL/store/edit.xhtml | storeModule VIEW
+PAGE /ETL/store/list.xhtml | storeModule VIEW
+PAGE /ETL/transform/edit.xhtml | transformModule VIEW
+PAGE /ETL/transform/list.xhtml | transformModule VIEW
+PAGE /KJUB/admin/admin.xhtml | olapAdminEditor MANAGE
+PAGE /KJUB/dashboard/edit.xhtml | dashboardModule VIEW
+PAGE /KJUB/dashboard/list.xhtml | dashboardModule VIEW
+PAGE /KJUB/dashboard/report.xhtml | dashboardModule VIEW
+PAGE /KJUB/home/home.xhtml | viewModule VIEW
+PAGE /KJUB/project/edit.xhtml | olapProjectModule MANAGE
+PAGE /KJUB/project/list.xhtml | olapProjectModule MANAGE
+PAGE /KJUB/view/edit.xhtml | viewModule VIEW
+PAGE /KJUB/view/list.xhtml | viewModule VIEW
+PAGE /KJUB/view/report.xhtml | viewModule VIEW
+PAGE /error.xhtml | no check
+PAGE /index.xhtml | no check
+PAGE /system/resolvecomponent.xhtml | no check
+PAGE /system/unauthorized.xhtml | no check
+PAGE /viewExpired.xhtml | no check
+PATCH /api/etl/projects/{project}/jobs/{name}/steps | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.component, support.project, support.currentUser | ComponentResource.changeSteps
+PATCH /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | ComponentResource.patch
+PATCH /api/olap/dashboards/{id} | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.changeDashboard
+PATCH /api/olap/dashboards/{id}/access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), requireReadable(Dashboard) | DashboardResource.changeAccess
+PATCH /api/olap/dashboards/{id}/widgets/{widgetId} | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.changeWidget
+PATCH /api/olap/projects/{id}/access | viewer,viewmanager,viewadmin | requirePermission(ADMIN), requireReadable(Project) | ProjectResource.changeAccess
+PATCH /api/olap/views/{id}/access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), requireReadable(View) | ViewResource.changeAccess
+POST /api/client/v1/databases/{db}/cubes/{cube}/cells/query | authenticated | requireOlapRead, support.connection, support.currentUser | ClientDatabaseResource.cells
+POST /api/client/v1/databases/{db}/views/{view}/data | authenticated | requireOlapRead, support.connection, lookup().view, support.currentUser | ClientViewResource.data
+POST /api/etl/changes/{change}/redo | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.currentUser | ChangeResource.redo
+POST /api/etl/changes/{change}/undo | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.currentUser | ChangeResource.undo
+POST /api/etl/datastores/{id}/drillthrough | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | DatastoreResource.drillthrough
+POST /api/etl/executions | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | ExecutionResource.create
+POST /api/etl/executions/stop | etluser,etlmanager,etladmin | requirePermission(ADMIN/EDIT), readable | ExecutionResource.stopAll
+POST /api/etl/executions/{id}/run | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | ExecutionResource.run
+POST /api/etl/executions/{id}/stop | etluser,etlmanager,etladmin | requirePermission(EDIT), support.project | ExecutionResource.stop
+POST /api/etl/projects | etluser,etlmanager,etladmin | requirePermission(MANAGE) | ProjectListResource.create
+POST /api/etl/projects/{project}/adhoc/check | etluser,etlmanager,etladmin | requirePermission(MANAGE) | CheckResource.adhocLoad
+POST /api/etl/projects/{project}/adhoc/data | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | DataResource.adhocData
+POST /api/etl/projects/{project}/adhoc/profile | etluser,etlmanager,etladmin | requirePermission(MANAGE) | CheckResource.adhocProfile
+POST /api/etl/projects/{project}/components/migrate | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | ComponentResource.migrate
+POST /api/etl/projects/{project}/copy | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.currentUser | ProjectResource.copy
+POST /api/etl/projects/{project}/loads/{name}/check | etluser,etlmanager,etladmin | requirePermission(VIEW) | CheckResource.load
+POST /api/etl/projects/{project}/loads/{name}/reconcile | etluser,etlmanager,etladmin | requirePermission(VIEW), requirePermission(MANAGE) | ReconcileResource.reconcile
+POST /api/etl/projects/{project}/rename | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | ProjectResource.rename
+POST /api/etl/projects/{project}/validate | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.currentUser | ProjectResource.validate
+POST /api/etl/projects/{project}/{scope}/{name}/copy | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | ComponentResource.copy
+POST /api/etl/projects/{project}/{scope}/{name}/data | etluser,etlmanager,etladmin | requirePermission(VIEW), requireForVariables, support.project, support.component | DataResource.data
+POST /api/etl/projects/{project}/{scope}/{name}/history/{id}/restore | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | ComponentResource.restore
+POST /api/etl/projects/{project}/{scope}/{name}/metadata | etluser,etlmanager,etladmin | requirePermission(VIEW), requireForVariables, support.project, support.component | DataResource.metadata
+POST /api/etl/projects/{project}/{scope}/{name}/outputs | etluser,etlmanager,etladmin | requirePermission(VIEW), requireForVariables, support.project, support.component | DataResource.outputs
+POST /api/etl/projects/{project}/{scope}/{name}/profile | etluser,etlmanager,etladmin | requirePermission(VIEW) | CheckResource.profile
+POST /api/etl/projects/{project}/{scope}/{name}/rename | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component | ComponentResource.rename
+POST /api/etl/projects/{project}/{scope}/{name}/test | etluser,etlmanager,etladmin | requirePermission(VIEW), requireForVariables, support.project, support.component | DataResource.test
+POST /api/etl/projects/{project}/{scope}/{name}/validate | etluser,etlmanager,etladmin | requirePermission(VIEW), support.project, support.component, requirePermission(MANAGE) | ComponentResource.validate
+POST /api/etl/schedules | etluser,etlmanager,etladmin | requirePermission(ADMIN) | ScheduleResource.create
+POST /api/etl/user-data/{username}/favourites | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.addFavourite
+POST /api/etl/variables | etluser,etlmanager,etladmin | requirePermission(ADMIN) | VariableResource.create
+POST /api/olap/cell-formats | viewer,viewmanager,viewadmin | requireCreate | CellFormatResource.create
+POST /api/olap/changes/{change}/redo | viewer,viewmanager,viewadmin | requirePermission(MANAGE), support.currentUser | ChangeResource.redo
+POST /api/olap/changes/{change}/undo | viewer,viewmanager,viewadmin | requirePermission(MANAGE), support.currentUser | ChangeResource.undo
+POST /api/olap/connections | viewer,viewmanager,viewadmin | requireCreate, requireReadable(Project) | ConnectionResource.createConnection
+POST /api/olap/connections/{id}/clone | viewer,viewmanager,viewadmin | requireCreate, requireReadable(Connection) | ConnectionResource.cloneConnection
+POST /api/olap/dashboards | viewer,viewmanager,viewadmin | requireCreate, requireEditable(Project) | DashboardResource.createDashboard
+POST /api/olap/dashboards/xml | viewer,viewmanager,viewadmin | requireEditable(Project), requireCreate, requireEditable(Dashboard) | DashboardResource.importDashboard
+POST /api/olap/dashboards/{id}/copy | viewer,viewmanager,viewadmin | requireCreate, requireReadable(Dashboard) | DashboardResource.copyDashboard
+POST /api/olap/dashboards/{id}/views | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.addView
+POST /api/olap/dashboards/{id}/views/{viewId}/widgets | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.addWidget
+POST /api/olap/data/cells | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection) | DataResource.cells
+POST /api/olap/data/cube-query | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection) | DataResource.cubeQuery
+POST /api/olap/data/dashboards/{id} | viewer,viewmanager,viewadmin | canRead, support.currentUser | DataResource.runDashboard
+POST /api/olap/data/query | viewer,viewmanager,viewadmin | support.currentUser, canRead | DataResource.query
+POST /api/olap/data/rank | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection) | DataResource.rank
+POST /api/olap/data/values | viewer,viewmanager,viewadmin | requireReadable(Connection), support.currentUser | DataResource.values
+POST /api/olap/data/views/{id} | viewer,viewmanager,viewadmin | support.currentUser, canRead | DataResource.runView
+POST /api/olap/databases | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.create
+POST /api/olap/databases/unload | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.unloadAll
+POST /api/olap/databases/{name}/cubes/{cube}/compact | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.compact
+POST /api/olap/databases/{name}/load | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.load
+POST /api/olap/databases/{name}/rename | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.rename
+POST /api/olap/databases/{name}/save | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.save
+POST /api/olap/databases/{name}/unload | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.unload
+POST /api/olap/dimension-access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), requireReadable(ManagedDimension), support.currentUser, hasPermission(ADMIN) | DimensionAccessResource.create
+POST /api/olap/dimensions/{id}/attribute-values | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension), support.currentUser | DimensionResource.attributeValues
+POST /api/olap/dimensions/{id}/query | viewer,viewmanager,viewadmin | requireReadable(ManagedDimension), support.currentUser | DimensionResource.queryElements
+POST /api/olap/dimensions/{id}/synthetic-attributes | viewer,viewmanager,viewadmin | requireEditable(ManagedDimension) | DimensionResource.createSyntheticAttribute
+POST /api/olap/dynamic-elements | viewer,viewmanager,viewadmin | requireCreate, requireReadable(ManagedDimension), requireReadable(View) | DynamicElementResource.create
+POST /api/olap/dynamic-elements/{id}/filters | viewer,viewmanager,viewadmin | requireEditable(DynamicElement) | DynamicElementResource.addFilter
+POST /api/olap/planning/copy | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection), requirePlanner | PlanningResource.copy
+POST /api/olap/planning/history | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection) | PlanningResource.history
+POST /api/olap/planning/save | viewer,viewmanager,viewadmin | requirePlanner, requireReadable(Connection), support.currentUser | PlanningResource.save
+POST /api/olap/planning/undo | viewer,viewmanager,viewadmin | requirePlanner, requireReadable(Connection), support.currentUser | PlanningResource.undo
+POST /api/olap/planning/write | viewer,viewmanager,viewadmin | support.currentUser, requireReadable(Connection), requirePlanner | PlanningResource.write
+POST /api/olap/projects | viewer,viewmanager,viewadmin | requireCreate, requirePermission(ADMIN) | ProjectResource.createProject
+POST /api/olap/transfer/copies/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN), support.currentUser | TransferResource.transfer
+POST /api/olap/transfer/drillthrough | viewer,viewmanager,viewadmin | requirePermission(ADMIN), support.currentUser | TransferResource.drillthrough
+POST /api/olap/views | viewer,viewmanager,viewadmin | requireCreate, requireReadable(Project), requireReadable(Connection) | ViewResource.create
+POST /api/olap/views/layouts/conversion | viewer,viewmanager,viewadmin | requirePermission(ADMIN), support.currentUser | ViewResource.startLayoutConversion
+POST /api/olap/views/{id}/dynamic-elements | viewer,viewmanager,viewadmin | requireCreate, requireReadable(View) | ViewResource.createDynamicElement
+PUT /api/etl/backups/projects | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.currentUser | ProjectBackupResource.restore
+PUT /api/etl/backups/users | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.currentUser | BackupResource.restore
+PUT /api/etl/group-files/content | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.putFile
+PUT /api/etl/projects/{project} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | ProjectResource.update
+PUT /api/etl/projects/{project}/backup | etluser,etlmanager,etladmin | requirePermission(ADMIN), support.project, support.currentUser | ProjectResource.restore
+PUT /api/etl/projects/{project}/jobs/{name}/schedule | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.component, support.currentUser | JobScheduleResource.put
+PUT /api/etl/projects/{project}/variables/{name} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project | ProjectVariableResource.put
+PUT /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.currentUser, support.component | ComponentResource.putJson
+PUT /api/etl/projects/{project}/{scope}/{name} | etluser,etlmanager,etladmin | requirePermission(MANAGE), support.project, support.currentUser, support.component | ComponentResource.putXml
+PUT /api/etl/schedules/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | ScheduleResource.update
+PUT /api/etl/user-data | etluser,etlmanager,etladmin | requirePermission(ADMIN) | UserDataResource.putUserData
+PUT /api/etl/variables/{id} | etluser,etlmanager,etladmin | requirePermission(ADMIN) | VariableResource.update
+PUT /api/olap/connections/{id}/backup | viewer,viewmanager,viewadmin | requirePermission(ADMIN), requireReadable(Connection) | ConnectionResource.restore
+PUT /api/olap/dashboards/{id}/access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), requireReadable(Dashboard) | DashboardResource.setAccess
+PUT /api/olap/dashboards/{id}/order | viewer,viewmanager,viewadmin | requireEditable(Dashboard) | DashboardResource.orderDashboard
+PUT /api/olap/databases/{name}/backup | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.restore
+PUT /api/olap/databases/{name}/settings | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | DatabaseResource.settings
+PUT /api/olap/dimension-access/{id} | viewer,viewmanager,viewadmin | requirePermission(MANAGE), canRead, support.currentUser, hasPermission(ADMIN) | DimensionAccessResource.update
+PUT /api/olap/dimensions/{id} | viewer,viewmanager,viewadmin | requireEditable(ManagedDimension) | DimensionResource.updateDimension
+PUT /api/olap/dimensions/{id}/synthetic-attributes/{attributeId} | viewer,viewmanager,viewadmin | requireEditable(ManagedDimension) | DimensionResource.updateSyntheticAttribute
+PUT /api/olap/dynamic-elements/{id} | viewer,viewmanager,viewadmin | requireEditable(DynamicElement) | DynamicElementResource.update
+PUT /api/olap/dynamic-elements/{id}/filters/{filterId} | viewer,viewmanager,viewadmin | requireEditable(DynamicElement) | DynamicElementResource.updateFilter
+PUT /api/olap/projects/{id} | viewer,viewmanager,viewadmin | requireEditable(Project), requirePermission(ADMIN) | ProjectResource.updateProject
+PUT /api/olap/projects/{id}/access | viewer,viewmanager,viewadmin | requirePermission(ADMIN), requireReadable(Project) | ProjectResource.setAccess
+PUT /api/olap/transfer/sharing/{name} | viewer,viewmanager,viewadmin | requirePermission(ADMIN) | TransferResource.sharing
+PUT /api/olap/views/{id} | viewer,viewmanager,viewadmin | requireEditable(View) | ViewResource.update
+PUT /api/olap/views/{id}/access | viewer,viewmanager,viewadmin | requirePermission(MANAGE), requireReadable(View) | ViewResource.setAccess

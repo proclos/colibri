@@ -1,0 +1,9 @@
+element,type,parent,weight
+All sources,numeric,,1
+Coal,numeric,All sources,1
+Oil,numeric,All sources,1
+Gas,numeric,All sources,1
+Cement,numeric,All sources,1
+Flaring,numeric,All sources,1
+Other industry,numeric,All sources,1
+Not attributed,numeric,All sources,1

@@ -1,0 +1,61 @@
+<ui:composition xmlns:o="http://omnifaces.org/ui" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+    <p:divider align="center" style="margin-top:0px;margin-bottom:10px;">
+        <span class="ui-tag">Dimensions</span>
+    </p:divider>
+
+    <p:importConstants type="com.proclos.colibriweb.util.calendar.CalendarEdit" var="Presets" />
+    <h:inputHidden id="dimensionDropRoles" value="#{editor.dimensionDropRoles}" />
+
+    <p:dataTable id="dimensions" var="dim" value="#{editor.dimensionConfig}" widgetVar="dimensionsWidget" styleClass="dimensionConfig" draggableRows="true" style="width:var(--panel-width)" selection="#{editor.selectedDimensionConfig}" rowKey="#{dim.key}">
+
+        <p:ajax event="rowReorder" listener="#{editor.onDimensionReorder}" process="@this settingsPanel:dimensionDropRoles" update="@this" onstart="window.__dimensionsReordering = true; captureDropRoles('dimensionsWidget')" oncomplete="setTimeout(function(){ window.__dimensionsReordering = false; }, 0)" />
+        <p:ajax event="rowSelect" process="@this" update="@none" onstart="if (window.__dimensionsReordering) { window.__dimensionsReordering = false; return false; }" listener="#{editor.onDimensionSelect}" />
+
+        <p:headerRow field="role" expandable="true" expanded="#{true}">
+
+            <p:column colspan="3">
+                <div style="vertical-align: middle; display: inline-flex !important;">
+                    <h:outputText styleClass="role-label" value="#{dim.role.name()}" />
+                </div>
+            </p:column>
+        </p:headerRow>
+
+        <p:column headerText="Icon" style="width: 8%;">
+            <p:rowToggler rendered="#{not empty dim.dimension and dim.dimension.managedDimension.isTimeDimension()}" expandIcon="pi pi-calendar-times" styleClass="ui-button ui-widget ui-state-default ui-button-icon-only" />
+            <h:panelGroup rendered="#{not empty dim.dimension and not dim.dimension.managedDimension.isTimeDimension()}">
+                <span class="icon-txt material-symbols-outlined" style="font-size:18px;">#{dim.dimension.managedDimension.getIcon()}</span>
+            </h:panelGroup>
+        </p:column>
+
+        <p:column headerText="Name" style="width: 50%">
+            <p:panel styleClass="dimensionPanel #{dim.role.name()}" rendered="#{not empty dim.dimension}">
+                <h:outputText styleClass="dimension ellipsis" value="#{dim.dimension.getFriendlyName()}" />
+                <h:outputText styleClass="dimensionid ellipsis" value="#{dim.dimension.id}" style="visibility:hidden;height:0px;width:0px;" />
+            </p:panel>
+            <p:panel styleClass="dimensionPanel #{dim.role.name()}" rendered="#{empty dim.dimension}">
+                <h:outputText styleClass="dimension ellipsis" value="-- please select --" />
+            </p:panel>
+        </p:column>
+
+        <p:column headerText="Selection" style="width: 42%;">
+            <p:selectOneMenu value="#{dim.attributeSelector.selection}" placeholder="none" style="width:100%" rendered="#{dim.showAttribute()}">
+                <f:selectItems value="#{dim.attributeSelector.selectionRoot}" var="selectitem" itemLabel="#{selectitem.label}" itemValue="#{selectitem}" />
+                <p:ajax process="@this" update="@none" />
+                <o:selectItemsIndexConverter />
+            </p:selectOneMenu>
+            <p:autoComplete autocomplete="off" widgetVar="filterSelect#{dim.dimension.id}" scrollHeight="300" inputStyle="width:100%" rendered="#{dim.showSelection()}" value="#{dim.filterId}" dropdown="false" var="selectitem" itemLabel="#{dim.getFilterLabel(selectitem)}" itemValue="#{selectitem.id}" lazyModel="#{dim.elementSelector}" lazyField="weUseAttributeInstead" forceSelection="true" maxResults="500" onclick="if (PF('filterSelect#{dim.dimension.id}').jq.find('>:first-child').attr('aria-expanded') == 'false') {this.value='';PF('filterSelect#{dim.dimension.id}').search('');}" onfocus="autoCompleteSnapshotValid('filterSelect#{dim.dimension.id}'); autoCompleteSetupRestore('filterSelect#{dim.dimension.id}');">
+                <p:ajax event="itemSelect" process="@this" update="@none" listener="#{dim.handleSelect}" oncomplete="autoCompleteSnapshotValid('filterSelect#{dim.dimension.id}');" />
+            </p:autoComplete>
+        </p:column>
+
+        <p:rowExpansion>
+            <ui:include src="/KJUB/view/elements/timeSelector.xhtml">
+                <ui:param name="dim" value="#{dim}" />
+                <ui:param name="styleClass" value="#{dim.role.name()}" />
+            </ui:include>
+        </p:rowExpansion>
+
+    </p:dataTable>
+
+</ui:composition>

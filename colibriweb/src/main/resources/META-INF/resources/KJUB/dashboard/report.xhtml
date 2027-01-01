@@ -1,0 +1,61 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The read-only presentation of a dashboard, for users without the edit permission (role reporter): what is saved, as it is
+     saved. The page holds no panel, toolbar or command of the editor (edit.xhtml), so there is nothing to guard; what it can
+     send besides scrolling is the download, the favourite star (next to the help icon) and, on a dashboard, the row selection of
+     a SELECTION or PDF table. edit.xhtml sends a reporter here. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{dashboardModule.takeScope()}" />
+		<o:viewParam name="id" value="#{dashboardModule.editor.id}" />
+		<f:viewAction action="#{dashboardModule.takeScope()}" />
+	</f:metadata>
+
+	<ui:define name="head">
+		<h:outputStylesheet name="viewtable.css" library="css/default" target="head" />
+		<h:outputStylesheet name="analytics.css" library="css/default" target="head" />
+	</ui:define>
+
+	<ui:define name="pageName">
+		<c:set var="pageName" value="dashboard dashboardPage reportPage" />
+		<c:set var="scopeClass" value="KJUB" />
+		<c:set var="documentTitle" value="kjub:dashboard" />
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="dashboard" />
+		<c:set var="panelMode" value="fixed" />
+	</ui:define>
+
+	<ui:define name="content">
+		<script>
+			setPageClass("dashboard");
+		</script>
+	</ui:define>
+
+	<!-- no left panel, as for a viewer of a dashboard -->
+	<ui:define name="left">
+	</ui:define>
+
+	<!-- project and name as text: the project page is not for a reporter. One line while there is room left of the menu;
+	     on a narrow screen the name goes to a second line, left-aligned -->
+	<ui:define name="additionalCockpit">
+		<div class="ui-panel">
+			<div class="panel ui-panel-titlebar ui-widget-header activeProject KJUB" style="z-index:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--grid-gap);max-width:calc(50vw - 260px);padding:0px;">
+				<span class="link" style="color:var(--text-color);">#{dashboardModule.editor.entity.project.name}.</span>
+				<span class="link" style="color:var(--text-color);">#{dashboardModule.editor.entity.name}</span>
+			</div>
+		</div>
+	</ui:define>
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/KJUB/dashboard/elements/analyticsPanel.xhtml">
+			<ui:param name="module" value="#{dashboardModule}" />
+			<ui:param name="editor" value="#{dashboardModule.editor}" />
+			<ui:param name="reportMode" value="#{true}" />
+		</ui:include>
+	</ui:define>
+
+	<ui:define name="popUps">
+	</ui:define>
+
+</ui:composition>

@@ -1,0 +1,383 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<div class="panel adminPanel #{pageName} #{scopeClass}" style="--grid-gap:20px;">
+		<ui:insert name="menu" />
+		<p:divider align="center" styleClass="topDivider">
+			<span class="ui-tag">Olap</span>
+		</p:divider>
+		<h:form id="olapEditor" enctype="multipart/form-data">
+			<div class="header" style="display:grid;box-sizing:border-box;grid-template-columns:max-content 1fr;align-items:first baseline;height:100%;max-height:100%;overflow:hidden;">
+				<p:panel>
+					<f:facet name="header">
+						<div class="panelHeader" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(5,max-content);align-items:center;">
+							<h:outputText style="grid-column: 1/-1;" styleClass="headline" value="OLAP Explorer" />
+							<div style="display:block">
+								<p:commandLink actionListener="#{etlAdminEditor.getOlapManager().collapseAll()}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x" style="">
+									<span class="material-symbols-outlined">collapse_all</span>
+								</p:commandLink>
+								<p:commandLink actionListener="#{etlAdminEditor.getOlapManager().expandAll()}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x" style="">
+									<span class="material-symbols-outlined">expand_all</span>
+								</p:commandLink>
+							</div>
+							<span class="label">Show System</span>
+							<p:commandLink actionListener="#{etlAdminEditor.getOlapManager().setShowSystem(not etlAdminEditor.getOlapManager().showSystem)}" action="#{etlAdminEditor.getOlapManager().buildTree()}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x" style="">
+								<span class="material-symbols-outlined">#{etlAdminEditor.getOlapManager().showSystem ?
+									'check_box' : 'check_box_outline_blank'}</span>
+							</p:commandLink>
+							<span class="label">Show Attribute</span>
+							<p:commandLink actionListener="#{etlAdminEditor.getOlapManager().setShowAttribute(not etlAdminEditor.getOlapManager().showAttribute)}" action="#{etlAdminEditor.getOlapManager().buildTree()}" process="@this" update="@parent:@parent" styleClass="commandLink icon-x" style="">
+								<span class="material-symbols-outlined">#{etlAdminEditor.getOlapManager().showAttribute
+									? 'check_box' : 'check_box_outline_blank'}</span>
+							</p:commandLink>
+						</div>
+					</f:facet>
+					<p:scrollPanel style="box-sizing:border-box;width:max-content;max-height:calc(100vh - 290px);min-height:300px;overflow-y:auto;overflow-x:hidden;" mode="native">
+						<p:tree id="manageTree" value="#{etlAdminEditor.getOlapManager().getTree()}" var="item" nodeVar="node" styleClass="olapExplorer compactLeaves" dynamic="true" style="height:max-content;--icon-font-size:18px;min-width:300px;" filterBy="#{item.name}" filterDelay="400" selectionMode="single" selection="#{etlAdminEditor.getOlapManager().selected}" onNodeClick="$(node).find('.ui-tree-toggler').click();">
+
+							<p:ajax event="select" global="false" listener="#{etlAdminEditor.getOlapManager().onNodeSelect}" update=":olapEditor:olapDetail" />
+
+							<p:treeNode type="folder" expandedIcon="pi pi-folder-open" collapsedIcon="pi pi-folder">
+								<span class="ellipsis" title="#{item}">#{item}</span>
+							</p:treeNode>
+
+							<p:treeNode type="database" icon="mso database">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+							<p:treeNode type="dimension" icon="mso dimension">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+							<p:treeNode type="cube" icon="mso cube">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+							<p:treeNode type="group" icon="pi pi-users">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+							<p:treeNode type="role" icon="pi pi-key">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+							<p:treeNode type="user" icon="pi pi-user">
+								<span class="ellipsis" title="#{item.name}">#{item.name}</span>
+							</p:treeNode>
+
+						</p:tree>
+					</p:scrollPanel>
+				</p:panel>
+				<p:panel id="olapDetail" style="height:100%">
+					<f:facet name="header">
+						<div class="panelHeader" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:1fr repeat(10,max-content);align-items:center;">
+							<h:outputText id="label" style="grid-column: 1/-1;" styleClass="headline" value="#{empty etlAdminEditor.getOlapManager().selected ? 'OLAP Engine' : etlAdminEditor.getOlapManager().selected.data.name}" />
+							<h:outputText styleClass="label" value="#{etlAdminEditor.getOlapManager().selected.data.label}" rendered="#{not empty etlAdminEditor.getOlapManager().selected}" />
+							<h:outputText styleClass="label" value="select a database or cube for its details" rendered="#{empty etlAdminEditor.getOlapManager().selected}" />
+							<p:commandButton value="engine" title="back to the engine's statistics" icon="pi pi-chart-line" rendered="#{not empty etlAdminEditor.getOlapManager().selected}" action="#{etlAdminEditor.getOlapManager().showEngine()}" process="@this" update="@form" />
+							<p:commandButton value="load" title="load into memory" icon="pi pi-download" rendered="#{etlAdminEditor.getOlapManager().mayLoad()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().load()}" process="@this" update="@form" />
+							<p:commandButton value="compact" title="fold the write-optimized cells into the compressed tier" icon="pi pi-compress" rendered="#{etlAdminEditor.getOlapManager().mayCompact()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().compact()}" process="@this" update="@form">
+								<p:confirm type="popup" message="Compact #{etlAdminEditor.getOlapManager().selected.data.name}? It takes time on a large cube." />
+							</p:commandButton>
+							<p:commandButton value="backup" actionListener="#{etlAdminEditor.prepareBackup()}" title="backup" rendered="#{etlAdminEditor.getOlapManager().mayExport()}" disabled="#{not security.hasAdminPermission()}" icon="pi pi-arrow-down" process="@this" update="@this" ajax="false">
+								<p:fileDownload value="#{etlAdminEditor.getBackup()}" />
+							</p:commandButton>
+							<p:fileUpload rendered="#{etlAdminEditor.getOlapManager().mayImport()}" disabled="#{not security.hasAdminPermission()}" listener="#{etlAdminEditor.restore}" mode="simple" title="restore database from zip" label="restore" dragDropSupport="true" auto="true" ajax="false" multiple="false" update="@this :messages" accept=".zip" process="@this" skinSimple="true" styleClass="gma-file-upload button-x import" style="border:none;">
+							</p:fileUpload>
+							<p:commandButton type="submit" title="save" process="@this" update="@form #{updates}" value="save" icon="pi pi-save" rendered="#{etlAdminEditor.getOlapManager().maySave()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().save()}">
+								<p:confirm type="popup" message="Save #{etlAdminEditor.getOlapManager().selected.data.label} #{etlAdminEditor.getOlapManager().selected.data.name}?" />
+							</p:commandButton>
+							<p:commandButton type="submit" title="#{etlAdminEditor.getOlapManager().selectedReadOnly ? 'allow writes again' : 'reject all writes'}" process="@this" update="@form #{updates}" value="#{etlAdminEditor.getOlapManager().selectedReadOnly ? 'read-write' : 'read-only'}" icon="#{etlAdminEditor.getOlapManager().selectedReadOnly ? 'pi pi-lock-open' : 'pi pi-lock'}" rendered="#{etlAdminEditor.getOlapManager().mayChangeAccess()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().toggleReadOnly()}">
+								<p:confirm type="popup" message="Make #{etlAdminEditor.getOlapManager().selected.data.label} #{etlAdminEditor.getOlapManager().selected.data.name} #{etlAdminEditor.getOlapManager().selectedReadOnly ? 'writable' : 'read-only'}?" />
+							</p:commandButton>
+							<p:commandButton type="submit" title="#{etlAdminEditor.getOlapManager().selectedPrivate ? 'let other installations take a copy' : 'keep it on this installation'}" process="@this" update="@form #{updates}" value="#{etlAdminEditor.getOlapManager().selectedPrivate ? 'shareable' : 'private'}" icon="#{etlAdminEditor.getOlapManager().selectedPrivate ? 'pi pi-share-alt' : 'pi pi-eye-slash'}" rendered="#{etlAdminEditor.getOlapManager().mayChangeSharing()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().toggleSharing()}">
+								<p:confirm type="popup" message="#{etlAdminEditor.getOlapManager().selectedPrivate ? 'Let other installations take a copy of ' : 'Keep '}#{etlAdminEditor.getOlapManager().selected.data.name}#{etlAdminEditor.getOlapManager().selectedPrivate ? '?' : ' on this installation? Copies taken before stay where they are and are no longer refreshed.'}" />
+							</p:commandButton>
+							<p:commandButton type="submit" title="unload from memory" process="@this" update="@form #{updates}" value="unload" icon="pi pi-eject" rendered="#{etlAdminEditor.getOlapManager().mayUnload()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().unload()}">
+								<p:confirm type="popup" message="Unload #{etlAdminEditor.getOlapManager().selected.data.label} #{etlAdminEditor.getOlapManager().selected.data.name} from memory? Unsaved changes are saved first; it loads again on next use." />
+							</p:commandButton>
+							<p:commandButton id="rename" type="button" title="rename" icon="pi pi-file-edit" value="rename" rendered="#{etlAdminEditor.getOlapManager().mayRename()}" disabled="#{not security.hasAdminPermission()}" onclick="PF('renamePanel').show(this);return false;">
+							</p:commandButton>
+							<p:commandButton type="submit" title="delete" process="@this" update="@form #{updates}" value="delete" icon="pi pi-trash" rendered="#{etlAdminEditor.getOlapManager().mayDelete()}" disabled="#{not security.hasAdminPermission()}" action="#{etlAdminEditor.getOlapManager().delete()}">
+								<p:confirm type="popup" message="Delete #{etlAdminEditor.getOlapManager().selected.data.label} #{etlAdminEditor.getOlapManager().selected.data.name}?" />
+							</p:commandButton>
+							<p:commandButton id="create" type="button" title="create" icon="pi pi-pen-to-square" value="create" rendered="#{etlAdminEditor.getOlapManager().mayCreate()}" disabled="#{not security.hasAdminPermission()}" onclick="PF('createPanel').show(this);return false;">
+							</p:commandButton>
+							<p:overlayPanel id="createOverlay" style="width:350px" showCloseIcon="true" dismissable="false" widgetVar="createPanel" dynamic="true" appendToBody="true">
+								<div class="labeledForm">
+									<span class="label">New Name</span>
+									<p:inputText id="newDatabaseName" styleClass="gma-input input" value="#{etlAdminEditor.getOlapManager().newName}" required="true" style="" placeholder="enter new name..">
+										<p:clientValidator event="keyup" />
+									</p:inputText>
+								</div>
+								<div class="dialogActions">
+
+									<p:commandButton value="apply" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@this newDatabaseName" update="@this :olapEditor newDatabaseName" oncomplete="PF('createPanel').hide();" action="#{etlAdminEditor.getOlapManager().createDatabase()}" validateClient="true" enabledByValidateClient="true" />
+								</div>
+							</p:overlayPanel>
+							<p:overlayPanel id="renameOverlay" style="width:350px" showCloseIcon="true" widgetVar="renamePanel" dynamic="true" appendToBody="true">
+								<div class="labeledForm">
+									<span class="label">New Name</span>
+									<p:inputText id="newName" styleClass="gma-input input" value="#{etlAdminEditor.getOlapManager().newName}" required="true" style="" placeholder="enter new name..">
+										<p:clientValidator event="keyup" />
+									</p:inputText>
+								</div>
+								<div class="dialogActions">
+									<p:commandButton value="apply" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@this newName" update="@this newName :olapEditor" action="#{etlAdminEditor.getOlapManager().rename()}" validateClient="true" enabledByValidateClient="true" oncomplete="PF('renamePanel').hide();" />
+								</div>
+							</p:overlayPanel>
+						</div>
+					</f:facet>
+					<div style="box-sizing:border-box;padding:var(--padding);--grid-gap:10px;">
+
+						<h:panelGroup rendered="#{not empty etlAdminEditor.getOlapManager().selected}">
+
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'database'}">
+
+								<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+
+									<span class="label">Name</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.name}" />
+
+									<span class="label">Dimensions</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDatabaseInfo().getDimensionsNumber()}" rendered="#{etlAdminEditor.getOlapManager().selectedLoaded}" />
+									<h:outputText styleClass="value" value="not loaded (expand to load)" rendered="#{not etlAdminEditor.getOlapManager().selectedLoaded}" />
+
+									<span class="label">Cubes</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDatabaseInfo().getCubesNumber()}" rendered="#{etlAdminEditor.getOlapManager().selectedLoaded}" />
+									<h:outputText styleClass="value" value="not loaded (expand to load)" rendered="#{not etlAdminEditor.getOlapManager().selectedLoaded}" />
+
+									<span class="label">Status</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDatabaseInfo().getStatus().toString()}" />
+
+									<span class="label">Access</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selectedReadOnly ? 'read-only' : 'read-write'}" />
+
+									<span class="label">Sharing</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selectedSharing}" />
+
+								</div>
+
+
+							</ui:fragment>
+
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'cube'}">
+
+								<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+
+									<span class="label">Name</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.name}" />
+
+									<span class="label">Cells</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfCells()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfCells() ge 100000}">
+										<f:convertNumber pattern="#.###E0" />
+									</h:outputText>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfCells()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfCells() lt 100000}">
+										<f:convertNumber pattern="#,###" />
+									</h:outputText>
+
+									<span class="label">Filled Cells</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfFilledCells()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfFilledCells() ge 100000}">
+										<f:convertNumber pattern="#.###E0" />
+									</h:outputText>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfFilledCells()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getNumberOfFilledCells() lt 100000}">
+										<f:convertNumber pattern="#,###" />
+									</h:outputText>
+
+									<!-- when the cells last changed (fluxolap; not shown where unknown) -->
+									<ui:param name="cubeModified" value="#{etlAdminEditor.getOlapManager().lastModified(etlAdminEditor.getOlapManager().selected.data.object)}" />
+									<ui:fragment rendered="#{not empty cubeModified}">
+										<span class="label">Last Modified</span>
+										<h:outputText styleClass="value" value="#{cubeModified}">
+											<f:convertDateTime type="both" pattern="dd.MM.yyyy HH:mm:ss" />
+										</h:outputText>
+									</ui:fragment>
+
+								</div>
+
+
+							</ui:fragment>
+
+							<!-- locks on the database's cubes, or the cube's (embedded engine): planning sessions, ETL cube loads, orphaned
+							     ones (the engine keeps locks with the data); release = rollback of an area lock, commit of a whole-cube one -->
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().locksShown}">
+								<p:dataTable id="cubeLocks" value="#{etlAdminEditor.getOlapManager().locks}" var="lock" styleClass="moduleList fit-height" style="padding-top:20px;height:fit-content;" emptyMessage="no locks">
+									<f:facet name="header">Locks</f:facet>
+									<p:column headerText="Cube" rendered="#{etlAdminEditor.getOlapManager().selected.type == 'database'}">#{lock.cube()}</p:column>
+									<p:column headerText="Id" style="width:50px;">#{lock.id()}</p:column>
+									<p:column headerText="Area">#{lock.area()}</p:column>
+									<p:column headerText="Cells written" style="width:100px;">#{lock.whole() ? '' : lock.writes()}</p:column>
+									<p:column headerText="Held by">#{etlAdminEditor.getOlapManager().lockHolder(lock)}</p:column>
+									<p:column style="width:110px;">
+										<p:commandButton value="release" icon="pi pi-lock-open" disabled="#{not security.hasAdminPermission()}"
+											title="#{lock.whole() ? 'commit the whole-cube lock (an ETL cube load holding it fails at its end)' : 'roll back: undo its writes and remove the lock'}"
+											action="#{etlAdminEditor.getOlapManager().releaseLock(lock.cube(), lock.id())}" process="@this" update="cubeLocks :messages">
+											<p:confirm type="popup"
+												message="#{lock.whole() ? 'Commit the whole-cube lock ' += lock.id() += ' on ' += lock.cube() += '? An ETL cube load holding it fails at its end.' : 'Roll back lock ' += lock.id() += ' on ' += lock.cube() += ': undo its ' += lock.writes() += ' cell write(s)?' += (empty lock.session() ? '' : ' The planning session of ' += lock.session().user() += ' ends.')}" />
+										</p:commandButton>
+									</p:column>
+								</p:dataTable>
+							</ui:fragment>
+
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'dimension'}">
+
+								<div style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+									<span class="label">Name</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.name}" />
+									<span class="label">Elements</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensionInfo().getNumberOfElements()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensionInfo().getNumberOfElements() ge 100000}">
+										<f:convertNumber pattern="#.###E0" />
+									</h:outputText>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensionInfo().getNumberOfElements()}" rendered="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensionInfo().getNumberOfElements() lt 100000}">
+										<f:convertNumber pattern="#,###" />
+									</h:outputText>
+
+									<span class="label">Max Depth</span>
+									<h:outputText styleClass="value" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensionInfo().getMaximumDepth()}" />
+								</div>
+
+								<!-- a plan dimension (OLAP planning): its elements' roles (actual element from the metadata MASTER, variant state in #_planstate_) -->
+								<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selectedPlanDimension}">
+									<p:dataTable id="planElements" value="#{etlAdminEditor.getOlapManager().planElements}" var="planElement" styleClass="moduleList fit-height" style="padding-top:20px;height:fit-content;">
+										<f:facet name="header">Plan elements</f:facet>
+										<p:column headerText="Element">#{planElement.name()}</p:column>
+										<p:column headerText="Role">#{planElement.role()}</p:column>
+										<p:column headerText="State" style="width:90px;">#{planElement.state()}</p:column>
+										<p:column style="width:110px;">
+											<p:commandButton value="#{planElement.state() == 'open' ? 'lock' : 'open'}" icon="#{planElement.state() == 'open' ? 'pi pi-lock' : 'pi pi-lock-open'}" rendered="#{planElement.variant()}" disabled="#{not security.hasAdminPermission()}"
+												title="#{planElement.state() == 'open' ? 'make it read-only for planners' : 'let planners write it'}" action="#{etlAdminEditor.getOlapManager().togglePlanState(planElement.name())}" process="@this" update="planElements :messages" />
+										</p:column>
+									</p:dataTable>
+								</ui:fragment>
+
+							</ui:fragment>
+						</h:panelGroup>
+
+						<!-- the engine's statistics (OlapEngineMonitor), refreshed by the poll below every 5 s: the engine when nothing is
+						     selected, a database's or a cube's figures otherwise -->
+						<h:panelGroup id="liveStats" layout="block" styleClass="olapLive">
+							<ui:fragment rendered="#{empty etlAdminEditor.getOlapManager().selected}">
+								<ui:include src="/ETL/admin/elements/olapMonitor.xhtml" />
+							</ui:fragment>
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'database'}">
+								<ui:param name="dbStats" value="#{etlAdminEditor.getOlapManager().selectedDatabaseStatistics}" />
+								<ui:fragment rendered="#{not empty dbStats and dbStats.loaded()}">
+									<dl class="olapLive__list">
+										<dt>Memory</dt>
+										<dd>#{etlAdminEditor.getOlapManager().bytes(dbStats.bytes())} <span class="olapLive__hint">(estimated, cells)</span></dd>
+										<dt>Elements</dt>
+										<dd><h:outputText value="#{dbStats.elements()}"><f:convertNumber pattern="#,###" /></h:outputText></dd>
+										<dt>Filled cells</dt>
+										<dd><h:outputText value="#{dbStats.cells()}"><f:convertNumber pattern="#,###" /></h:outputText></dd>
+									</dl>
+								</ui:fragment>
+								<!-- the database's cubes as the tree shows them, with their filled cells and when they last changed (loaded databases only) -->
+								<p:dataTable id="dbcubetable" rendered="#{etlAdminEditor.getOlapManager().selectedLoaded}" value="#{etlAdminEditor.getOlapManager().getCubesOfSelectedDatabase()}" var="cube" styleClass="moduleList fit-height" style="padding-top:20px;height:fit-content;">
+									<p:column style="width:100%;">
+										<f:facet name="header">
+											<h:outputText value="Cube" />
+										</f:facet>
+										<h:outputText value="#{cube.name}" />
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:160px;">
+										<f:facet name="header">
+											<h:outputText value="Filled Cells" />
+										</f:facet>
+										<h:outputText value="#{cube.getNumberOfFilledCells()}">
+											<f:convertNumber pattern="#,###" />
+										</h:outputText>
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:200px;">
+										<f:facet name="header">
+											<h:outputText value="Memory" />
+										</f:facet>
+										<ui:param name="cs" value="#{etlAdminEditor.getOlapManager().cubeStatistics(cube)}" />
+										<ui:fragment rendered="#{not empty cs}">
+											<span class="inlineBar"><span style="width:#{etlAdminEditor.getOlapManager().percent(cs.bytes(), etlAdminEditor.getOlapManager().selectedDatabaseStatistics.bytes())}%"></span></span>
+											#{etlAdminEditor.getOlapManager().bytes(cs.bytes())}
+										</ui:fragment>
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:170px;">
+										<f:facet name="header">
+											<h:outputText value="Hot / Cold" title="cells in the write-optimized and in the compressed tier" />
+										</f:facet>
+										<ui:param name="cs" value="#{etlAdminEditor.getOlapManager().cubeStatistics(cube)}" />
+										<ui:fragment rendered="#{not empty cs}">
+											<h:outputText value="#{cs.hotCells()}"><f:convertNumber pattern="#,###" /></h:outputText> / <h:outputText value="#{cs.coldCells()}"><f:convertNumber pattern="#,###" /></h:outputText>
+										</ui:fragment>
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:70px;">
+										<f:facet name="header">
+											<h:outputText value="Locks" />
+										</f:facet>
+										<h:outputText value="#{etlAdminEditor.getOlapManager().cubeStatistics(cube).locks()}" rendered="#{etlAdminEditor.getOlapManager().cubeStatistics(cube).locks() gt 0}" />
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:180px;">
+										<f:facet name="header">
+											<h:outputText value="Last Modified" />
+										</f:facet>
+										<h:outputText value="#{etlAdminEditor.getOlapManager().lastModified(cube)}">
+											<f:convertDateTime type="both" pattern="dd.MM.yyyy HH:mm:ss" />
+										</h:outputText>
+									</p:column>
+								</p:dataTable>
+							</ui:fragment>
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'cube'}">
+								<ui:param name="cubeStats" value="#{etlAdminEditor.getOlapManager().cubeStatistics(etlAdminEditor.getOlapManager().selected.data.object)}" />
+								<ui:fragment rendered="#{not empty cubeStats}">
+									<dl class="olapLive__list">
+										<dt>Memory</dt>
+										<dd>#{etlAdminEditor.getOlapManager().bytes(cubeStats.bytes())} <span class="olapLive__hint">(estimated)</span></dd>
+										<dt title="write-optimized tier / compressed tier; a cell overwritten since the last compaction is in both">Hot / cold cells</dt>
+										<dd><h:outputText value="#{cubeStats.hotCells()}"><f:convertNumber pattern="#,###" /></h:outputText> / <h:outputText value="#{cubeStats.coldCells()}"><f:convertNumber pattern="#,###" /></h:outputText>
+											<span class="olapLive__hint">(#{etlAdminEditor.getOlapManager().bytes(cubeStats.hotBytes())} / #{etlAdminEditor.getOlapManager().bytes(cubeStats.coldBytes())})</span></dd>
+										<dt>Locks</dt>
+										<dd>#{cubeStats.locks()}</dd>
+									</dl>
+								</ui:fragment>
+							</ui:fragment>
+						</h:panelGroup>
+						<p:poll interval="5" global="false" ignoreAutoUpdate="true" process="@this" update="liveStats" onstart="return !confirmOpen();" />
+
+						<h:panelGroup rendered="#{not empty etlAdminEditor.getOlapManager().selected}">
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'cube'}">
+								<p:dataTable id="dimtable" value="#{etlAdminEditor.getOlapManager().selected.data.object.getDimensions()}" var="dim" styleClass="moduleList fit-height" style="padding-top:20px;height:fit-content;">
+									<p:column style="width:100%;">
+										<f:facet name="header">
+											<h:outputText value="Dimension" style="" />
+										</f:facet>
+										<h:outputText styleClass="" value="#{dim.name}" />
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:200px;">
+										<f:facet name="header">
+											<h:outputText value="Elements" style="" />
+										</f:facet>
+										<h:outputText styleClass="" value="#{dim.getDimensionInfo().getNumberOfElements()}" />
+									</p:column>
+
+								</p:dataTable>
+							</ui:fragment>
+							<ui:fragment rendered="#{etlAdminEditor.getOlapManager().selected.type == 'dimension'}">
+								<p:dataTable id="cubetable" value="#{etlAdminEditor.getOlapManager().getCubesForDimension()}" var="cube" styleClass="moduleList fit-height" style="padding-top:20px;height:fit-content;">
+									<p:column style="width:100%;">
+										<f:facet name="header">
+											<h:outputText value="Cubes" style="" />
+										</f:facet>
+										<h:outputText styleClass="" value="#{cube.name}" />
+									</p:column>
+									<p:column styleClass="gma-align-right" style="width:200px;">
+										<f:facet name="header">
+											<h:outputText value="Filled Cells" style="" />
+										</f:facet>
+										<h:outputText styleClass="" value="#{cube.getNumberOfFilledCells()}" />
+									</p:column>
+								</p:dataTable>
+							</ui:fragment>
+						</h:panelGroup>
+					</div>
+				</p:panel>
+			</div>
+		</h:form>
+	</div>
+
+</ui:composition>

@@ -1,0 +1,160 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="settingsPanel">
+		<p:panel visible="#{editor.settingsPanel.expanded}" widgetVar="#{editor.settingsPanel.clientWidgetVar}" styleClass="settingsPanel leftEditor" closable="false" style="max-height:calc(100vh - 120px);overflow-y:auto;">
+
+			<f:facet name="header">
+				<div class="leftHeader" style="display:grid;grid-gap:20px;grid-template-columns:max-content max-content;align-items:center;">
+					<!-- shown only while the page collapses this column for a right panel (default.css, "fixed fluid collapsible") -->
+					<a href="#" class="ui-commandlink ui-widget commandLink icon-x leftColumnToggle" onclick="toggleLeftColumn(); return false;">
+						<span class="material-symbols-outlined expand" title="show project explorer">left_panel_open</span>
+						<span class="material-symbols-outlined collapse" title="hide project explorer">left_panel_close</span>
+					</a>
+					<h:panelGroup id="tools" layout="block" styleClass="panel" style="display:grid;grid-gap:15px;grid-template-columns: repeat(5,max-content);align-items:center;">
+						<span />
+						<h:panelGroup rendered="#{not editor.managed}" />
+
+						<h:panelGroup id="favoriteButton" style="display:contents;" rendered="#{editor.managed}">
+							<p:commandLink id="favOff" type="submit" styleClass="commandLink icon-x iconOnly" title="add to favorits" delay="100" global="false" rendered="#{not module.list.isFavorit(editor.instance.id)}" action="#{module.list.addToFavorits(editor.instance.id)}" process="@this" update="@parent">
+								<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+							</p:commandLink>
+
+							<p:commandLink id="favOn" type="submit" styleClass="commandLink icon-x favorite iconOnly" title="remove from favorits" delay="100" global="false" rendered="#{module.list.isFavorit(editor.instance.id)}" action="#{module.list.removeFromFavorits(editor.instance.id)}" process="@this" update="@parent">
+								<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+							</p:commandLink>
+						</h:panelGroup>
+
+						<p:commandLink type="submit" styleClass="commandLink button-x #{editor.settingsEditor.expanded ? 'active' : ''} iconOnly" title="Settings" delay="100" global="false" action="#{editor.settingsEditor.toggleExpanded()}" process="@this" update="@this">
+							<span class="gma-icon material-symbols-outlined">settings</span>
+						</p:commandLink>
+						<p:commandLink type="submit" styleClass="commandLink button-x #{editor.historyPanel.expanded ? 'active' : ''} iconOnly" rendered="#{editor.hasHistoryPanel()}" title="History" delay="100" global="false" action="#{editor.historyPanel.toggleExpanded()}" process="@this" update="@this">
+							<span class="gma-icon material-symbols-outlined">manage_history</span>
+						</p:commandLink>
+						<p:commandLink type="submit" styleClass="commandLink button-x #{editor.logPanel.expanded ? 'active' : ''} iconOnly" rendered="#{editor.hasLogPanel()}" title="Logs" delay="100" global="false" action="#{editor.logPanel.toggleExpanded()}" process="@this" update="@this">
+							<span class="gma-icon material-symbols-outlined">receipt_long</span>
+						</p:commandLink>
+						<p:commandLink type="submit" styleClass="commandLink button-x #{editor.flowGraphPanel.expanded ? 'active' : ''} iconOnly" title="Flow graph" delay="100" global="false" action="#{editor.flowGraphPanel.toggleExpanded()}" process="@this" update="@this">
+							<span class="gma-icon material-symbols-outlined">account_tree</span>
+						</p:commandLink>
+
+					</h:panelGroup>
+					<div style="display:flex;align-items:center;gap:8px;">
+						<ui:include src="/resources/templates/common/defaultPage/body/editorUndo.xhtml" />
+						<p:commandLink id="save" action="#{module.editor.persist}" styleClass="commandLink icon-x big" process="@this :settingsEditor #{updates}" update="@this :settingsPanel :settingsEditor #{updates}" form="settingsEditor" disabled="#{!security.hasManagePermission()}" title="save #{module.moduleConfig.label}">
+							<span class="material-symbols-outlined" style="#{editor.getSaveStateFilter()}">save</span>
+						</p:commandLink>
+					</div>
+				</div>
+			</f:facet>
+
+			<ui:include src="#{content}">
+				<ui:param name="list" value="#{module.list}" />
+				<ui:param name="editor" value="#{module.editor}" />
+				<ui:param name="entity" value="#{module.editor.entity}" />
+			</ui:include>
+
+
+
+			<p:tree id="componentTree" value="#{editor.explorerTree}" nodeVar="componentNode" var="data" selectionMode="single" maxRows="25" dynamic="true" filterBy="#{data}" styleClass="explorerTree scroll noExpandColor" style="width:100%;padding:0;box-sizing:border-box;--bo-scroll-bar: var(--bo-panel);grid-area:tree;">
+
+				<p:treeNode type="folder" styleClass="fieldset">
+					<h:outputText value="#{data}" style="color: var(--scope-color-dark);" />
+				</p:treeNode>
+
+				<p:treeNode type="tree-moreItems">
+					<h:outputText value="see more (#{itemsLeft}).." style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="project">
+					<div style="color:inherit;">
+						<p:link value="#{data.name}" styleClass="link" propagation="none" outcome="/ETL/project/edit.xhtml" style="color:var(--scope-color-dark);">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.type.name}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+
+				<p:treeNode type="connection">
+					<div style="color:inherit;">
+						<p:link value="#{data.component.name}" styleClass="link" propagation="none" outcome="/ETL/connection/edit.xhtml" style="#{data.getDirectionFilter()}">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.component.type}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+
+				<p:treeNode type="extract">
+					<div style="color:inherit;">
+						<p:link value="#{data.component.name}" styleClass="link" propagation="none" outcome="/ETL/extract/edit.xhtml" style="#{data.getDirectionFilter()}">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.component.type}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+				<p:treeNode type="transform">
+					<div style="color:inherit;">
+						<p:link value="#{data.component.name}" styleClass="link" propagation="none" outcome="/ETL/transform/edit.xhtml" style="#{data.getDirectionFilter()}">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.component.type}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+				<p:treeNode type="load">
+					<div style="color:inherit;">
+						<p:link value="#{data.component.name}" styleClass="link" propagation="none" outcome="/ETL/load/edit.xhtml" style="#{data.getDirectionFilter()}">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.component.type}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+				<p:treeNode type="job">
+					<div style="color:inherit;">
+						<p:link value="#{data.component.name}" styleClass="link" propagation="none" outcome="/ETL/job/edit.xhtml" style="#{data.getDirectionFilter()}">
+							<f:param name="id" value="#{data.component.id}" />
+						</p:link>
+						<h:outputText value=", #{data.component.type}" style="color:inherit;" />
+					</div>
+				</p:treeNode>
+
+				<p:treeNode type="detail" styleClass="detailNode compactLeaves">
+					<h:panelGroup>
+						<ui:include src="/ETL/panels/componentOutput.xhtml">
+							<ui:param name="component" value="#{data.component}" />
+							<ui:param name="selector" value="#{editor.getOutputDescription(data.component,null)}" />
+							<ui:param name="render" value="@form" />
+						</ui:include>
+					</h:panelGroup>
+				</p:treeNode>
+
+				<p:treeNode type="noProject">
+					<h:outputText id="noProject" value="no project" style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="noConnection">
+					<h:outputText id="noConnection" value="no connection" style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="noExtract">
+					<h:outputText id="noExtract" value="no extract" style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="noTransform">
+					<h:outputText id="noTransform" value="no transform" style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="noLoad">
+					<h:outputText id="noLoad" value="no load" style="color:grey;" />
+				</p:treeNode>
+
+				<p:treeNode type="noJob">
+					<h:outputText id="noJob" value="no job" style="color:grey;" />
+				</p:treeNode>
+
+
+			</p:tree>
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

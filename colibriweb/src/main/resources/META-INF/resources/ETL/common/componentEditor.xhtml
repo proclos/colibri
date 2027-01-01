@@ -1,0 +1,63 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jstl/core" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui">
+	<p:scrollPanel id="root" style="max-height:calc(100vh - 285px - #{editor.getLogHeight()});padding:0px;" mode="native" styleClass="componentTree">
+		<div style="width:99%">
+			<o:tree id="tree" value="#{builder.root}" var="data" varNode="node" style="border-width:0px;">
+
+				<o:treeNode>
+					<o:treeNodeItem>
+						<ui:fragment rendered="#{data.type == 'layoutGroup1'}">
+							<p:outputPanel id="group1" styleClass="layout group1">
+								<o:treeInsertChildren />
+							</p:outputPanel>
+						</ui:fragment>
+						<ui:fragment rendered="#{data.type == 'layoutGroup2'}">
+							<p:outputPanel id="group2" styleClass="layout group2">
+								<o:treeInsertChildren />
+							</p:outputPanel>
+						</ui:fragment>
+						<ui:fragment rendered="#{data.type == 'default'}">
+							<p:outputPanel id="node" class="settingsTreeItem defaultNode" style="padding-top:5px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;width:100%;#{data.proxy.field.level &lt; 3 ? 'padding-left:0px;' : 'padding-left:var(--indent)'}">
+								<span style="display:grid;grid-template-columns: auto 1fr;">
+									<p:commandLink styleClass="commandLink icon-x" process="@this" update="@parent" rendered="#{not data.expanded}" action="#{data.setExpanded(true)}">
+										<h:outputText styleClass="material-icons-outlined" value="add_box" />
+									</p:commandLink>
+									<p:commandLink styleClass="commandLink icon-x" process="@this" update="@parent" rendered="#{data.expanded}" action="#{data.setExpanded(false)}">
+										<h:outputText styleClass="material-icons-outlined" value="remove" />
+									</p:commandLink>
+									<p:outputLabel for="@parent" value="#{data.proxy.getDisplayName()} #{data.getDescription()}" onclick="$(this).prev().click();">
+									</p:outputLabel>
+								</span>
+
+								<span></span>
+
+								<h:panelGroup style="display:grid;grid-template-columns:auto auto">
+									<p:menubar hideDelay="1000" model="#{data.proxy.field.getOptionMenu(fixedOptions)}">
+									</p:menubar>
+									<p:commandLink styleClass="commandLink icon-x" style="#{not builder.mayDeleteItem(data.proxy.field) ? 'visibility:hidden;' : ''}" title="delete #{data.proxy.field.displayName}" disabled="#{not builder.mayDeleteItem(data.proxy.field)}" action="#{builder.delete(data.proxy.field)}" process="@this" update="#{builder.getFullUpdate()}">
+										<h:outputText styleClass="material-icons-outlined" value="delete" />
+									</p:commandLink>
+								</h:panelGroup>
+								<p:draggable opacity="0.5" revert="true" snap="true" snapMode="both" snapTolerance="21" axis="y" containment="parent" scope="#{builder.getDragType(data.proxy.field)}" rendered="#{builder.mayMove(data.proxy.field)}" />
+								<p:droppable revert="true" scope="#{builder.getDragType(data.proxy.field)}" activeStyleClass="activeDrop" rendered="#{builder.mayMove(data.proxy.field)}" tolerance="pointer">
+									<p:ajax listener="#{builder.onFieldDrop}" update="#{builder.getFullUpdate()}" />
+								</p:droppable>
+								<ui:fragment rendered="#{data.expanded}">
+									<div style="grid-column: 1/-1;">
+										<o:treeInsertChildren />
+									</div>
+								</ui:fragment>
+							</p:outputPanel>
+						</ui:fragment>
+						<ui:fragment rendered="#{data.isTerminal()}">
+							<ui:include src="/ETL/common/componentEditor/fields.xhtml">
+							</ui:include>
+						</ui:fragment>
+
+					</o:treeNodeItem>
+
+				</o:treeNode>
+			</o:tree>
+		</div>
+
+	</p:scrollPanel>
+</ui:composition>

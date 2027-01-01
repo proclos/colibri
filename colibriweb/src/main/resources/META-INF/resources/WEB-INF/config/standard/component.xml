@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components xmlns="http://schemas.proclos.com/component"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://schemas.proclos.com/component component.xsd">
+
+	<projects>
+		<component name="default" class="com.proclos.etl.components.project.Project"
+			default="true">
+		</component>
+	</projects>
+
+	<connections>
+		<component name="Olap"
+			class="com.proclos.etl.components.connection.OLAPConnection">
+			<parameter name="Timeout">1200</parameter>
+			<parameter name="sslPreferred">false</parameter>
+			<parameter name="debug">false</parameter>
+			<parameter name="ssl">verify</parameter>
+			<parameter name="acceptGzip">true</parameter>
+			<parameter name="reuseSockets">false</parameter>
+		</component>
+		<component name="Jedox" status="deprecated"
+			class="com.proclos.etl.components.connection.OLAPConnection">
+			<parameter name="Timeout">1200</parameter>
+			<parameter name="sslPreferred">false</parameter>
+			<parameter name="debug">false</parameter>
+			<parameter name="ssl">verify</parameter>
+			<parameter name="acceptGzip">true</parameter>
+			<parameter name="reuseSockets">false</parameter>
+		</component>
+		<component name="GenericDB"
+			class="com.proclos.etl.components.connection.GenericDBConnection">
+			<!-- possible values are 0,2,1,4 and 8: 0 for TRANSACTION_NONE, 2 for 
+				TRANSACTION_READ_COMMITTED 1 for TRANSACTION_READ_UNCOMMITTED, 4 for TRANSACTION_REPEATABLE_READ, 
+				8 for TRANSACTION_SERIALIZABLE -->
+			<parameter name="transactionIsolationLevel"></parameter>
+			<!-- possible values for are true and false -->
+			<parameter name="autoCommit"></parameter>
+		</component>
+		<component name="File"
+			class="com.proclos.etl.components.connection.FileConnection" default="true">
+			<parameter name="ssl">off</parameter>
+			<parameter name="useCSVRead">false</parameter>
+		</component>
+		<component name="Postgresql"
+			class="com.proclos.etl.components.connection.PostgresqlConnection">
+			<parameter name="#jdbc">postgresql</parameter>
+			<parameter name="#driver">org.postgresql.Driver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Postgres</parameter>
+		</component>
+		<component name="Mysql"
+			class="com.proclos.etl.components.connection.MySQLConnection">
+			<parameter name="#jdbc">mysql</parameter>
+			<parameter name="#driver">com.mysql.jdbc.Driver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Mysql</parameter>
+		</component>
+		<component name="MariaDB"
+			class="com.proclos.etl.components.connection.MySQLConnection">
+			<parameter name="#jdbc">mariadb</parameter>
+			<parameter name="#driver">org.mariadb.jdbc.Driver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Mysql</parameter>
+		</component>
+		<component name="Maxdb"
+			class="com.proclos.etl.components.connection.RelationalConnection">
+			<parameter name="#jdbc">sapdb</parameter>
+			<parameter name="#driver">com.sap.dbtech.jdbc.DriverSapDB</parameter>
+		</component>
+		<component name="Directory"
+			class="com.proclos.etl.components.connection.DirectoryConnection">
+			<parameter name="ssl">verify</parameter>
+		</component>
+		<component name="Db2"
+			class="com.proclos.etl.components.connection.RelationalConnection">
+			<parameter name="#jdbc">db2</parameter>
+			<parameter name="#driver">com.ibm.db2.jcc.DB2Driver</parameter>
+		</component>
+		<component name="Oracle"
+			class="com.proclos.etl.components.connection.OracleConnection">
+			<parameter name="#jdbc">oracle:thin</parameter>
+			<parameter name="#driver">oracle.jdbc.driver.OracleDriver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Oracle</parameter>
+		</component>
+		<component name="Sqlserver"
+			class="com.proclos.etl.components.connection.SQLServerConnection">
+			<parameter name="#jdbc">sqlserver</parameter>
+			<parameter name="#driver">com.microsoft.sqlserver.jdbc.SQLServerDriver</parameter>
+			<parameter name="#persistorClass">
+				com.proclos.etl.components.connection.adaptor.Sqlserver</parameter>
+		</component>
+		<component name="Hsqldb"
+			class="com.proclos.etl.components.connection.HsqlConnection" modes="Embedded,Server">
+			<parameter name="#Embedded_jdbc">hsqldb:file</parameter>
+			<parameter name="#Embedded_driver">org.hsqldb.jdbcDriver</parameter>
+			<parameter name="#Server_jdbc">hsqldb:hsql</parameter>
+			<parameter name="#Server_driver">org.hsqldb.jdbcDriver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Hsqldb</parameter>
+		</component>
+		<component name="Ldap"
+			class="com.proclos.etl.components.connection.LDAPConnection">
+			<parameter name="#jdbc">ldap</parameter>
+			<parameter name="#driver">com.sun.jndi.ldap.LdapCtxFactory</parameter>
+		</component>
+		<component name="XmlFile"
+			class="com.proclos.etl.components.connection.XmlFileConnection">
+			<parameter name="ssl">off</parameter>
+		</component>
+		<component name="JsonFile"
+			class="com.proclos.etl.components.connection.JsonFileConnection">
+			<parameter name="ssl">off</parameter>
+		</component>
+		<component name="Soap"
+			class="com.proclos.etl.components.connection.ServiceConnection">
+			<parameter name="ssl">verify</parameter>
+		</component>
+		<component name="Ingres"
+			class="com.proclos.etl.components.connection.RelationalConnection">
+			<parameter name="#jdbc">ingres</parameter>
+			<parameter name="#driver">com.ingres.jdbc.IngresDriver</parameter>
+		</component>
+		<component name="H2"
+			class="com.proclos.etl.components.connection.H2Connection"
+			modes="Embedded,Server_Tcp,Memory">
+			<parameter name="#Embedded_jdbc">h2</parameter>
+			<parameter name="#Embedded_driver">org.h2.Driver</parameter>
+			<parameter name="#Memory_jdbc">h2:mem</parameter>
+			<parameter name="#Memory_driver">org.h2.Driver</parameter>
+			<parameter name="#Server_Tcp_jdbc">h2:tcp</parameter>
+			<parameter name="#Server_Tcp_driver">org.h2.Driver</parameter>
+			<parameter name="#createSchemata">true</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.H2</parameter>
+		</component>
+		<component name="H2Memory"
+			class="com.proclos.etl.components.connection.H2Connection" modes="Memory">
+			<parameter name="#Memory_jdbc">h2:mem</parameter>
+			<parameter name="#Memory_driver">org.h2.Driver</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.H2</parameter>
+		</component>
+		<component name="Sqlite"
+			class="com.proclos.etl.components.connection.SqliteConnection">
+			<parameter name="#jdbc">sqlite</parameter>
+			<parameter name="#driver">org.sqlite.JDBC</parameter>
+			<parameter name="#persistorClass">com.proclos.etl.components.connection.adaptor.Sqlite</parameter>
+		</component>
+		<component name="ExcelFile"
+			class="com.proclos.etl.components.connection.ExcelSAXConnection">
+			<parameter name="ssl">off</parameter>
+		</component>
+		<component name="Syslog"
+			class="com.proclos.etl.components.connection.SyslogConnection">
+		</component>
+		<!-- External OLAP servers: one class, OLAPDriverConnection; each registration names the JOC driver (#joc; #driver is the JDBC driver class) and
+			the rest of its URL (#url, placeholders ${host} ${:port} ${port} ${database} ${scheme}; a host that is a URL is taken
+			as it is), see the class. -->
+		<component name="Palo"
+			class="com.proclos.etl.components.connection.OLAPDriverConnection">
+			<parameter name="#joc">palo</parameter>
+			<parameter name="#url">//${host}${:port}</parameter>
+			<parameter name="ssl">verify</parameter>
+		</component>
+		<component name="OlapXmla"
+			class="com.proclos.etl.components.connection.OLAPDriverConnection">
+			<parameter name="#joc">xmla</parameter>
+			<parameter name="#url">${host}</parameter>
+			<parameter name="#slicing">true</parameter>
+		</component>
+		<component name="Lucanet"
+			class="com.proclos.etl.components.connection.LucanetConnection">
+			<parameter name="#joc">xmla</parameter>
+			<parameter name="#url">${scheme}://${host}${:port}/xmla/database=${database}</parameter>
+			<parameter name="#catalog">virtualDB</parameter>
+			<parameter name="#slicing">true</parameter>
+			<parameter name="ssl">verify</parameter>
+		</component>
+		<component name="OData"
+			class="com.proclos.etl.components.connection.ODataConnection">
+		</component>
+		<component name="QvxFile"
+			class="com.proclos.etl.components.connection.QvxFileConnection">
+		</component>
+		<component name="BinaryFile"
+			class="com.proclos.etl.components.connection.BinaryFileConnection" />
+		<component name="GoogleAnalytics" class="com.proclos.etl.components.connection.GAConnection" />
+		<component name="MQ" class="com.proclos.etl.components.connection.MQConnection" />
+	</connections>
+
+	<extracts>
+		<component name="File"
+			class="com.proclos.etl.components.extract.FileExtract" default="true">
+			<parameter name="fetch">buffered</parameter>
+			<parameter name="bulkSize">10000</parameter>
+		</component>
+		<component name="Relational"
+			class="com.proclos.etl.components.extract.SQLExtract">
+			<parameter name="fetch">buffered</parameter>
+			<parameter name="bulkSize">10000</parameter>
+		</component>
+		<component name="Dimension"
+			class="com.proclos.etl.components.extract.DimensionExtract">
+		</component>
+		<component name="Cube"
+			class="com.proclos.etl.components.extract.CubeExtract">
+			<parameter name="bulkSize">10000</parameter>
+		</component>
+		<component name="CubeSlice"
+			class="com.proclos.etl.components.extract.CubeSliceExtract"
+		>
+		</component>
+		<component name="Tree"
+			class="com.proclos.etl.components.extract.TreeExtract">
+		</component>
+		<component name="Count"
+			class="com.proclos.etl.components.extract.NumberExtract">
+		</component>
+		<component name="Calendar"
+			class="com.proclos.etl.components.extract.CalendarExtract">
+		</component>
+		<component name="Ldap"
+			class="com.proclos.etl.components.extract.LDAPExtract">
+		</component>
+		<component name="Xml"
+			class="com.proclos.etl.components.extract.XmlExtract">
+		</component>
+		<component name="Json"
+			class="com.proclos.etl.components.extract.JsonExtract">
+		</component>
+		<component name="XmlTree"
+			class="com.proclos.etl.components.extract.XmlTreeExtract"
+		>
+		</component>
+		<component name="Metadata"
+			class="com.proclos.etl.components.extract.MetadataExtract"
+		>
+		</component>
+		<component name="Excel"
+			class="com.proclos.etl.components.extract.ExcelSAXExtract"
+		>
+		</component>
+		<component name="ConstantTable"
+			class="com.proclos.etl.components.extract.ConstantTableExtract">
+		</component>
+		<component name="ConstantTree" status="deprecated"
+			class="com.proclos.etl.components.extract.ConstantTreeExtract">
+		</component>
+		<component name="Stream"
+			class="com.proclos.etl.components.extract.StreamExtract">
+		</component>
+		<component name="RelationalTable"
+			class="com.proclos.etl.components.extract.RelationalTable">
+			<parameter name="fetch">buffered</parameter>
+			<parameter name="bulkSize">10000</parameter>
+		</component>
+		<component name="JsonTree" class="com.proclos.etl.components.extract.JsonTreeExtract" />
+		<component name="GoogleAnalytics" class="com.proclos.etl.components.extract.GAExtract" />
+	</extracts>
+
+	<functions>
+		<component name="DateFormat"
+			class="com.proclos.etl.components.function.DateFormat">
+		</component>
+		<component name="DateDuration" class="com.proclos.etl.components.function.Duration">
+		</component>
+		<component name="Aggregation"
+			class="com.proclos.etl.components.function.Aggregation">
+		</component>
+		<component name="Concatenation"
+			class="com.proclos.etl.components.function.Concatenation">
+		</component>
+		<component name="Java" class="com.proclos.etl.components.function.Java">
+		</component>
+		<component name="Groovy" class="com.proclos.etl.components.function.Groovy" default="true">
+		</component>
+		<component name="Map" class="com.proclos.etl.components.function.Map">
+		</component>
+		<component name="Replace" class="com.proclos.etl.components.function.RegExp">
+		</component>
+		<component name="Lookup" class="com.proclos.etl.components.function.Lookup">
+		</component>
+		<component name="SubString"
+			class="com.proclos.etl.components.function.SubString">
+		</component>
+		<component name="UpperLower"
+			class="com.proclos.etl.components.function.UpperLower">
+		</component>
+		<component name="Selector"
+			class="com.proclos.etl.components.function.Selection">
+		</component>
+		<component name="NumberFormat"
+			class="com.proclos.etl.components.function.NumberFormat">
+		</component>
+		<component name="RowNumber"
+			class="com.proclos.etl.components.function.RowNumber">
+			<parameter name="buffered">false</parameter>
+		</component>
+		<component name="Hash" class="com.proclos.etl.components.function.Hash">
+		</component>
+		<component name="OlapData" class="com.proclos.etl.components.function.OlapData">
+		</component>
+		<component name="Split" class="com.proclos.etl.components.function.Split">
+		</component>
+		<component name="LastNonEmpty"
+			class="com.proclos.etl.components.function.LastNonEmpty">
+			<parameter name="buffered">false</parameter>
+			<parameter name="forceEval">true</parameter>
+		</component>
+		<component name="Previous" class="com.proclos.etl.components.function.Previous">
+			<parameter name="buffered">false</parameter>
+		</component>
+		<component name="Random" class="com.proclos.etl.components.function.Random">
+			<parameter name="buffered">false</parameter>
+		</component>
+	</functions>
+
+	<transforms>
+		<component name="FieldTransform"
+			class="com.proclos.etl.components.transform.FieldTransform" default="true">
+		</component>
+		<component name="TableAggregation"
+			class="com.proclos.etl.components.transform.AggregationTransform">
+			<parameter name="aggregate">sum</parameter>
+		</component>
+		<component name="TableNormalization"
+			class="com.proclos.etl.components.transform.NormalizerTransform">
+			<parameter name="aggregate">none</parameter>
+		</component>
+		<component name="TableDenormalization"
+			class="com.proclos.etl.components.transform.DenormalizerTransform">
+			<parameter name="aggregate">sum</parameter>
+		</component>
+		<component name="TableJoin"
+			class="com.proclos.etl.components.transform.TableJoin">
+		</component>
+		<component name="TableView"
+			class="com.proclos.etl.components.transform.TableView">
+		</component>
+		<component name="TableUnion"
+			class="com.proclos.etl.components.transform.TableUnion">
+		</component>
+		<component name="TableLoop"
+			class="com.proclos.etl.components.transform.LoopTransform">
+		</component>
+		<component name="TreeFH" class="com.proclos.etl.components.transform.TreeFH">
+		</component>
+		<component name="TreePC" class="com.proclos.etl.components.transform.TreePC">
+		</component>
+		<component name="TreeLE" class="com.proclos.etl.components.transform.TreeLE">
+		</component>
+		<component name="TreeNC" class="com.proclos.etl.components.transform.TreeNC">
+		</component>
+		<component name="TreeJoin"
+			class="com.proclos.etl.components.transform.TreeJoin">
+		</component>
+		<component name="TreeView"
+			class="com.proclos.etl.components.transform.TreeView">
+		</component>
+		<component name="TreeXSLT"
+			class="com.proclos.etl.components.transform.XsltTransform">
+		</component>
+		<component name="RScript"
+			class="com.proclos.etl.components.transform.RTransform">
+		</component>
+		<component name="FieldList"
+			class="com.proclos.etl.components.transform.FieldList">
+		</component>
+		<component name="TreeNodes"
+			class="com.proclos.etl.components.transform.TreeTransform">
+		</component>
+		<component name="SQLTransform"
+			class="com.proclos.etl.components.transform.SQLTransform">
+		</component>
+	</transforms>
+
+	<loads>
+		<component name="Cube" class="com.proclos.etl.components.load.CubeLoad">
+			<parameter name="bulkSize">100000</parameter>
+			<parameter name="drillThroughBulkSize">10000</parameter>
+			<parameter name="separateWriteThread">true</parameter>
+		</component>
+		<component name="Dimension" default="true"
+			class="com.proclos.etl.components.load.DimensionLoad">
+			<parameter name="elementBulkSize">500000</parameter>
+			<parameter name="attributeBulkSize">100000</parameter>
+		</component>
+		<component name="File" class="com.proclos.etl.components.load.FileLoad">
+			<parameter name="bufferSizeInKB">10000</parameter>
+		</component>
+		<component name="XmlTree" class="com.proclos.etl.components.load.XMLTreeLoad">
+			<parameter name="bufferSizeInKB">10000</parameter>
+		</component>
+		<component name="Xml" class="com.proclos.etl.components.load.XMLLoad">
+			<parameter name="bufferSizeInKB">10000</parameter>
+		</component>
+		<component name="Json" class="com.proclos.etl.components.load.JsonLoad">
+			<parameter name="bufferSizeInKB">10000</parameter>
+		</component>
+		<component name="Relational"
+			class="com.proclos.etl.components.load.RelationalLoad">
+			<parameter name="bulkSize">1000</parameter>
+		</component>
+		<component name="RelationalSQL"
+			class="com.proclos.etl.components.load.RelationalSQLLoad">
+		</component>
+		<component name="Stream"
+			class="com.proclos.etl.components.load.StreamLoad">
+		</component>
+		<component name="Qvx" class="com.proclos.etl.components.load.QvxLoad">
+		</component>
+		<component name="Excel" class="com.proclos.etl.components.load.ExcelLoad" />
+		<component name="ExcelMulti" class="com.proclos.etl.components.load.ExcelMultiLoad" />
+	</loads>
+
+	<jobs>
+		<component name="Standard" class="com.proclos.etl.components.job.Default" default="true">
+		</component>
+		<component name="Parallel" class="com.proclos.etl.components.job.Parallel">
+		</component>
+		<component name="Loop" class="com.proclos.etl.components.job.Loop"
+			default="false">
+		</component>
+		<component name="LoopParallel"
+			class="com.proclos.etl.components.job.LoopParallel" default="false">
+		</component>
+		<component name="ExternalJob" class="com.proclos.etl.components.job.ExternalJob"
+			default="false">
+			<parameter name="external">true</parameter>
+		</component>
+		<component name="Groovy" class="com.proclos.etl.components.job.Groovy">
+		</component>
+	</jobs>
+
+	<scriptapis>
+		<component name="JobAPI" class="com.proclos.etl.components.scriptapi.JobAPI">
+			<parameter name="extensionPoint">API</parameter>
+		</component>
+		<component name="FunctionAPI"
+			class="com.proclos.etl.components.scriptapi.FunctionAPI">
+			<parameter name="extensionPoint">API</parameter>
+		</component>
+		<component name="OlapAPI" class="com.proclos.etl.components.scriptapi.OlapAPI">
+			<parameter name="extensionPoint">OLAP</parameter>
+			<parameter name="import">com.proclos.joc.*</parameter>
+		</component>
+		<component name="FilterAPI" class="com.proclos.etl.core.scriptapi.FilterAPI">
+			<parameter name="extensionPoint">API</parameter>
+		</component>
+	</scriptapis>
+
+</components>

@@ -1,0 +1,140 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<p:dataTable id="#{module.config.name}moduleList" widgetVar="#{module.config.name}" value="#{module}" var="listItem" rowKey="#{listItem.id}" allowUnsorting="true" selectionMode="multiple" selection="#{module.moduleSelection}" scrollable="true" scrollHeight="100%" liveScroll="true" resizableColumns="true" draggableColumns="true" scrollRows="100" sortMode="multiple" styleClass="moduleList #{styleClass}" style="#{style}" dynamic="true" draggableRows="#{reorderRows}">
+
+		<p:ajax event="toggleSelect" process="@this" listener="#{module.toggleSelect}" update="#{empty embedded and empty minimal ? 'actions' : ''}" />
+		<p:ajax event="rowSelect" process="@this" listener="#{module.onRowSelect}" update="#{empty embedded and empty minimal ? 'actions' : ''}" />
+		<p:ajax event="rowUnselect" process="@this" listener="#{module.onRowUnselect}" update="#{empty embedded and empty minimal ? 'actions' : ''}" />
+		<p:ajax event="rowSelectCheckbox" process="@this" update="#{empty embedded and empty minimal ? 'actions' : ''}" />
+		<p:ajax event="rowUnselectCheckbox" process="@this" update="#{empty embedded and empty minimal ? 'actions' : ''}" />
+		<p:ajax event="rowReorder" listener="#{module.onRowReorder}" process="@this" update="@this" />
+
+
+		<f:facet name="header">
+
+			<div class="flex justify-content-between align-items-center cockpit">
+				<h:panelGroup class="subheader" rendered="#{not empty embedded}">
+					<h:panelGroup layout="block" styleClass="panel filterPanel" style="display:grid;column-gap:var(--grid-gap);grid-template-columns:repeat(1,max-content max-content);align-items:center;margin-right:5px;">
+						<p:selectOneMenu value="#{filterGroup.value}" hideNoSelectionOption="true" style="width:100px;" styleClass="name" rendered="#{not empty filterGroup}">
+							<p:ajax process="@this" update="@this" oncomplete="PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+							<f:selectItems value="#{filterGroup.selector.selectionRoot}" />
+						</p:selectOneMenu>
+						<h:outputText styleClass="headline" value="#{embedded}" />
+					</h:panelGroup>
+				</h:panelGroup>
+				<h:panelGroup style="display:grid;grid-template-columns:repeat(4,min-content);grid-gap:2px;">
+					<h:panelGroup styleClass="ui-input-icon-right" rendered="#{not nosearch}">
+						<i class="pi pi-search-minus" onclick="PF('#{module.config.name}GlobalFilter').jq.val('');PF('#{module.config.name}GlobalFilter').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+						<p:inputText id="globalFilter" value="#{module.searchValue}" widgetVar="#{module.config.name}GlobalFilter" style="width:200px" placeholder="Search #{labels}...">
+							<p:ajax event="keyup" process="@this" oncomplete="PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+							<p:focus for="globalFilter" rendered="#{empty nofocus}" />
+						</p:inputText>
+					</h:panelGroup>
+					<ui:insert name="specificPanel" />
+				</h:panelGroup>
+				<h:panelGroup layout="block" id="right" styleClass="panel filterPanel" rendered="#{empty embedded and empty minimal}" style="display:grid;column-gap:var(--grid-gap);row-gap:var(--grid-gap-filter);grid-template-columns:repeat(#{empty filterGroupsPerRow ? module.availableFilterGroups.size() : filterGroupsPerRow},max-content max-content);align-items:center;margin-right:5px;">
+					<ui:include src="/resources/templates/common/moduleList/filterGroups.xhtml" />
+				</h:panelGroup>
+
+				<h:panelGroup id="actionPanel" class="panel actionPanel" rendered="#{empty embedded and empty minimal}" style="display:grid;grid-template-columns:repeat(5,min-content);grid-gap:2px;">
+
+					<!-- the page's help, first of the buttons, where the page names a topic (ui:param helpTopic) -->
+					<ui:fragment rendered="#{not empty helpTopic}">
+						<colibri:helpLink topic="#{helpTopic}" styleClass="commandLink icon-x" />
+					</ui:fragment>
+					<p:commandButton id="toggler" type="button" icon="pi pi-align-justify" rendered="#{module.displayDescriptors.size() gt 1}" />
+					<ui:fragment rendered="#{module.displayDescriptors.size() gt 1}">
+						<ui:include src="/resources/templates/common/moduleList/columnToggler.xhtml">
+							<ui:param name="ctModule" value="#{module}" />
+							<ui:param name="ctColumns" value="#{module.displayDescriptors}" />
+							<ui:param name="ctTableName" value="#{module.config.name}" />
+						</ui:include>
+					</ui:fragment>
+					<p:menuButton id="actions" icon="pi pi-cog" buttonStyle="height:100%">
+						<p:menuitem value="clear: #{module.moduleSelection.size()} selected" action="#{module.moduleSelectionCommand('clear')}" icon="pi pi-circle-off" oncomplete="PrimeFaces.debounce(() => PF('#{module.config.name}').unselectAllRows())" process="@this" update="@parent" />
+						<p:divider />
+						<p:menuitem value="activate" action="#{module.moduleSelectionCommand('activate')}" icon="pi pi-plus-circle" rendered="#{module.allowActivate()}" process="@this" update="@parent" oncomplete="PF('#{module.config.name}').unselectAllRows();PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+						<p:menuitem value="deactivate" action="#{module.moduleSelectionCommand('deactivate')}" icon="pi pi-minus-circle" rendered="#{module.allowDeactivate()}" process="@this" update="@parent" oncomplete="PF('#{module.config.name}').unselectAllRows();PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+						<p:menuitem value="delete" action="#{module.moduleSelectionCommand('delete')}" icon="pi pi-trash" rendered="#{module.allowDelete()}" process="@this" update="@parent" oncomplete="PF('#{module.config.name}').unselectAllRows();PrimeFaces.debounce(() => PF('#{module.config.name}').filter())" />
+						<p:divider />
+						<p:menuitem value="export entites" action="#{module.moduleSelectionCommand('export')}" ajax="false" icon="pi pi-cloud-download" rendered="#{module.isExportable()}" />
+						<p:menuitem value="export xslx" action="#{module.moduleSelectionCommand('excel')}" ajax="false" icon="pi pi-cloud-download" rendered="#{not empty module.moduleSelection}" />
+						<p:menuitem value="import entities" icon="pi pi-cloud-upload" ajax="false" rendered="#{module.isImportable() and security.hasManagePermission()}" onclick="PF('#{module.config.name}fileUpload').show();" />
+						<p:menuitem value="#{special}" action="#{module.moduleSelectionCommand('special')}" ajax="false" icon="pi pi-cog" rendered="#{not empty special}" />
+					</p:menuButton>
+					<p:fileUpload widgetVar="#{module.config.name}fileUpload" listener="#{module.importTransferable}" mode="advanced" title="import #{name} [zip]" label="+ import [zip]" dragDropSupport="false" auto="true" multiple="false" style="display:none;" update="#{updates}" accept=".gz,.zip" process="@this" valueChangeListener="#{module.setDirty()}" skinSimple="true" oncomplete="PrimeFaces.debounce(() => PF('#{module.config.name}').filter())">
+					</p:fileUpload>
+				</h:panelGroup>
+
+			</div>
+		</f:facet>
+
+		<p:column selectionBox="true" styleClass="fixed-size-col" style="width:16px;text-align:center" rendered="#{not empty embedded and not readOnly}">
+			<f:facet name="header">
+				<h:outputText title="Selection" value="Selection" style="display: none;" />
+				<!--  we need a name for column toggler -->
+			</f:facet>
+		</p:column>
+
+		<p:column styleClass="fixed-size-col" style="width:24px;text-align:center" rendered="#{not empty icon}">
+			<f:facet name="header">
+				<h:outputText title="Selection" value="Selection" style="display: none;" />
+			</f:facet>
+			<h:outputText styleClass="material-icons-outlined" value="#{icon}" style="font-size:18px" />
+		</p:column>
+
+		<p:column id="favorit" styleClass="fixed-size-col" style="text-align:center;width:20px;" rendered="#{module.hasFavoriteFeature()}">
+			<f:facet name="header">
+				<h:outputText title="Favorite" value="Favorite" style="display: none;" />
+				<!--  we need a name for column toggler -->
+			</f:facet>
+
+			<h:panelGroup id="favor" style="color:inherit;">
+				<p:commandLink styleClass="commandLink icon-x" style="" title="add to favorits [#{listItem.id}]" action="#{module.addToFavorits(listItem.id)}" process="@this" update="@parent" rendered="#{not module.isFavorit(listItem.id)}">
+					<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+				</p:commandLink>
+				<p:commandLink styleClass="commandLink icon-x favorite" style="" title="remove from favorits [#{listItem.id}]" action="#{module.removeFromFavorits(listItem.id)}" process="@this" update="@parent" rendered="#{module.isFavorit(listItem.id)}">
+					<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+				</p:commandLink>
+			</h:panelGroup>
+		</p:column>
+
+		<p:columns id="leftColumns" var="col" value="#{module.myDisplay.leftDescriptors}" styleClass="columns-left #{not col.visible ? 'col-hidden' : ''}" style="#{col.getStyle()}" sortBy="#{col.sort}" field="#{col.name}" filterable="false" sortable="#{module.isSortable(col.name)}">
+
+			<ui:include src="/resources/templates/common/moduleList/tableItem.xhtml">
+				<ui:param name="col" value="#{col}" />
+				<ui:param name="result" value="#{listItem}" />
+				<ui:param name="target" value="#{target}" />
+			</ui:include>
+
+		</p:columns>
+
+		<p:columns id="centerColumns" var="col" value="#{module.myDisplay.centerDescriptors}" styleClass="columns-right #{not col.visible ? 'col-hidden' : ''}" style="#{col.getStyle()}" sortBy="#{col.sort}" field="#{col.name}" filterable="false" sortable="#{module.isSortable(col.name)}">
+			<ui:include src="/resources/templates/common/moduleList/tableItem.xhtml">
+				<ui:param name="col" value="#{col}" />
+				<ui:param name="result" value="#{listItem}" />
+				<ui:param name="target" value="#{target}" />
+			</ui:include>
+		</p:columns>
+
+		<p:columns id="rightColumns" var="col" value="#{module.myDisplay.rightDescriptors}" styleClass="columns-right #{not col.visible ? 'col-hidden' : ''}" style="#{col.getStyle()}" sortBy="#{col.sort}" field="#{col.name}" filterable="false" sortable="#{module.isSortable(col.name)}">
+			<ui:include src="/resources/templates/common/moduleList/tableItem.xhtml">
+				<ui:param name="col" value="#{col}" />
+				<ui:param name="result" value="#{listItem}" />
+				<ui:param name="target" value="#{target}" />
+			</ui:include>
+		</p:columns>
+
+		<p:column selectionBox="true" styleClass="fixed-size-col" style="width:24px;text-align:center" rendered="#{empty embedded and empty minimal and not readOnly}">
+			<f:facet name="header">
+				<h:outputText title="Selection" value="Selection" style="display: none;" />
+				<!--  we need a name for column toggler -->
+			</f:facet>
+		</p:column>
+
+
+
+	</p:dataTable>
+
+</ui:composition>

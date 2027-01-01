@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified"
+	xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	xmlns:l="http://schemas.proclos.com/etlcore">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="job" type="c:jobtype" />
+
+	<simpleType name="directiontype">
+		<restriction base="string">
+			<enumeration value="LocalToRemote" />
+			<enumeration value="RemoteToLocal" />
+		</restriction>
+	</simpleType>
+
+	<simpleType name="schedulestype">
+		<restriction base="string">
+			<enumeration value="guarded" />
+			<enumeration value="file" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="projectstype">
+		<sequence>
+			<element name="project" type="string" minOccurs="1" maxOccurs="unbounded">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="projectdatatype">
+		<sequence>
+			<element name="connection" type="string" minOccurs="1" maxOccurs="unbounded">
+			</element>
+		</sequence>
+		<attribute name="name" type="string" use="required" />
+	</complexType>
+
+	<complexType name="olapdatatype">
+		<sequence>
+			<element name="database" type="string" minOccurs="1" maxOccurs="unbounded">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="userstype">
+		<sequence>
+			<element name="group" type="string" minOccurs="1" maxOccurs="unbounded">
+			</element>
+		</sequence>
+	</complexType>
+
+	<complexType name="portaltype">
+		<sequence>
+			<element name="name" type="string" minOccurs="0" maxOccurs="unbounded">
+			</element>
+		</sequence>
+	</complexType>
+
+
+	<complexType name="synctype">
+		<all>
+			<element name="projects" type="c:projectstype" minOccurs="0" maxOccurs="1" />
+			<element name="olapdata" type="c:olapdatatype" minOccurs="0" maxOccurs="1" />
+			<element name="users" type="c:userstype" minOccurs="0" maxOccurs="1" />
+			<element name="portal" type="c:portaltype" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="direction" type="c:directiontype" default="LocalToRemote" />
+		<attribute name="schedules" type="c:schedulestype" default="guarded" />
+	</complexType>
+
+	<complexType name="jobtype">
+		<all>
+			<element name="host" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="port" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="user" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="password" type="c:password" minOccurs="1" maxOccurs="1" />
+			<element name="clientId" type="string" minOccurs="1" maxOccurs="1" default="" />
+			<element name="clientSecret" type="c:password" minOccurs="1" maxOccurs="1" default="" />
+			<element name="oidcRealm" type="string" minOccurs="1" maxOccurs="1" default="" />
+			<element name="sync" type="c:synctype" minOccurs="1" maxOccurs="1" />
+			<element name="failStatus" type="c:failstatustype" minOccurs="0" maxOccurs="1" />
+			<element name="ssl" type="c:serversslmode" minOccurs="0" maxOccurs="1" />
+			<element name="logLevel" type="c:loglevel" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" default="default" />
+		<attribute name="type" type="string" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+		<anyAttribute processContents="lax" />
+	</complexType>
+
+</schema>

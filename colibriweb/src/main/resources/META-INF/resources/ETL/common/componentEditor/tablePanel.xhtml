@@ -1,0 +1,40 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<h:panelGroup style="display:contents;">
+		<p:selectOneMenu value="#{item.selection}" required="#{proxy.field.required}" filter="true" placeholder="none" filterMatchMode="contains" var="i" style="--outer-padding:0;width:100%;box-sizing:border-box;min-width:250px;position:relative;display:grid;align-items:center;" editable="false">
+			<p:ajax process="@this" update="#{builder.getFullUpdate()} #{uiUpdates} " />
+			<f:selectItems value="#{item.selectionRoot}" var="selectitem" itemLabel="#{selectitem.name}" itemValue="#{selectitem}" />
+			<o:selectItemsIndexConverter />
+			<p:column>
+				<f:facet name="header">
+					<h:outputText value="#{label}" />
+				</f:facet>
+				<span class="ellipsis">
+					<h:outputText styleClass="ellipsis" value="#{i.name}" />
+				</span>
+			</p:column>
+
+			<p:column>
+				<f:facet name="header">
+					<h:outputText value="Comp." />
+				</f:facet>
+				<span class="ellipsis">
+					<h:outputText styleClass="ellipsis" value="#{i.componentTypeName}" />
+				</span>
+			</p:column>
+
+			<p:column>
+				<f:facet name="header">
+					<h:outputText value="Type" />
+				</f:facet>
+				<span class="ellipsis">
+					<h:outputText styleClass="ellipsis" value="#{i.type}" />
+				</span>
+			</p:column>
+
+		</p:selectOneMenu>
+
+
+	</h:panelGroup>
+
+</ui:composition>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<components xmlns="http://schemas.proclos.com/component"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://schemas.proclos.com/component component.xsd">
+
+	<projects>
+	</projects>
+
+	<connections>
+		<component name="ColibriDrill"
+			class="com.proclos.etlcomponents.connection.DrillthroughConnection" />
+		<component name="ColibriModel"
+			class="com.proclos.etlcomponents.connection.ColibriConnection" />
+		<!-- inactive: not offered for new connections, stored ones keep working; needs php on the server. Remove the status to offer it again -->
+		<component name="SAPED" status="inactive" class="com.proclos.etlcomponents.connection.PHPObjectConnection" />
+	</connections>
+
+	<extracts>
+		<component name="CubeView" class="com.proclos.etlcomponents.extract.CubeViewExtract" />
+		<!-- add ColibriModel to existing Relational -->
+		<component name="Relational"
+			class="com.proclos.etl.components.extract.SQLExtract">
+			<parameter name="fetch">buffered</parameter>
+			<parameter name="bulkSize">10000</parameter>
+		</component>
+	</extracts>
+
+	<functions>
+	</functions>
+
+	<transforms>
+	</transforms>
+
+	<loads>
+		<component name="Jasper" class="com.proclos.etlcomponents.load.JasperLoad" />
+	</loads>
+
+	<jobs>
+		<component name="RemoteJob" class="com.proclos.etlcomponents.job.RemoteJob" />
+		<component name="SyncJob" class="com.proclos.etlcomponents.job.SyncJob" />
+	</jobs>
+
+	<scriptapis>
+		<component name="DrillthroughAPI"
+			class="com.proclos.etlcomponents.scriptapi.DrillthroughAPI">
+			<parameter name="extensionPoint">DRILL</parameter>
+		</component>
+		<component name="ProjectAPI"
+			class="com.proclos.etlcomponents.scriptapi.ProjectAPI">
+			<parameter name="extensionPoint">PROJECT</parameter>
+		</component>
+	</scriptapis>
+
+	<prototypes>
+	</prototypes>
+
+</components>

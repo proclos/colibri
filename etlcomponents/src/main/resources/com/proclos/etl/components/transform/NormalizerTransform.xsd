@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.proclos.com/etlcore"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="transform" type="c:transformtype" />
+
+	<complexType name="inputref">
+		<attribute name="nameref" type="string">
+		</attribute>
+		<attribute name="constant" type="string" />
+	</complexType>
+
+	<complexType name="sourceref">
+		<sequence>
+			<any minOccurs="0" maxOccurs="unbounded" processContents="lax" />
+		</sequence>
+		<attribute name="nameref" type="string" use="required">
+		</attribute>
+		<attribute name="format" type="c:viewformat" />
+	</complexType>
+
+	<complexType name="sourcerefs">
+		<sequence>
+			<element name="source" type="c:sourceref" minOccurs="1" maxOccurs="1" />
+		</sequence>
+	</complexType>
+
+	<simpleType name="datatype">
+		<restriction base="string">
+			<enumeration value="text" />
+			<enumeration value="numeric" />
+		</restriction>
+	</simpleType>
+
+	<simpleType name="ordertype">
+		<restriction base="string">
+			<enumeration value="NONE" />
+			<enumeration value="ASC" />
+			<enumeration value="DESC" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="coordinatetype">
+		<sequence>
+			<element name="input" type="c:inputref" minOccurs="1" maxOccurs="1" />
+		</sequence>
+		<attribute name="name" type="string" />
+		<attribute name="order" type="c:ordertype" />
+	</complexType>
+
+	<complexType name="measuretype">
+		<sequence>
+			<element name="input" type="c:inputref" minOccurs="1" maxOccurs="1" />
+		</sequence>
+		<attribute name="name" type="string">
+		</attribute>
+		<attribute name="aggregate" type="c:aggregatemode" />
+		<attribute name="type" type="c:datatype" default="numeric" />
+		<attribute name="delimiter" type="string" />
+	</complexType>
+
+	<complexType name="coordinatestype">
+		<sequence>
+			<element name="coordinate" type="c:coordinatetype" minOccurs="0" maxOccurs="unbounded">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+		</sequence>
+		<attribute name="include" type="string" />
+		<attribute name="exclude" type="string" />
+	</complexType>
+
+	<complexType name="measurestype">
+		<sequence>
+			<element name="measure" type="c:measuretype" minOccurs="0" maxOccurs="unbounded">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+		</sequence>
+		<attribute name="normalize" type="string" use="required" />
+		<attribute name="valuename" type="string" default="Value" />
+		<attribute name="include" type="string" />
+		<attribute name="exclude" type="string" />
+		<attribute name="aggregate" type="c:aggregatemode" />
+	</complexType>
+
+	<complexType name="targettype">
+		<all>
+			<element name="coordinates" type="c:coordinatestype" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+			<element name="measures" type="c:measurestype" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+		</all>
+	</complexType>
+
+	<simpleType name="cacheType">
+		<restriction base="string">
+			<enumeration value="none" />
+			<enumeration value="memory" />
+			<enumeration value="disk" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="transformtype">
+		<all>
+			<element name="sources" type="c:sourcerefs" minOccurs="1" maxOccurs="1" />
+			<element name="functions" type="c:transformerstype" minOccurs="0" maxOccurs="1">
+				<unique name="transformernames">
+					<selector xpath=".//c:function" />
+					<field xpath="@name" />
+				</unique>
+			</element>
+			<element name="filter" type="c:filter" minOccurs="0" maxOccurs="1" />
+			<element name="target" type="c:targettype" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>expanded</appinfo>
+				</annotation>
+			</element>
+			<element name="ignoreEmpty" type="boolean" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="cache" type="c:cacheType" minOccurs="0"
+				maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+
+</schema>

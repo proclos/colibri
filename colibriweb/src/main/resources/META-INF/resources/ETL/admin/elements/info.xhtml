@@ -1,0 +1,182 @@
+<!DOCTYPE composition
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- ETL > Admin > System: the state of the server (SystemStatus, read when the page opens and on Refresh), the admin
+     actions, settings, links and the active users. Styles in css/default/admin.css. -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core"
+	xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<div class="panel adminPanel #{pageName} #{scopeClass}">
+		<ui:insert name="menu" />
+		<p:divider align="center" styleClass="topDivider">
+			<span class="ui-tag">System Info</span>
+		</p:divider>
+		<h:form id="infoEditor" styleClass="systemPage">
+			<ui:param name="st" value="#{etlAdminEditor.status}" />
+
+			<div class="systemPage__head">
+				<p:commandButton value="Refresh" icon="pi pi-refresh" action="#{etlAdminEditor.refreshStatus()}" process="@this" update="@form" styleClass="ui-button-outlined" />
+				<h:outputText styleClass="systemPage__time" value="#{st.readAt()}">
+					<f:convertDateTime type="both" pattern="'as of' dd.MM.yyyy HH:mm:ss" />
+				</h:outputText>
+			</div>
+
+			<!-- overview -->
+			<div class="systemCards">
+				<section class="systemCard">
+					<h3 class="systemCard__title"><span class="material-symbols-outlined">dns</span>Server</h3>
+					<dl class="systemCard__list">
+						<ui:fragment rendered="#{not empty st.version}">
+							<dt>Version</dt>
+							<dd>#{st.version}</dd>
+						</ui:fragment>
+						<dt>Build</dt>
+						<dd>#{empty st.build ? '–' : st.build}<ui:fragment rendered="#{not empty st.buildTime}"><span class="systemCard__hint"> #{st.buildTime}</span></ui:fragment></dd>
+						<dt>Started</dt>
+						<dd><h:outputText value="#{st.startedDate()}"><f:convertDateTime type="both" pattern="dd.MM.yyyy HH:mm" /></h:outputText><span class="systemCard__hint"> (#{st.uptimeText()})</span></dd>
+						<dt>Java</dt>
+						<dd>#{st.javaVersion}</dd>
+						<dt>CPUs</dt>
+						<dd>#{st.processors}</dd>
+					</dl>
+				</section>
+
+				<section class="systemCard">
+					<h3 class="systemCard__title"><span class="material-symbols-outlined">memory</span>Memory</h3>
+					<dl class="systemCard__list">
+						<dt>Java heap</dt>
+						<dd>#{st.bytes(st.heapUsed)} of #{st.bytes(st.heapMax)}<ui:fragment rendered="#{not empty st.heapPercent()}"><span class="systemCard__hint"> (#{st.heapPercent()} %)</span></ui:fragment></dd>
+						<ui:fragment rendered="#{not empty st.heapPercent()}">
+							<dd class="systemCard__bar"><span style="width:#{st.heapPercent()}%" class="#{st.heapPercent() ge 85 ? 'high' : ''}"></span></dd>
+						</ui:fragment>
+						<dt title="resident memory of the whole process: Java and the embedded OLAP engine">Process</dt>
+						<dd title="resident memory of the whole process: Java and the embedded OLAP engine">#{st.bytes(st.processRss)}</dd>
+						<dt>Threads</dt>
+						<dd>#{empty st.threads ? '–' : st.threads}</dd>
+						<dt>CPU load</dt>
+						<dd>#{empty st.cpuPercent() ? '–' : st.cpuPercent() += ' %'}</dd>
+					</dl>
+				</section>
+
+				<section class="systemCard">
+					<h3 class="systemCard__title"><span class="material-symbols-outlined">account_tree</span>ETL</h3>
+					<dl class="systemCard__list">
+						<dt>Running</dt>
+						<dd>#{st.runningExecutions} executions</dd>
+						<dt>Queued</dt>
+						<dd>#{st.queuedExecutions} executions</dd>
+						<dt>Worker threads</dt>
+						<dd>#{empty st.cpuPoolSize ? '–' : st.cpuPoolActive += ' busy of ' += st.cpuPoolSize}</dd>
+					</dl>
+				</section>
+
+				<section class="systemCard">
+					<h3 class="systemCard__title"><span class="material-symbols-outlined">deployed_code</span>OLAP</h3>
+					<dl class="systemCard__list">
+						<dt>Connector</dt>
+						<dd>#{empty st.olapConnector ? 'not connected' : st.olapConnector}</dd>
+						<dt>Databases</dt>
+						<dd>#{empty st.olapDatabases ? '–' : st.olapLoaded += ' loaded of ' += st.olapDatabases}</dd>
+						<ui:fragment rendered="#{not empty st.olapLicence}">
+							<dt>Subscription</dt>
+							<dd>#{st.olapLicence['licence.state']}#{empty st.olapLicence['licence.holder'] ? '' : ' – ' += st.olapLicence['licence.holder']}#{empty st.olapLicence['licence.subscriptionEnd'] ? '' : ', until ' += st.olapLicence['licence.subscriptionEnd']}</dd>
+							<ui:fragment rendered="#{not empty st.olapLicence['licence.leaseEnd']}">
+								<dt>Lease until</dt>
+								<dd>#{st.olapLicence['licence.leaseEnd']}</dd>
+							</ui:fragment>
+							<ui:fragment rendered="#{not empty st.olapLicence['licence.message']}">
+								<dt>Note</dt>
+								<dd>#{st.olapLicence['licence.message']}</dd>
+							</ui:fragment>
+						</ui:fragment>
+						<ui:repeat value="#{st.olapDriversRejected}" var="r">
+							<dt>Driver not loaded</dt>
+							<dd>#{r}</dd>
+						</ui:repeat>
+					</dl>
+					<p:commandLink styleClass="systemCard__link" action="#{etlAdminEditor.setActiveArea('Olap')}" process="@this" update=":contentForm">
+						<span class="material-symbols-outlined">arrow_forward</span>OLAP explorer
+					</p:commandLink>
+				</section>
+			</div>
+
+			<!-- actions -->
+			<h3 class="systemSection">Actions</h3>
+			<div class="systemActions">
+				<p:commandButton value="Stop all ETL jobs" icon="pi pi-stop-circle" action="#{etlAdminEditor.killAllJobs()}" process="@this" update="@form" disabled="#{not security.hasAdminPermission()}">
+					<p:confirm type="popup" message="Stop every running and queued ETL execution, of all users?" />
+				</p:commandButton>
+				<span class="systemActions__text">Stops every running and queued execution, scheduled ones and those of other users too.</span>
+
+				<p:commandButton value="Reboot ETL" icon="pi pi-replay" action="#{etlAdminEditor.rebootETLExecutor()}" process="@this" update="@form" disabled="#{not security.hasAdminPermission()}">
+					<p:confirm type="popup" message="Restart the ETL executor? Running executions are stopped." />
+				</p:commandButton>
+				<span class="systemActions__text">Restarts the ETL executor; running executions are stopped.</span>
+
+				<p:commandButton value="Reboot OLAP" icon="pi pi-power-off" action="#{etlAdminEditor.restartOlap()}" process="@this" update="@form" disabled="#{not security.hasAdminPermission()}">
+					<p:confirm type="popup" message="Restart OLAP? The databases are saved and unloaded, then loaded again." />
+				</p:commandButton>
+				<span class="systemActions__text">Embedded fluxolap: saves and unloads every database, then starts the preload. Palo: restarts the server.</span>
+			</div>
+
+			<!-- settings -->
+			<h3 class="systemSection">Settings</h3>
+			<div class="systemSettings">
+				<label class="label" for="globallevelInput">Global log level</label>
+				<h:selectOneMenu id="globallevelInput" styleClass="inputfield" value="#{logManager.globalLogLevel}">
+					<f:selectItem itemValue="DEBUG" itemLabel="DEBUG" />
+					<f:selectItem itemValue="INFO" itemLabel="INFO" />
+					<f:selectItem itemValue="WARN" itemLabel="WARN" />
+					<f:selectItem itemValue="ERROR" itemLabel="ERROR" />
+					<p:ajax event="change" listener="#{logManager.applyGlobalLogLevel}" process="@this" update="@this" />
+				</h:selectOneMenu>
+
+				<span class="label">Mail notification</span>
+				<p:commandLink type="submit" action="#{taskController.setMailEnabled(not taskController.mailEnabled)}" process="@this" update="@this" styleClass="commandLink icon-x systemSettings__toggle">
+					<span class="material-symbols-outlined">#{taskController.mailEnabled ? 'check_box' : 'check_box_outline_blank'}</span>
+					<span>#{taskController.mailEnabled ? 'on' : 'off'}</span>
+				</p:commandLink>
+			</div>
+
+			<!-- links -->
+			<h3 class="systemSection">Links</h3>
+			<div class="systemLinks">
+				<p:link href="/q/metrics/json" target="_blank" styleClass="systemLinks__link">
+					<span class="material-symbols-outlined">health_metrics</span>Metrics (JSON)
+				</p:link>
+				<p:link href="/docs/architecture/index.html" target="_blank" styleClass="systemLinks__link">
+					<span class="material-symbols-outlined">schema</span>Architecture docs
+				</p:link>
+			</div>
+
+			<!-- active users -->
+			<h3 class="systemSection">Active users</h3>
+			<p:dataTable id="activeUsers" value="#{etlAdminEditor.activeUsers}" var="u" rowKey="#{u.name}" styleClass="systemUsers" widgetVar="activeUsers" emptyMessage="No active users.">
+				<f:facet name="header">
+					<p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('activeUsers').filter())" placeholder="Filter users..." />
+				</f:facet>
+				<p:column style="width:2rem;">
+					<p:rowToggler />
+				</p:column>
+				<p:column headerText="User" field="name" sortBy="#{u.name}" filterBy="#{u.name}" filterMatchMode="contains" filterStyle="display:none" styleClass="gma-align-left">
+					<h:outputText value="#{u.name}" />
+				</p:column>
+				<p:column headerText="Sessions" sortBy="#{u.sessions}" styleClass="gma-align-right" style="width:120px;">
+					<h:outputText value="#{u.sessions}" />
+				</p:column>
+				<p:column headerText="Latest login" sortBy="#{u.latestLogin}" styleClass="gma-align-right" style="width:180px;">
+					<h:outputText value="#{u.latestLogin}">
+						<f:convertDateTime type="both" pattern="dd.MM.yyyy HH:mm" />
+					</h:outputText>
+				</p:column>
+				<p:rowExpansion>
+					<ul class="systemUsers__sessions">
+						<ui:repeat value="#{u.sessionIds}" var="sid">
+							<li>#{sid}</li>
+						</ui:repeat>
+					</ul>
+				</p:rowExpansion>
+			</p:dataTable>
+
+		</h:form>
+	</div>
+</ui:composition>

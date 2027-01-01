@@ -1,0 +1,207 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<h:form id="settingsEditor">
+		<p:panel closable="false" visible="#{editor.settingsEditor.expanded}" widgetVar="#{editor.settingsEditor.clientWidgetVar}" styleClass="centralEditor settingsPanel" closeSpeed="0" style="width:660px;">
+
+
+			<f:facet name="header">
+				<p:importConstants type="com.proclos.colibriweb.entity.olap.RowSumMode" var="RowSumModes" />
+				<h:panelGroup id="actions" layout="block" styleClass="actionBar">
+
+					<div class="panel buttonPanel" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;">
+						<ui:fragment rendered="#{not empty editor.persistedEntity.name and security.hasManagePermission()}">
+							<span class="gma-icon material-symbols-outlined" title="Clone View" onclick="PF('cloneViewPanel').show(this);return false;">copy_all</span>
+						</ui:fragment>
+						<h:outputText value="View" styleClass="ui-panel-header" />
+					</div>
+
+					<div />
+
+					<div>
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.settingsEditor.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">close</span>
+						</p:commandLink>
+
+						<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{editor.applyChanges()}" action="#{editor.settingsEditor.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">done</span>
+						</p:commandLink>
+						<colibri:helpLink topic="view-settings" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+					</div>
+				</h:panelGroup>
+
+			</f:facet>
+
+			<div style="max-height:calc(100vh - 180px);overflow-y:auto;width:100%;box-sizing:border-box;padding:0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(1,max-content) fit-content(100%) fit-content(100%);grid-template-areas:'settings' 'presets' 'access';">
+
+				<h:panelGroup id="config" styleClass="inlinePanel" style="grid-area:settings;display:grid;">
+
+					<div class="editorHead">
+
+						<div class="labelGrid">
+
+							<span class="label">Name</span>
+							<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+								<p:inputText value="#{entity.name}" validator="#{editor.validateName}" styleClass="gma-input input" style="width:100%" required="true">
+									<f:validateLength minimum="2" />
+									<p:ajax global="false" process="@this" update="@this @next :settingsPanel:save" event="change" />
+								</p:inputText>
+							</ui:decorate>
+
+							<span class="label">Project</span>
+							<p:inputText value="#{entity.project.name}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Connection</span>
+							<p:inputText value="#{entity.connection.name}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Database</span>
+							<p:inputText value="#{editor.getOlapDatabaseName()}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Cube</span>
+							<p:inputText value="#{entity.type}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+						</div>
+
+						<div class="labelGrid">
+							<div style="grid-area:1/1/1/-1;">
+								<p:inputTextarea value="#{entity.description}" rows="5" styleClass="gma-input input" style="width:100%;min-height:95px;max-height: 95px;resize: none;" required="false">
+									<p:ajax global="false" process="@this" event="change" placeholder="Description..." />
+								</p:inputTextarea>
+							</div>
+
+							<span class="label">Tags</span>
+							<ui:include src="/resources/templates/common/tags/tagsInput.xhtml">
+								<ui:param name="tags" value="#{editor.tagSelection}" />
+								<ui:param name="editable" value="#{security.hasManagePermission()}" />
+							</ui:include>
+
+							<span class="label">Id</span>
+							<p:inputText value="#{entity.id}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+						</div>
+
+					</div>
+
+				</h:panelGroup>
+
+
+				<h:panelGroup id="presets" styleClass="inlinePanel" style="grid-area:presets;display:grid;">
+					<p:divider align="center">
+						<span class="ui-tag">Presets</span>
+					</p:divider>
+					<p:importConstants type="com.proclos.colibriweb.entity.olap.ZeroSupMode" var="ZeroModes" />
+					<p:importConstants type="com.proclos.colibriweb.entity.olap.RowSumMode" var="RowSumModes" />
+
+					<div class="editorHead">
+						<div class="labelGrid">
+
+							<span class="label">Default Number-Format</span>
+							<p:selectOneMenu value="#{entity.viewFormat}">
+								<p:ajax process="@this" update="@this" />
+								<f:selectItems value="#{editor.defaultFormatSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.getLabel(entity.language)}" />
+								<o:selectItemsIndexConverter />
+							</p:selectOneMenu>
+
+							<span class="label">Default Language</span>
+							<p:selectOneMenu value="#{entity.language}">
+								<p:ajax process="@this" update="presets" />
+								<f:selectItems value="#{editor.defaultLanguageSelector.selectionRoot}" var="item" itemValue="#{item.name}" itemLabel="#{item.label}" />
+							</p:selectOneMenu>
+
+							<span class="label">Select your xlsx-template</span>
+							<p:selectOneMenu value="#{editor.exportTemplateSelector.selection}">
+								<p:ajax process="@this" update="@this" />
+								<f:selectItem itemValue="#{null}" itemLabel="no template" />
+								<f:selectItems value="#{editor.exportTemplateSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.name}" />
+								<o:selectItemsIndexConverter />
+							</p:selectOneMenu>
+						</div>
+						<div class="labelGrid">
+
+							<span class=" label">Suppression of zero rows and/or columns </span>
+							<h:panelGroup id="zeroSup" style="display:grid;grid-gap:5px;grid-template-columns: max-content max-content;align-items:center;">
+								<p:selectOneMenu value="#{entity.zeroSupMode}" var="item" style="width:100px;">
+									<f:selectItems value="#{[ZeroModes.NONE,ZeroModes.ROWS,ZeroModes.COLUMNS,ZeroModes.BOTH]}" var="item" itemValue="#{item}" />
+									<o:genericEnumConverter />
+									<p:column>
+										<h:outputText styleClass="material-icons-outlined" value="#{item.getIcon()}" style="" />
+									</p:column>
+									<p:column>
+										<h:outputText value="#{item.name().toLowerCase()}" style="" />
+									</p:column>
+									<p:ajax update="@parent:@parent:icon" />
+								</p:selectOneMenu>
+								<h:panelGroup id="icon">
+									<h:outputText styleClass="material-icons-outlined" value="#{entity.zeroSupMode.getIcon()}" style="font-size:20px;" />
+								</h:panelGroup>
+							</h:panelGroup>
+
+							<span class="label">Maximal number of rows to show</span>
+							<p:spinner value="#{entity.maxRows}" min="0" max="10000" style="width:100px">
+								<p:ajax event="change" process="@this" />
+							</p:spinner>
+
+							<span class="label">Row sum position</span>
+							<h:panelGroup id="rowSum" style="display:grid;grid-gap:5px;grid-template-columns: max-content max-content;align-items:center;">
+								<p:selectOneMenu value="#{entity.appendRowSum}" var="item" style="width:100px;">
+									<f:selectItems value="#{[RowSumModes.NONE,RowSumModes.TOP,RowSumModes.BOTTOM]}" var="item" itemValue="#{item}" />
+									<o:genericEnumConverter />
+									<p:column>
+										<h:outputText styleClass="material-icons-outlined" value="#{item.icon}" style="" />
+									</p:column>
+									<p:column>
+										<h:outputText value="#{item.name().toLowerCase()}" style="" />
+									</p:column>
+									<p:ajax update="@parent:@parent:sumicon" />
+								</p:selectOneMenu>
+								<h:panelGroup id="sumicon">
+									<h:outputText styleClass="material-icons-outlined" value="#{entity.appendRowSum.icon}" style="font-size:20px;" />
+								</h:panelGroup>
+							</h:panelGroup>
+						</div>
+					</div>
+				</h:panelGroup>
+				<ui:fragment rendered="#{not editor.viewDetail.embedded}">
+					<p:divider align="center" style="margin-top:20px">
+						<span class="ui-tag">Access</span>
+					</p:divider>
+					<div style="height:calc(100vh - 590px);overflow:hidden;">
+						<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+							<ui:param name="module" value="#{editor.groupList}" />
+							<ui:param name="label" value="Access" />
+							<ui:param name="labels" value="Access" />
+							<ui:param name="embedded" value="Access" />
+							<ui:param name="readOnly" value="#{not security.hasPermission(editor.entity.project,'manage')}" />
+							<ui:define name="link">
+								<h:outputText value="#{col.eval(result)}" />
+							</ui:define>
+							<ui:param name="filterGroup" value="#{editor.groupList.config.getFilterGroup('Display')}" />
+							<ui:param name="style" value="overflow-x:hidden;" />
+							<ui:define name="specificPanel" />
+						</ui:decorate>
+					</div>
+				</ui:fragment>
+
+			</div>
+		</p:panel>
+	</h:form>
+	<h:form id="cloneViewForm" class="settingsPanel">
+		<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="cloneViewPanel" styleClass="fieldset" appendToBody="true">
+			<h:panelGroup id="newName" styleClass="labeledForm">
+				<span class="label">Clone as:</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:inputText styleClass="gma-input input" value="#{editor.cloneName}" required="true" style="" placeholder="enter new name.." validator="#{editor.validateClone}">
+						<p:clientValidator event="keyup" />
+					</p:inputText>
+				</ui:decorate>
+			</h:panelGroup>
+			<div class="dialogActions">
+				<p:commandButton value="Clone View" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="newName" action="#{editor.cloneEntity()}" validateClient="true" enabledByValidateClient="true" />
+			</div>
+		</p:overlayPanel>
+	</h:form>
+</ui:composition>

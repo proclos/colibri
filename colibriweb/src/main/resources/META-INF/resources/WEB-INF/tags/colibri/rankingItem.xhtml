@@ -1,0 +1,10 @@
+<!-- rank, name and attribute line in the widgets' ranking__* classes (a theme's typography); the bar is share % of the line's
+     width for bars, the value as the View formats it after it -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough" xmlns:colibri="http://proclos.com/colibri">
+<li class="colibri-ranking__row">
+  <span class="#{pageTheme.classPrefix}ranking__rank">#{rank}</span>
+  <span class="#{pageTheme.classPrefix}ranking__text"><span class="#{pageTheme.classPrefix}ranking__title" title="#{title}">#{title}</span><ui:fragment rendered="#{not empty meta}"><span class="#{pageTheme.classPrefix}ranking__meta">#{meta}</span></ui:fragment></span>
+  <span class="colibri-ranking__bar"><ui:fragment rendered="#{share gt 0}"><span class="colibri-ranking__fill" style="width: #{share}%"></span></ui:fragment></span>
+  <span class="colibri-ranking__value">#{value}</span>
+</li>
+</ui:composition>

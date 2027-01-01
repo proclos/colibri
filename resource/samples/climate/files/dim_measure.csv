@@ -1,0 +1,3 @@
+element,type,parent,weight
+CO2 (ppm),numeric,,1
+Temperature anomaly (C),numeric,,1

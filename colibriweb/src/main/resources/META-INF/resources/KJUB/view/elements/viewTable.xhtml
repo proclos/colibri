@@ -1,0 +1,254 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+    <ui:param name="effectiveSelectionMode" value="#{not empty selectionMode ? selectionMode : 'none'}" />
+    <!-- reportMode (the report pages, role reporter): the table as it is saved. No toolbar, no search, no expanding, sorting,
+         resizing or drill-through; what stays is scrolling and the download -->
+    <ui:param name="detail" value="#{editor.viewDetail}" />
+
+    <div class="#{reportMode ? 'reportMode' : ''}" style="#{not empty chartFontSize ? '--view-table-font-size:'.concat(chartFontSize).concat('px;') : ''}width:var(--viewWidth,100%);min-width:0;overflow:hidden;">
+        <h:form id="viewForm" enctype="multipart/form-data" style="width:100%;min-width:0;overflow:hidden;display:block;">
+            <p:remoteCommand rendered="#{not reportMode}" name="toggle#{editor.dataModel.name}" process="@this" update="viewTable" global="true" actionListener="#{editor.dataModel.toggle}" />
+            <p:remoteCommand rendered="#{not reportMode}" name="sort#{editor.dataModel.name}" process="@this" update="viewTable" global="true" actionListener="#{editor.dataModel.sort}" />
+            <p:remoteCommand rendered="#{not reportMode}" name="drill#{editor.dataModel.name}" process="@this" update="@none" global="true" actionListener="#{editor.onCellClick}" />
+            <ui:fragment rendered="#{reportMode eq true}">
+                <!-- the cells' click handlers find a function, and nothing behind it -->
+                <script>
+                    window['toggle#{editor.dataModel.name}'] = window['sort#{editor.dataModel.name}'] = window['drill#{editor.dataModel.name}'] = function () { };
+                </script>
+            </ui:fragment>
+            <p:panel rendered="#{not empty editor.dataModel}" visible="#{editor.viewPanel.expanded}" widgetVar="#{editor.viewPanel.clientWidgetVar}" closable="false" closeSpeed="0" toggleSpeed="0" styleClass="inlinePanel" style="width:100%;max-width:100%;overflow:hidden;">
+                <p:dataTable id="viewTable" value="#{editor.dataModel}" var="metadata" scrollable="true" scrollHeight="100%" scrollWidth="100%" globalFilterOnly="true" widgetVar="#{editor.dataModel.name}" liveScroll="true" resizableColumns="#{editor.dataModel.searchable and not reportMode}" liveResize="false" resizeMode="#{fitWidth ? 'fit' : 'expand'}" draggableColumns="false" scrollRows="#{editor.dataModel.blockSize}" styleClass="viewTable #{styleClass}#{fitWidth ? ' fitWidth' : ''} #{editor.dataModel.scriptName}#{editor.dataModel.selectionRowMode eq 'add' ? ' selectionToggle' : ''}" dynamic="true" rowKey="#{metadata.getId()}" style="#{editor.dataModel.tableWidthStyle(fitWidth)}width:100%;max-width:100%;overflow:hidden;" rowStyleClass="#{metadata.getRowStyle()}#{editor.dataModel.selectionMarker(metadata)}" selection="#{editor.dataModel[editor.dataModel.selectionProperty]}" selectionMode="#{editor.dataModel.selectionMode}" disabledSelection="#{reportMode and effectiveSelectionMode eq 'none'}" selectionRowMode="#{editor.dataModel.selectionRowMode}" skipChildren="true">
+                    <!-- a read stopped by its time limit or a cancel (OlapReadRegistry): why, in place of the data. In the empty
+                         message, not above the table: the lazy model computes the data while the table renders -->
+                    <f:facet name="emptyMessage">
+                        <!-- a dashboard widget's own text (emptyTitle, emptyText: its No-Data Title and Text), else the theme's -->
+                        <h:outputText value="#{empty emptyTitle ? pageTheme.text('table.empty', 'No records found.') : emptyTitle}" rendered="#{empty detail.readStoppedMessage}" styleClass="#{empty emptyTitle ? '' : 'analytics-no-data-text'}" />
+                        <h:outputText value="#{emptyText}" rendered="#{empty detail.readStoppedMessage and not empty emptyText}" styleClass="analytics-no-data-subline" />
+                        <p:staticMessage rendered="#{not empty detail.readStoppedMessage}" severity="warn" summary="Query stopped" detail="#{detail.readStoppedMessage}" styleClass="olap-read-stopped" />
+                    </f:facet>
+                    <!-- Reset cached PrimeFaces dynamic columns when this table is rendered inside o:tree. -->
+                    <!-- a fitted table (dashboard widget) resizes within its width and sends every column's shown width -->
+                    <!-- columns resize only where the table is searchable (a widget's Searchable; the View editor's table always is) -->
+                    <p:ajax event="colResize" listener="#{editor.onColumnResize}" update="@this" disabled="#{reportMode eq true}" onstart="#{fitWidth ? 'colibriColumnWidths(cfg);' : ''}" />
+                    <p:ajax event="rowSelect" process="@this" update="#{editor.dataModel.selectionRowMode eq 'add' ? '@(.'.concat(editor.dataModel.scriptName).concat('-reset)') : '@none'}" listener="#{editor.onRowSelect}" rendered="#{effectiveSelectionMode ne 'none'}" disabled="#{reportMode and effectiveSelectionMode eq 'none'}" />
+                    <p:ajax event="rowUnselect" process="@this" update="#{editor.dataModel.selectionRowMode eq 'add' ? '@(.'.concat(editor.dataModel.scriptName).concat('-reset)') : '@none'}" listener="#{editor.onRowUnselect}" rendered="#{effectiveSelectionMode ne 'none'}" disabled="#{reportMode and effectiveSelectionMode eq 'none'}" />
+
+                    <p:columnGroup type="header">
+                        <ui:repeat var="headerCellRow" value="#{editor.dataModel.pivotHeaderCellRows}">
+                            <p:row>
+                                <ui:repeat var="headerCell" value="#{headerCellRow}">
+                                    <p:column colspan="#{headerCell.colspan}" rowspan="#{headerCell.rowspan}" headerText="#{headerCell.dataHeader.name}" styleClass="#{headerCell.dataHeader.style} colKeyId-#{headerCell.dataHeader.id}" style="width:#{editor.dataModel.columnWidth(headerCell.width, fitWidth)};">
+                                        <f:facet name="header">
+                                            <ui:fragment rendered="#{headerCell.headerRow.sum}">
+                                                <span class="sum-row">#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}</span>
+                                            </ui:fragment>
+                                            <ui:fragment rendered="#{not headerCell.headerRow.sum and not empty headerCell.headerRow.getElementInfo(headerCell.columnIndex) and not headerCell.headerRow.getElementInfo(headerCell.columnIndex).placeHolder}">
+                                                <h:panelGroup rendered="#{detail.isLeaf(headerCell.headerRow.getElementInfo(headerCell.columnIndex))}" styleClass="toggleCell #{headerCell.headerRow.getStyle(headerCell.dataHeader.name)}">
+                                                    <div style="display:grid;grid-template-columns:1fr auto;align-items: center;">
+                                                        <span style="margin-left: #{editor.dataModel.getMargin(headerCell.columnIndex, headerCell.headerRow.getId())};text-overflow: ellipsis;overflow:hidden;" title="#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}">#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}</span>
+                                                        <ui:fragment rendered="#{editor.dataModel.isSortable(headerCell.headerRow.getId())}">
+                                                            <i class="pi #{editor.dataModel.getSortIcon(headerCell.columnIndex, headerCell.headerRow.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{headerCell.columnIndex}', row: '#{headerCell.headerRow.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                                            <ui:fragment rendered="#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                                                <span class="sortPriority">#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId())}</span>
+                                                            </ui:fragment>
+                                                        </ui:fragment>
+                                                    </div>
+                                                </h:panelGroup>
+                                                <h:panelGroup rendered="#{not detail.isLeaf(headerCell.headerRow.getElementInfo(headerCell.columnIndex)) and headerCell.headerRow.getElementInfo(headerCell.columnIndex).isExpanded()}" styleClass="toggleCell #{headerCell.headerRow.getStyle(headerCell.dataHeader.name)}" onclick="window['toggle#{editor.dataModel.name}']({col: '#{headerCell.columnIndex}', row: '#{headerCell.headerRow.getId()}'});">
+                                                    <div style="display:grid;grid-template-columns:auto 1fr auto;align-items: center;">
+                                                        <h:outputText style="margin-left: #{editor.dataModel.getMargin(headerCell.columnIndex, headerCell.headerRow.getId())}" styleClass="material-icons-outlined treeToggleIcon" value="remove" />
+                                                        <span title="#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}" style="text-overflow: ellipsis;overflow:hidden;">#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}</span>
+                                                        <ui:fragment rendered="#{editor.dataModel.isSortable(headerCell.headerRow.getId())}">
+                                                            <i class="pi #{editor.dataModel.getSortIcon(headerCell.columnIndex, headerCell.headerRow.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{headerCell.columnIndex}', row: '#{headerCell.headerRow.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                                            <ui:fragment rendered="#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                                                <span class="sortPriority">#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId())}</span>
+                                                            </ui:fragment>
+                                                        </ui:fragment>
+                                                    </div>
+                                                </h:panelGroup>
+                                                <h:panelGroup rendered="#{not detail.isLeaf(headerCell.headerRow.getElementInfo(headerCell.columnIndex)) and not headerCell.headerRow.getElementInfo(headerCell.columnIndex).isExpanded()}" styleClass="toggleCell #{headerCell.headerRow.getStyle(headerCell.dataHeader.name)}" onclick="window['toggle#{editor.dataModel.name}']({col: '#{headerCell.columnIndex}', row: '#{headerCell.headerRow.getId()}'});">
+                                                    <div style="display:grid;grid-template-columns:auto 1fr auto;align-items: center;">
+                                                        <h:outputText style="margin-left: #{editor.dataModel.getMargin(headerCell.columnIndex, headerCell.headerRow.getId())}" styleClass="material-icons-outlined treeToggleIcon" value="add_box" />
+                                                        <span title="#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}" style="text-overflow: ellipsis;overflow:hidden;">#{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}</span>
+                                                        <ui:fragment rendered="#{editor.dataModel.isSortable(headerCell.headerRow.getId())}">
+                                                            <i class="pi #{editor.dataModel.getSortIcon(headerCell.columnIndex, headerCell.headerRow.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{headerCell.columnIndex}', row: '#{headerCell.headerRow.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                                            <ui:fragment rendered="#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                                                <span class="sortPriority">#{editor.dataModel.getSortPriority(headerCell.columnIndex, headerCell.headerRow.getId())}</span>
+                                                            </ui:fragment>
+                                                        </ui:fragment>
+                                                    </div>
+                                                </h:panelGroup>
+                                            </ui:fragment>
+                                            <ui:fragment rendered="#{not headerCell.headerRow.sum and empty headerCell.headerRow.getElementInfo(headerCell.columnIndex)}">
+                                                <span class="data sum">Σ #{headerCell.headerRow.getData()[headerCell.dataHeader.getId()]}</span>
+                                            </ui:fragment>
+                                        </f:facet>
+                                    </p:column>
+                                </ui:repeat>
+                            </p:row>
+                        </ui:repeat>
+                    </p:columnGroup>
+
+                    <f:facet name="header">
+
+                        <div style="display:grid;grid-gap:10px;grid-template-columns:max-content 1fr max-content#{editor.dataModel.selectionRowMode eq 'add' ? ' max-content' : ''};align-items: center;" class="settingsPanel">
+                            <h:panelGroup rendered="#{editor.dataModel.searchable and not reportMode}">
+                                <span class="ui-input-icon-right">
+                                    <i class="pi pi-search-minus" title="#{pageTheme.text('table.clearSearch', 'Clear search')}" aria-label="#{pageTheme.text('table.clearSearch', 'Clear search')}" onclick="PF('globalFilter#{editor.dataModel.name}').jq.val('');PF('globalFilter#{editor.dataModel.name}').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+                                    <p:inputText id="globalFilter" value="#{editor.dataModel.filter}" widgetVar="globalFilter#{editor.dataModel.name}" onkeyup="PrimeFaces.debounce(() => PF('#{editor.dataModel.name}').filter())" styleClass="viewTableSearch" placeholder="#{pageTheme.text('table.search', 'Search...')}" />
+                                </span>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{not editor.embedded and not reportMode}" id="iconPanel" styleClass="panel iconPanel" style="display:grid;grid-gap:var(--grid-gap);grid-auto-flow:column;grid-auto-columns:max-content;align-items:center;width:max-content;">
+
+                                <p:commandLink styleClass="commandLink icon-x" style="" title="refresh table#{editor.dataModel.rowsLimited ? ' - only the first ' += editor.dataModel.shownRowLimit += ' rows are calculated; sorting, searching and the Excel download use all rows' : ''}" action="#{editor.refresh()}" process="@this" update="@none">
+                                    <h:outputText styleClass="material-symbols-outlined" style="" value="refresh" />
+                                </p:commandLink>
+
+
+                                <ui:repeat var="dim" value="#{editor.viewDetail.rows}" varStatus="index">
+                                    <span style="display:grid;grid-gap:0px;grid-template-columns:repeat(2,max-content);">
+                                        <p:commandLink styleClass="commandLink icon-x" style="" title="#{dim.friendlyName}, expand all Nodes" action="#{editor.expandAllRows(index.index)}" process="@this" update="@none">
+                                            <h:outputText styleClass="material-symbols-outlined" style="" value="add_box" />
+                                        </p:commandLink>
+                                        <p:commandLink styleClass="commandLink icon-x" style="" title="#{dim.friendlyName}, collapse all Nodes" action="#{editor.collapseAllRows(index.index)}" process="@this" update="@none">
+                                            <h:outputText styleClass="material-symbols-outlined" style="" value="chips" />
+                                        </p:commandLink>
+                                    </span>
+
+                                </ui:repeat>
+
+                                <p:commandLink styleClass="commandLink icon-x" style="" title="swap axes" action="#{editor.swapAxes()}" process="@this" update="@none">
+                                    <h:outputText styleClass="material-symbols-outlined" style="" value="repeat_one" />
+                                </p:commandLink>
+
+                                <p:commandLink styleClass="commandLink icon-x" title="row sum toggle" action="#{editor.toggleRowSum()}" process="@this" update="@this">
+                                    <h:outputText styleClass="gma-icon material-symbols-outlined" style="#{editor.entity.appendRowSum.name() eq 'NONE' ? 'opacity:0.3' : ''}" value="#{editor.entity.appendRowSum.icon}" />
+                                </p:commandLink>
+
+                                <p:commandLink styleClass="commandLink icon-x" rendered="#{planning and editor.planning.planningAvailable}" title="#{not editor.planning.planningEnabled ? 'plan: click a number to change it' : 'stop planning'}" action="#{editor.planning.togglePlanning()}" process="@this" update="@this">
+                                    <h:outputText styleClass="gma-icon material-symbols-outlined" style="#{editor.planning.planningEnabled ? '' : 'opacity:0.3'}" value="edit_note" />
+                                </p:commandLink>
+
+                                <p:commandLink styleClass="commandLink icon-x" rendered="#{editor.drillthroughAvailable}" title="#{not editor.drillthroughEnabled ? 'enable drillthrough' : 'disable drillthrough'}" action="#{editor.toggleDrillthrough()}" process="@this" update="@this">
+                                    <h:outputText styleClass="gma-icon material-symbols-outlined" style="" value="filter_list_off" rendered="#{not editor.drillthroughEnabled}" />
+                                    <h:outputText styleClass="gma-icon material-symbols-outlined" style="" value="filter_alt" rendered="#{editor.drillthroughEnabled}" />
+                                </p:commandLink>
+
+                            </h:panelGroup>
+
+                            <!-- report mode: help and download are in the report page's left panel, the table has no header line -->
+                            <h:panelGroup rendered="#{not editor.embedded and not reportMode}" styleClass="panel iconPanel iconText" >
+                                <colibri:helpLink topic="view" styleClass="commandLink icon-x" />
+                                <p:commandButton id="xlsButton" process="@this" title="download xlsx" ajax="false" onclick="skipUnsavedGuard()" icon="pi pi-arrow-down" styleClass="button-x" style="background-color:black;">
+                                    <p:fileDownload value="#{editor.getXLSX()}" />
+                                </p:commandButton>
+                            </h:panelGroup>
+
+                            <!-- a dashboard's multiple-selection table: back to its default selection, shown while the selection
+                                 differs from it; Ctrl/Cmd-click on a row selects only that row (selectOnly..., script below) -->
+                            <h:panelGroup id="selectionReset" layout="block" rendered="#{editor.dataModel.selectionRowMode eq 'add'}" styleClass="selectionResetSlot #{editor.dataModel.scriptName}-reset" style="justify-self:end;">
+                                <p:commandLink rendered="#{editor.selectionResettable}" styleClass="selectionReset" action="#{editor.resetSelection()}" process="@this" update="@(.#{editor.dataModel.scriptName})"
+                                    title="#{pageTheme.text('table.resetSelectionHint', 'Back to the default selection. Ctrl-click on a row selects only that row.')}">
+                                    <h:outputText value="#{editor.selectedCount} #{pageTheme.text('table.selected', 'selected')}" />
+                                    <i class="pi pi-times" aria-hidden="true" />
+                                </p:commandLink>
+                                <p:remoteCommand name="selectOnly#{editor.dataModel.scriptName}" action="#{editor.selectOnlyRow()}" process="@this" update="@(.#{editor.dataModel.scriptName})" />
+                                <script>
+                                    if (!window.__selectOnlyBound) {
+                                        window.__selectOnlyBound = true;
+                                        // capture phase: before PrimeFaces' row click, which would toggle the row
+                                        document.addEventListener('click', function (e) {
+                                            if (!(e.ctrlKey || e.metaKey) || e.target.closest('a, button, input, .pi, .toggleIcon')) {
+                                                return;
+                                            }
+                                            var row = e.target.closest('.selectionToggle tbody.ui-datatable-data > tr[data-rk]');
+                                            var table = row ? row.closest('.selectionToggle') : null;
+                                            var name = table ? Array.prototype.find.call(table.classList, function (c) { return c.indexOf('olapViewModel') === 0; }) : null;
+                                            var selectOnly = name ? window['selectOnly' + name] : null;
+                                            if (typeof selectOnly === 'function') {
+                                                e.preventDefault();
+                                                e.stopPropagation();
+                                                selectOnly([{ name: 'rk', value: row.getAttribute('data-rk') }]);
+                                            }
+                                        }, true);
+                                    }
+                                </script>
+                            </h:panelGroup>
+
+                        </div>
+
+                        <!-- the planning bar, a second line of the header while planning is on (View editor only) -->
+                        <ui:fragment rendered="#{planning}">
+                            <ui:include src="/KJUB/view/elements/planBar.xhtml" />
+                        </ui:fragment>
+
+                    </f:facet>
+
+                    <p:columns id="columns" var="dataHeader" columnIndexVar="colIndex" value="#{editor.dataModel.dataHeader}" filterable="true" filterBy="#{metadata.get(dataHeader.name)}" sortable="false" field="#{metadata.get(dataHeader.name)}" styleClass="#{dataHeader.style} colKeyId-#{dataHeader.id}" filterMatchMode="contains" rendered="#{dataHeader.visible}" style="width:#{editor.dataModel.columnWidth(dataHeader.width, fitWidth)};">
+                        <ui:fragment rendered="#{not empty metadata.getElementInfo(colIndex) and not metadata.isPlaceholder(colIndex)}">
+                            <h:panelGroup rendered="#{detail.isLeaf(metadata.getElementInfo(colIndex))}" styleClass="toggleCell #{metadata.getStyle(dataHeader.name)}">
+                                <div style="display:grid;grid-template-columns:1fr auto;align-items: center;">
+                                    <span style="margin-left: #{editor.dataModel.getMargin(colIndex, metadata.getId())};text-overflow: ellipsis;overflow:hidden;" class="" title="#{metadata.getData()[dataHeader.getId()]}">#{metadata.getData()[dataHeader.getId()]}</span>
+                                    <ui:fragment rendered="#{editor.dataModel.isSortable(metadata.getId())}">
+                                        <i class="pi #{editor.dataModel.getSortIcon(colIndex, metadata.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{colIndex}', row: '#{metadata.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                        <ui:fragment rendered="#{editor.dataModel.getSortPriority(colIndex, metadata.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                            <span class="sortPriority">#{editor.dataModel.getSortPriority(colIndex, metadata.getId())}</span>
+                                        </ui:fragment>
+                                    </ui:fragment>
+                                </div>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{not detail.isLeaf(metadata.getElementInfo(colIndex)) and metadata.getElementInfo(colIndex).isExpanded()}" styleClass="toggleCell #{metadata.getStyle(dataHeader.name)}" onclick="#{editor.dataModel.toggleScript(colIndex, metadata.getId(), false)}">
+                                <div style="display:grid;grid-template-columns:auto 1fr auto;align-items: center;">
+                                    <span style="margin-left: #{editor.dataModel.getMargin(colIndex, metadata.getId())}" class="material-icons-outlined treeToggleIcon" onclick="#{editor.dataModel.toggleScript(colIndex, metadata.getId(), true)}">remove</span>
+                                    <span class="" title="#{metadata.getData()[dataHeader.getId()]}" style="text-overflow: ellipsis;overflow:hidden;">#{metadata.getData()[dataHeader.getId()]}</span>
+                                    <ui:fragment rendered="#{editor.dataModel.isSortable(metadata.getId())}">
+                                        <i class="pi #{editor.dataModel.getSortIcon(colIndex, metadata.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{colIndex}', row: '#{metadata.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                        <ui:fragment rendered="#{editor.dataModel.getSortPriority(colIndex, metadata.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                            <span class="sortPriority">#{editor.dataModel.getSortPriority(colIndex, metadata.getId())}</span>
+                                        </ui:fragment>
+                                    </ui:fragment>
+                                </div>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{not detail.isLeaf(metadata.getElementInfo(colIndex)) and not metadata.getElementInfo(colIndex).isExpanded()}" styleClass="toggleCell #{metadata.getStyle(dataHeader.name)}" onclick="#{editor.dataModel.toggleScript(colIndex, metadata.getId(), false)}">
+                                <div style="display:grid;grid-template-columns:auto 1fr auto;align-items: center;">
+                                    <span style="margin-left: #{editor.dataModel.getMargin(colIndex, metadata.getId())}" class="material-icons-outlined treeToggleIcon" onclick="#{editor.dataModel.toggleScript(colIndex, metadata.getId(), true)}">add_box</span>
+                                    <span class="" title="#{metadata.getData()[dataHeader.getId()]}" style="text-overflow: ellipsis;overflow:hidden;">#{metadata.getData()[dataHeader.getId()]}</span>
+                                    <ui:fragment rendered="#{editor.dataModel.isSortable(metadata.getId())}">
+                                        <i class="pi #{editor.dataModel.getSortIcon(colIndex, metadata.getId())} sortIcon" title="Sort" aria-label="Sort" onclick="event.stopPropagation(); window['sort#{editor.dataModel.name}']({col: '#{colIndex}', row: '#{metadata.getId()}', multi: (event.ctrlKey || event.metaKey) ? 'true' : 'false'});"></i>
+                                        <ui:fragment rendered="#{editor.dataModel.getSortPriority(colIndex, metadata.getId()) ne null and editor.dataModel.activeSortCount gt 1}">
+                                            <span class="sortPriority">#{editor.dataModel.getSortPriority(colIndex, metadata.getId())}</span>
+                                        </ui:fragment>
+                                    </ui:fragment>
+                                </div>
+                            </h:panelGroup>
+                        </ui:fragment>
+                        <ui:fragment rendered="#{empty metadata.getElementInfo(colIndex)}">
+                            <ui:fragment rendered="#{(editor.drillthroughEnabled or (planning and editor.planning.planningEnabled)) and not reportMode}">
+                                <span data-drill-cell="true" onclick="document.querySelectorAll('span[data-drill-cell=&quot;true&quot;]').forEach(function(el){el.style.backgroundColor='';}); this.style.backgroundColor='yellow'; window['drill#{editor.dataModel.name}']({col: '#{colIndex}', row: '#{metadata.getId()}'});" class="#{metadata.getStyle(dataHeader.name)} #{metadata.getMarkup(dataHeader.getId()).markup}" title="#{metadata.getMarkup(dataHeader.getId()).title}">#{metadata.getData()[dataHeader.getId()]}</span>
+                            </ui:fragment>
+                            <ui:fragment rendered="#{not (editor.drillthroughEnabled or (planning and editor.planning.planningEnabled)) or reportMode}">
+                                <span class="#{metadata.getStyle(dataHeader.name)} #{metadata.getMarkup(dataHeader.getId()).markup}" title="#{metadata.getMarkup(dataHeader.getId()).title}">#{metadata.getData()[dataHeader.getId()]}</span>
+                            </ui:fragment>
+                        </ui:fragment>
+                    </p:columns>
+
+                    <p:columnGroup type="footer" rendered="#{editor.dataModel.columnFooterSumRow ne null}">
+                        <p:row>
+                            <ui:repeat var="dataHeader" value="#{editor.dataModel.dataHeader}">
+                                <p:column styleClass="#{dataHeader.style} colKeyId-#{dataHeader.id}" style="width:#{editor.dataModel.columnWidth(dataHeader.width, fitWidth)};">
+                                    <f:facet name="footer">
+                                        <span class="data sum">#{editor.dataModel.columnFooterSumRow.getData()[dataHeader.getId()]}</span>
+                                    </f:facet>
+                                </p:column>
+                            </ui:repeat>
+                        </p:row>
+                    </p:columnGroup>
+
+
+                </p:dataTable>
+            </p:panel>
+
+        </h:form>
+    </div>
+</ui:composition>

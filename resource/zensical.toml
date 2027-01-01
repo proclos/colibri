@@ -1,0 +1,78 @@
+# The architecture site (/docs/architecture/ in the web application, etladmin only), built by Zensical: the
+# documents at the top level of resource/doc. The help site (/docs/, every authenticated user) is the other
+# one, zensical-help.toml; both share the theme settings below, keep them in step.
+# Build: scripts/build-doc-site.sh (run by colibriweb's Maven build), which first copies each site's documents
+# into resource/doc-build/<site>. The Zensical version is pinned in resource/doc-site-requirements.txt. Docs
+# and output must lie below this file's directory.
+[project]
+site_name = "Colibri architecture"
+docs_dir = "doc-build/architecture"
+site_dir = "doc-site/architecture"
+# plain .html files: the application serves the site as static files, without directory index handling
+use_directory_urls = false
+# Mermaid from the application (colibriweb: META-INF/resources/js), not from a public CDN: the theme uses an
+# already loaded Mermaid instead of fetching its own. mermaid-theme.js (in doc/javascripts) makes that Mermaid
+# use the colours of the documentation theme; it must come after it.
+extra_javascript = ["/js/mermaid.min.js", "javascripts/mermaid-theme.js"]
+# a wider page than the theme's default, for tables and diagrams on large screens
+extra_css = ["stylesheets/extra.css"]
+
+# Only resource/doc is published. resource/doc-internal holds documents that must not be part of a site
+# (plans, fix records, training material, developer facts behind the ETL component reference).
+
+# README.md is the start page. A new top-level document or folder needs an entry here; files that are not
+# listed are still built and found by the search.
+nav = [
+  { "Overview" = "README.md" },
+  { "Architecture" = [
+    { "colibriweb" = "colibriweb-architecture.md" },
+    { "etlcore and etlcomponents" = "etlcore-architecture.md" },
+    { "JOC (OLAP API and drivers)" = "joc-architecture.md" },
+    { "joc-flux-embedded" = "joc-flux-embedded-architecture.md" },
+    { "fluxolap" = "fluxolap-architecture.md" },
+    { "Observability" = "observability.md" },
+    { "REST APIs" = "api.md" },
+  ] },
+  { "Operations" = [
+    { "Deployment" = "deployment.md" },
+    { "Setting up a server" = "server-setup.md" },
+    { "Quick start" = "quickstart.md" },
+    { "Administration" = "administration.md" },
+    { "Copies of OLAP databases" = "olap-copies.md" },
+    { "Development" = "development.md" },
+  ] },
+]
+
+[project.theme]
+# no web fonts: the pages must not load anything from outside the installation
+font = false
+features = [
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+attr_list = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

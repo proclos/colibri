@@ -1,0 +1,8 @@
+[Unit]
+Description=dehydrated: renew the Let's Encrypt certificates (colibri)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/dehydrated --cron --keep-going

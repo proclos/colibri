@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified"
+	xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:c="http://schemas.proclos.com/etlcore">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="connection" type="c:connectiontype" />
+
+	<simpleType name="olapconnectiontype">
+		<restriction base="string">
+			<enumeration value="flux" />
+			<!-- a fluxolap server at colibri.olap.host/port, through its REST API (driver joc-flux-http) -->
+			<enumeration value="flux-http" />
+			<enumeration value="palo" />
+			<!-- the former name of "palo" (until 2026-11-14), kept so that existing connections load; it means palo -->
+			<enumeration value="legacy" />
+			<!-- "both" (reads from Palo, writes mirrored to fluxolap) was removed in 2026-11. Kept here only so that an existing
+				connection still loads; opening it fails with a message. OLAP.migrateToFlux / OLAP.compareStructures take a Palo
+				connection (type Palo) since 2026-11-16. -->
+			<enumeration value="both" />
+		</restriction>
+	</simpleType>
+
+	<complexType name="connectiontype">
+		<all>
+			<element name="host" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<!-- Deliberately no default: an unset connectionType means "use the application default" (application property
+				colibri.olap.connectionType; if unset flux, or flux-http without the embedded engine), so it can be changed for all such connections at once. -->
+			<element name="connectionType" type="c:olapconnectiontype" minOccurs="0" maxOccurs="1" />
+			<element name="port" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<element name="user" type="string" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<element name="password" type="c:password" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<element name="database" type="string" minOccurs="1" maxOccurs="1">
+				<annotation>
+					<appinfo>metadata.database.Name;mask=100</appinfo>
+				</annotation>
+			</element>
+			<element name="ssl" type="c:serversslmode" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<element name="timeout" type="integer" minOccurs="0" maxOccurs="1">
+				<annotation>
+					<appinfo>hidden</appinfo>
+				</annotation>
+			</element>
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="type" type="string" use="required" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+	</complexType>
+
+</schema>

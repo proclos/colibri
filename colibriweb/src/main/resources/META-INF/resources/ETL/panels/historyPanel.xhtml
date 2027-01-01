@@ -1,0 +1,78 @@
+<!DOCTYPE composition
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib"
+	xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<h:form id="historyPanel">
+		<p:panel visible="#{editor.historyPanel.expanded}" widgetVar="#{editor.historyPanel.clientWidgetVar}"
+			styleClass="centralEditor" style="min-height:300px;" closable="false">
+
+			<f:facet name="header" styleClass="header">
+				<h:outputText id="header" value="History" styleClass="headline" />
+			</f:facet>
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close"
+					styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this"
+					update="@this" actionListener="#{editor.historyPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+			</f:facet>
+
+
+			<p:dataTable id="historyTable" styleClass="results" value="#{editor.getHistory()}" var="history"
+				resizableColumns="true" scrollable="false" draggableColumns="false" paginator="true"
+				paginatorAlwaysVisible="false" paginatorPosition="bottom" rowKey="#{history.id}"
+				paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+				rows="5">
+				<p:column style="width:100px" field="#{history.creationDate}">
+					<f:facet name="header">
+						<h:outputText value="Date" style="font-weight:bold;">
+						</h:outputText>
+					</f:facet>
+					<h:outputText value="#{history.creationDate}" converter="instantConverter">
+						<f:attribute name="pattern" value="dd.MM.yyyy HH:mm" />
+					</h:outputText>
+				</p:column>
+				<p:column style="width:100px" field="#{history.component.getComponentTypeName()}">
+					<f:facet name="header">
+						<h:outputText value="Type" style="font-weight:bold;">
+						</h:outputText>
+					</f:facet>
+					<h:outputText value="#{history.component.getComponentTypeName()}" />
+				</p:column>
+				<p:column style="width:200px" field="#{history.component.name}">
+					<f:facet name="header">
+						<h:outputText value="Name" style="font-weight:bold;">
+						</h:outputText>
+					</f:facet>
+					<p:link value="#{history.component.getName()}" propagation="none"
+						outcome="/#{module.moduleConfig.scope.name.toUpperCase()}/#{history.component.getComponentTypeName().toLowerCase()}/edit.xhtml">
+						<f:param name="id" value="#{history.component.id}" />
+					</p:link>
+				</p:column>
+				<p:column style="width:100px" field="#{history.creator.username}">
+					<f:facet name="header">
+						<h:outputText value="User" style="font-weight:bold;">
+						</h:outputText>
+					</f:facet>
+					<h:outputText value="#{history.creator.username}" />
+				</p:column>
+				<p:column style="width:130px">
+					<h:outputText style="float:left;" value="#{history.getPatch().deltas.size()} lines changed">
+					</h:outputText>
+					<p:commandButton id="diffBtn" type="button" icon="pi pi-search" title="Inspect"
+						style="float:right;" />
+					<p:overlayPanel id="imagePanel" for="diffBtn" hideEffect="fade">
+						<p:inputTextarea value="#{history.getDiffToCurrent()}" readonly="true" cols="150" rows="5">
+						</p:inputTextarea>
+					</p:overlayPanel>
+				</p:column>
+			</p:dataTable>
+		</p:panel>
+
+	</h:form>
+
+
+
+</ui:composition>

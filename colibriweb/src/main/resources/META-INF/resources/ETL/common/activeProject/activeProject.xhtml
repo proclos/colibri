@@ -1,0 +1,21 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<h:form styleClass="ui-panel">
+		<h:panelGroup layout="block" styleClass="panel ui-panel-titlebar ui-widget-header ui-helper-clearfix activeProject #{scopeClass}" style="z-index:0;display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(4,max-content);align-items:center;padding:0px;">
+			<p:link outcome="#{menuSource}project/edit.xhtml" title="move to project" styleClass="link" value="#{currentProject.project.name}" style="" rendered="#{not empty currentProject.project}">
+				<f:param name="id" value="#{currentProject.project.id}" />
+			</p:link>
+			<p:link outcome="#{menuSource}project/list.xhtml" styleClass="link" value="Choose Project" style="" rendered="#{empty currentProject.project and empty componentName}">
+			</p:link>
+			<ui:insert name="componentData">
+				<div>
+					<h:outputText styleClass="link" style="color:var(--text-color);" value="." rendered="#{not empty componentName}" />
+					<h:outputText styleClass="link" style="color:var(--text-color);" value="#{componentName}" />
+				</div>
+			</ui:insert>
+			<p:commandLink title="clear active Project" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" process="@this" update="@form @(.tagCloudHost)" action="#{currentProject.setProject(null)}" style="margin-top:-10px;">
+				<span class="material-symbols-outlined">close</span>
+			</p:commandLink>
+		</h:panelGroup>
+	</h:form>
+</ui:composition>

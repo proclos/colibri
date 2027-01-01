@@ -1,0 +1,168 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<h:form id="settingsEditor">
+		<p:panel id="settingsEditorPanel" closable="false" visible="#{editor.settingsEditor.expanded}" widgetVar="#{editor.settingsEditor.clientWidgetVar}" styleClass="centralEditor settingsPanel" closeSpeed="0" style="width:660px;">
+
+
+			<f:facet name="header">
+				<h:panelGroup id="actions" layout="block" styleClass="actionBar">
+
+					<div class="panel buttonPanel" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;">
+						<ui:fragment rendered="#{not empty editor.persistedEntity.name and security.hasManagePermission()}">
+							<span class="gma-icon material-symbols-outlined" title="Clone Dashboard" onclick="PF('cloneDashboardPanel').show(this);return false;">copy_all</span>
+						</ui:fragment>
+						<h:outputText value="Dashboard" styleClass="ui-panel-header" />
+					</div>
+
+					<div class="panel buttonPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(4,max-content);align-items:center;">
+
+					</div>
+
+					<div>
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.settingsEditor.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">close</span>
+						</p:commandLink>
+
+						<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{editor.persist()}" action="#{editor.settingsEditor.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">done</span>
+						</p:commandLink>
+						<colibri:helpLink topic="dashboard-settings" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+					</div>
+				</h:panelGroup>
+
+			</f:facet>
+
+			<div style="max-height:calc(100vh - 180px);overflow-y:auto;width:100%;box-sizing:border-box;padding:0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(1,max-content) fit-content(100%) fit-content(100%);grid-template-areas:'settings' 'portal' 'access';">
+
+				<h:panelGroup id="config" styleClass="inlinePanel" style="grid-area:settings;display:grid;">
+
+					<div class="editorHead">
+
+						<div class="labelGrid">
+
+							<span class="label">Name</span>
+							<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+								<p:inputText value="#{entity.name}" validator="#{editor.validateName}" styleClass="gma-input input" style="width:100%" required="true">
+									<f:validateLength minimum="2" />
+									<p:ajax global="false" process="@this" update="@this @next :settingsPanel:save" event="change" />
+								</p:inputText>
+							</ui:decorate>
+
+							<span class="label">Project</span>
+							<p:inputText value="#{entity.project.name}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Connection</span>
+							<p:inputText value="#{entity.connection.name}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Database</span>
+							<p:inputText value="#{editor.getOlapDatabaseName()}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+							<span class="label">Tags</span>
+							<ui:include src="/resources/templates/common/tags/tagsInput.xhtml">
+								<ui:param name="tags" value="#{editor.tagSelection}" />
+								<ui:param name="editable" value="#{security.hasManagePermission()}" />
+							</ui:include>
+
+						</div>
+
+						<div class="labelGrid">
+							<div style="grid-area:1/1/1/-1;">
+								<p:inputTextarea value="#{entity.description}" rows="5" styleClass="gma-input input" style="width:100%;min-height:65px;max-height: 65px;resize: none;" required="false">
+									<p:ajax global="false" process="@this" event="change" placeholder="Description..." />
+								</p:inputTextarea>
+							</div>
+
+							<span class="label">Default Number-Format</span>
+							<p:selectOneMenu value="#{entity.viewFormat}">
+								<p:ajax process="@this" update="@this" />
+								<f:selectItems value="#{editor.defaultFormatSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.getLabel(entity.language)}" />
+								<o:selectItemsIndexConverter />
+							</p:selectOneMenu>
+
+							<span class="label">Default Language</span>
+							<p:selectOneMenu value="#{entity.language}">
+								<p:ajax process="@this" update="config" />
+								<f:selectItems value="#{editor.defaultLanguageSelector.selectionRoot}" var="item" itemValue="#{item.name}" itemLabel="#{item.label}" />
+							</p:selectOneMenu>
+
+							<span class="label">Id</span>
+							<p:inputText value="#{editor.instance.id}" styleClass="gma-input input" style="width:100%" required="false" readonly="true">
+							</p:inputText>
+
+						</div>
+
+					</div>
+
+				</h:panelGroup>
+
+
+				<h:panelGroup rendered="#{scopeProvider.isEnabled('portal')}" id="portal" styleClass="inlinePanel" style="grid-area:portal;display:grid;">
+
+					<div class="editorHead">
+						<div>
+							<p:divider align="center">
+								<span class="ui-tag">Portal</span>
+							</p:divider>
+							<div class="labelGrid">
+
+								<span class="label">Page</span>
+								<p:selectOneMenu value="#{editor.portalPageSelector.selection}">
+									<p:ajax process="@this" update="@this" />
+									<f:selectItems value="#{editor.portalPageSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item}" />
+									<o:selectItemsIndexConverter />
+								</p:selectOneMenu>
+
+								<span class="label">Audience</span>
+								<p:selectOneMenu value="#{editor.audienceSelector.selection}">
+									<p:ajax process="@this" update="portal" />
+									<f:selectItems value="#{editor.audienceSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item}" />
+								</p:selectOneMenu>
+							</div>
+						</div>
+
+						<div>
+							<p:divider align="center">
+								<!-- tooltip: which groups the resolver matches, or why it can't be saved (red then); security audit F5 -->
+								<h:outputText id="groupResolverTag" value="Restriction" styleClass="ui-tag" title="#{editor.groupResolverTooltip}"
+									style="#{empty editor.groupResolverProblem ? '' : 'background:var(--red-600, #d32f2f);'}" />
+							</p:divider>
+
+							<div style="display:grid;grid-gap:10px;grid-template-columns: 1fr; grid-template-rows:auto;align-items:center;">
+
+								<p:inputTextarea style="min-height:60px;max-height: 60px;resize: none;" styleClass=" gma-input input" value="#{entity.stakeholderFilter}" readonly="#{not security.hasManagePermission()}" placeholder="enter regexp.."
+									title="Portal groups whose name contains a match (ignoring case) see this dashboard, besides the groups under Access. '.' = all groups; ^Name$ = exactly one group.">
+									<p:ajax event="keyup" delay="400" process="@this" update="groupResolverTag" />
+									<p:ajax event="valueChange" process="@this" update="groupResolverTag" />
+								</p:inputTextarea>
+							</div>
+						</div>
+					</div>
+				</h:panelGroup>
+
+				<p:divider align="center">
+					<span class="ui-tag">Access</span>
+				</p:divider>
+				<div style="height:calc(100vh - 540px);overflow:hidden;">
+					<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+						<ui:param name="module" value="#{editor.groupList}" />
+						<ui:param name="label" value="Access" />
+						<ui:param name="labels" value="Access" />
+						<ui:param name="embedded" value="Access" />
+						<ui:param name="readOnly" value="#{not security.hasPermission(editor.entity.project,'manage')}" />
+						<ui:define name="link">
+							<h:outputText value="#{col.eval(result)}" />
+						</ui:define>
+						<ui:param name="filterGroup" value="#{editor.groupList.config.getFilterGroup('Display')}" />
+						<ui:param name="style" value="overflow-x:hidden;" />
+						<ui:define name="specificPanel" />
+					</ui:decorate>
+				</div>
+
+			</div>
+		</p:panel>
+	</h:form>
+	<ui:insert name="popUps" />
+</ui:composition>

@@ -1,0 +1,167 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+
+	<h:form id="connectionPanel" enctype="multipart/form-data">
+		<p:panel visible="#{editor.connectionPanel.expanded}" widgetVar="#{editor.connectionPanel.clientWidgetVar}" styleClass="settingsPanel centralEditor" closable="false" style="height:calc(100vh - 120px);overflow-y:auto;" closeSpeed="0">
+			<ui:param name="connection" value="#{editor.connection}" />
+			<ui:param name="ready" value="#{connection.isNew() or editor.databasePresent()}" />
+
+
+			<f:facet name="header">
+
+				<h:panelGroup id="actions" layout="block" styleClass="actionBar">
+
+					<div class="panel buttonPanel" style="display:grid;grid-gap:5px;grid-template-columns:repeat(2,max-content);align-items:center;">
+						<ui:fragment rendered="#{not empty editor.persistedEntity.name and security.hasManagePermission() and ready}">
+							<span class="gma-icon material-symbols-outlined" title="Clone Connection" onclick="PF('cloneConnectionPanel').show(this);return false;">copy_all</span>
+						</ui:fragment>
+						<h:outputText rendered="#{ready}" value="Connection" styleClass="ui-panel-header" />
+						<h:outputText rendered="#{not ready}" value="Database #{editor.database} not available" styleClass="ui-panel-header" style="color:darkred" />
+					</div>
+
+					<div />
+
+					<h:panelGroup style="display:grid;grid-gap:0px;grid-template-columns:repeat(3,max-content);align-items:center;">
+						<colibri:helpLink topic="project-connection" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+						<p:commandLink type="submit" title="save" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{editor.persist()}">
+							<span class="material-symbols-outlined">save</span>
+						</p:commandLink>
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{editor.connectionPanel.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">close</span>
+						</p:commandLink>
+
+					</h:panelGroup>
+				</h:panelGroup>
+			</f:facet>
+
+			<ui:fragment rendered="#{ready}">
+				<div class="editorHead">
+					<div style="box-sizing:border-box;display:grid;grid-gap:10px;grid-template-columns: max-content 1fr;grid-template-rows:1fr;align-items:baseline;">
+
+						<h:outputText value="Connection" styleClass="label" />
+						<ui:decorate id="name" styleClass="fieldvalidation" template="/layout/fieldvalidation.xhtml">
+							<p:inputText id="nameField" styleClass="gma-input input name" style="width:100%;" value="#{editor.name}" placeholder="enter connection name.." required="true" validator="#{editor.validateConnectionName}">
+								<p:ajax global="false" process="@this" update="@this @next" event="change" />
+							</p:inputText>
+						</ui:decorate>
+
+						<h:outputText value="Database" styleClass="label" />
+						<p:selectOneMenu value="#{editor.database}" required="true" filter="true" filterMatchMode="contains" style="width:100%" disabled="#{connection.isPersisted()}">
+							<p:ajax global="true" event="itemSelect" process="@this" update="@form" listener="#{editor.onDatabaseSelect()}" />
+							<f:selectItem itemLabel="Please select..." itemValue="#{null}" noSelectionOption="true" />
+							<f:selectItems value="#{editor.databasesAvailable}" var="item" itemValue="#{item}" itemLabel="#{item}" />
+						</p:selectOneMenu>
+
+						<h:outputText value="Cubes" styleClass="label" />
+						<h:outputText value="#{editor.availableCubesInfo}" styleClass="gma-text" style="color:inherit;" />
+
+					</div>
+					<div style="display:grid;">
+						<div style="grid-area:2/1/-1/-1;display:grid;height:100%;">
+							<p:inputTextarea value="#{editor.description}" styleClass="gma-input input" style="width:100%;min-height:61px;max-height:61px;resize:none;overflow:auto">
+								<p:ajax global="false" process="@this" event="change" />
+							</p:inputTextarea>
+						</div>
+					</div>
+				</div>
+
+				<h:panelGroup rendered="#{not empty editor.database}">
+					<p:divider align="center" styleClass="topDivider">
+						<span class="ui-tag">Dimensions</span>
+					</p:divider>
+
+
+					<div class="projectlist">
+						<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+							<ui:param name="module" value="#{editor.getDimensionList()}" />
+							<ui:param name="label" value="Dimensions" />
+							<ui:param name="labels" value="Dimensions" />
+							<ui:param name="style" value="overflow-x:hidden;" />
+							<ui:define name="link">
+								<h:outputText value="#{col.eval(result)}" />
+							</ui:define>
+						</ui:decorate>
+					</div>
+
+					<p:divider align="center">
+						<span class="ui-tag">Views</span>
+					</p:divider>
+
+					<div class="projectlist">
+						<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+							<ui:param name="module" value="#{editor.getViewList()}" />
+							<ui:param name="label" value="Views" />
+							<ui:param name="labels" value="Views" />
+							<ui:param name="style" value="overflow-x:hidden;min-height:200px;" />
+							<ui:param name="target" value="#{viewModule}" />
+							<ui:define name="specificPanel">
+								<p:commandButton id="create" type="button" title="create #{label}" icon="pi pi-pen-to-square" value="create" disabled="#{not editor.mayCreateView()}" onclick="PF('createViewPanel').show(this);return false;">
+								</p:commandButton>
+							</ui:define>
+						</ui:decorate>
+					</div>
+
+					<p:divider align="center">
+						<span class="ui-tag">Dashboards</span>
+					</p:divider>
+
+					<div class="projectlist">
+						<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+							<ui:param name="module" value="#{editor.getDashboardList()}" />
+							<ui:param name="label" value="Analytics" />
+							<ui:param name="labels" value="Analytics" />
+							<ui:param name="style" value="overflow-x:hidden;" />
+							<ui:define name="specificPanel">
+								<p:commandButton id="create" type="button" title="create #{label}" icon="pi pi-pen-to-square" value="create" disabled="#{not editor.mayCreateView()}" onclick="PF('createDashboardPanel').show(this);return false;">
+								</p:commandButton>
+							</ui:define>
+						</ui:decorate>
+					</div>
+				</h:panelGroup>
+				<p:focus for="nameField" />
+			</ui:fragment>
+		</p:panel>
+	</h:form>
+	<h:form id="createViewForm">
+		<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="createViewPanel" styleClass="fieldset" appendToBody="true">
+			<h:panelGroup id="createPanel" styleClass="labeledForm">
+				<span class="label">Name:</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:inputText styleClass="gma-input input" value="#{editor.viewSettingsEditor.entity.name}" required="true" style="" placeholder="enter new name.." validator="#{editor.validateViewName}">
+						<p:clientValidator event="keyup" />
+					</p:inputText>
+				</ui:decorate>
+				<span class="label">Cube:</span>
+				<p:selectOneMenu value="#{editor.viewSettingsEditor.cubeSelector.selection}" required="true" filter="true" filterMatchMode="contains" style="width:100%">
+					<f:selectItems value="#{editor.viewSettingsEditor.cubeSelector.selectionRoot}" var="item" itemValue="#{item}" itemLabel="#{item.name}" />
+					<o:selectItemsIndexConverter />
+					<p:clientValidator event="select" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+			<div class="dialogActions">
+				<p:commandButton value="Create View" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="createPanel" update="createPanel" action="#{editor.saveView()}" validateClient="true" enabledByValidateClient="true" />
+			</div>
+		</p:overlayPanel>
+	</h:form>
+	<h:form id="createDashboardForm">
+		<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="createDashboardPanel" styleClass="fieldset" appendToBody="true">
+			<h:panelGroup id="createPanel" styleClass="labeledForm">
+				<span class="label">Name:</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:inputText styleClass="gma-input input" value="#{editor.createDashboardEditor.name}" required="true" style="" placeholder="enter new name.." validator="#{editor.validateDashboardName}">
+						<p:clientValidator event="keyup" />
+					</p:inputText>
+				</ui:decorate>
+			</h:panelGroup>
+			<div class="dialogActions">
+				<p:commandButton value="Create Dashboard" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="createPanel" update="createPanel" action="#{editor.saveDashboard()}" validateClient="true" enabledByValidateClient="true" />
+			</div>
+		</p:overlayPanel>
+	</h:form>
+
+
+
+
+
+</ui:composition>

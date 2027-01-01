@@ -1,0 +1,153 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+    <h:form id="dimensionPanel" enctype="multipart/form-data">
+        <p:panel rendered="#{editor.selectedDimension.managed}" visible="#{editor.dimensionPanel.expanded}" widgetVar="#{editor.dimensionPanel.clientWidgetVar}" styleClass="settingsPanel centralEditor tabsPanel dimensionEdit" closable="false" closeSpeed="0" toggleSpeed="0" style="height:calc(100vh - 120px);overflow-y:auto;width:660px;">
+
+
+            <ui:param name="selector" value="#{editor.getSelectedDimensionSelector()}" />
+            <ui:param name="dimension" value="#{editor.selectedDimension}" />
+
+            <f:facet name="header">
+                <h:panelGroup id="cockpit" layout="block" styleClass="actionBar centerHeader">
+
+                    <div class="panel" style="display:grid;grid-auto-flow:column;align-items:center;">
+                        <!-- shown only while the page collapses this editor for a dynamic element or attribute (default.css, View page) -->
+                        <a href="#" class="ui-commandlink ui-widget commandLink icon-x centerColumnToggle" onclick="toggleCenterColumn(); return false;">
+                            <span class="material-symbols-outlined expand" title="show the dimension editor">left_panel_open</span>
+                            <span class="material-symbols-outlined collapse" title="hide the dimension editor">left_panel_close</span>
+                        </a>
+                        <h:outputText value="#{editor.selectedDimension.entity.friendlyName}" styleClass="tabs active dimensionName" style="width:200px;" />
+                    </div>
+                    <div class="areaTabs" style="display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;margin-right:63px;">
+                        <h:panelGroup rendered="#{security.hasManagePermission()}">
+                            <ui:repeat value="#{selector.areas}" var="area">
+                                <p:commandLink style="display:inline-block;text-align:center;" action="#{selector.setActiveArea(area)}" process="@this" update="@form">
+                                    <h:outputText styleClass="ellipsis tabs #{selector.activeArea == area ? 'active' : ''}" value="#{area}" />
+                                </p:commandLink>
+                            </ui:repeat>
+                        </h:panelGroup>
+                    </div>
+
+                    <h:panelGroup styleClass="headerIcons" style="display:grid;grid-template-columns: repeat(4, max-content);">
+                        <colibri:helpLink topic="view-dimension-editor" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+                        <p:commandLink type="submit" title="sync" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save notInStrip" style="" process="@this" update="#{selector.activeArea == Areas.SELECT ? 'selection' : '@none'}" actionListener="#{editor.applyDimensionEditor()}">
+                            <span class="material-symbols-outlined">sync</span>
+                        </p:commandLink>
+                        <p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save notInStrip" style="" process="@this" update="@none" actionListener="#{editor.applyDimensionEditor()}" action="#{editor.dimensionPanel.setPanelExpanded(false)}">
+                            <span class="material-symbols-outlined">done</span>
+                        </p:commandLink>
+                        <p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{editor.dimensionPanel.setPanelExpanded(false)}">
+                            <span class="material-symbols-outlined">close</span>
+                        </p:commandLink>
+
+                    </h:panelGroup>
+
+
+                </h:panelGroup>
+            </f:facet>
+
+            <p:importConstants type="com.proclos.colibriweb.editors.olap.ElementSelector" var="Areas" />
+            <c:if test="#{selector.activeArea == Areas.SELECT}">
+                <div style="box-sizing:border-box;padding:var(--padding);display:grid;grid-gap:5px;grid-template-columns: 1fr max-content 1fr;justify-items: baseline;align-items: start;">
+                    <h:panelGroup styleClass="previewPanel">
+                        <p:divider id="availableCount" align="center">
+                            <span class="ui-tag">Available (#{selector.treeModel.count()})</span>
+                        </p:divider>
+                        <div style="height:calc(100vh - 250px)">
+                            <ui:include src="/KJUB/project/elements/dimensionEditor/dimensionTree.xhtml">
+                                <ui:param name="elementSelection" value="#{selector}" />
+                                <ui:param name="treeModel" value="#{selector.treeModel}" />
+                                <ui:param name="attributeSelector" value="#{selector.attributeTreeSelector}" />
+                                <ui:param name="selectable" value="true" />
+                                <ui:param name="inspectable" value="true" />
+                                <ui:param name="showFormat" value="#{selector.showFormat}" />
+                                <ui:param name="locale" value="#{editor.entity.locale}" />
+                            </ui:include>
+                        </div>
+                    </h:panelGroup>
+                    <!-- the move icons do nothing for a dynamic element's content: hidden while it is shown -->
+                    <h:panelGroup id="iconColumn" layout="block" styleClass="#{empty selector.inspectModel ? '' : 'inspectHidden'}">
+                        <ui:include src="/KJUB/project/elements/dimensionEditor/iconPanel.xhtml">
+                            <ui:param name="elementSelection" value="#{selector}" />
+                        </ui:include>
+                    </h:panelGroup>
+                    <h:panelGroup styleClass="previewPanel" style="position:relative;">
+                        <!-- content of a dynamic element (context menu "Show Content"), over the selection table -->
+                        <h:panelGroup id="inspect" layout="block" styleClass="inspectOverlay #{empty selector.inspectModel ? '' : 'open'}">
+                            <ui:fragment rendered="#{not empty selector.inspectModel}">
+                                <div class="inspectHeader">
+                                    <p:divider align="center">
+                                        <span class="ui-tag" title="Content of #{selector.inspectModel.dimension.name}">Content of #{selector.inspectModel.dimension.name}</span>
+                                    </p:divider>
+                                    <p:commandButton value="Close" icon="pi pi-times" title="close the content and return to the selection" process="@this" update="inspect iconColumn" actionListener="#{selector.closeInspect()}" styleClass="inspectClose" />
+                                </div>
+                                <div style="height:calc(100vh - 240px)">
+                                    <f:subview id="inspectTree">
+                                        <ui:include src="/KJUB/project/elements/dimensionEditor/dimensionTree.xhtml">
+                                            <ui:param name="elementSelection" value="#{selector}" />
+                                            <ui:param name="treeModel" value="#{selector.inspectModel}" />
+                                            <ui:param name="selectable" value="false" />
+                                            <ui:param name="showFormat" value="false" />
+                                            <ui:param name="locale" value="#{editor.entity.locale}" />
+                                        </ui:include>
+                                    </f:subview>
+                                </div>
+                            </ui:fragment>
+                        </h:panelGroup>
+                        <p:divider id="selectedCount" align="center">
+                            <span class="ui-tag">Selected (#{selector.count()})</span>
+                        </p:divider>
+                        <div style="height:calc(100vh - 240px)">
+                            <ui:include src="/KJUB/project/elements/dimensionEditor/dimensionTable.xhtml">
+                                <ui:param name="elementSelection" value="#{selector}" />
+                                <ui:param name="attributeSelector" value="#{selector.attributeListSelector}" />
+                            </ui:include>
+                        </div>
+                    </h:panelGroup>
+                </div>
+            </c:if>
+            <c:if test="#{selector.activeArea == Areas.MANAGE}">
+                <p:divider align="center" style="margin-bottom: 20px;">
+                    <span class="ui-tag">Dynamic Elements</span>
+                </p:divider>
+                <div class="previewPanel" style="height:250px;overflow-x:hidden;">
+                    <ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+                        <ui:param name="module" value="#{dimension.getDynamicElementList()}" />
+                        <ui:param name="label" value="Dynamic Elements" />
+                        <ui:param name="labels" value="Dynamic Elements" />
+                        <ui:param name="style" value="overflow-x:hidden;" />
+                        <ui:define name="link">
+                            <h:outputText value="#{col.eval(result)}" />
+                        </ui:define>
+                        <ui:define name="specificPanel">
+                            <p:commandButton icon="pi pi-pen-to-square" action="#{editor.editDynamicElement(null)}" process="@this" title="create #{label}" rendered="#{editor.allowCreation()}" value="create">
+                            </p:commandButton>
+                        </ui:define>
+                    </ui:decorate>
+                </div>
+                <p:divider align="center" style="margin-top:30px; margin-bottom: 20px;">
+                    <span class="ui-tag">Attributes</span>
+                </p:divider>
+                <div class="previewPanel" style="height:250px;overflow-x:hidden;">
+                    <ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+                        <ui:param name="module" value="#{dimension.getAttributeList()}" />
+                        <ui:param name="label" value="Attributes" />
+                        <ui:param name="labels" value="Attributes" />
+                        <ui:param name="style" value="overflow-x:hidden;" />
+                        <ui:define name="link">
+                            <h:outputText value="#{col.eval(result)}" />
+                        </ui:define>
+                        <ui:define name="specificPanel">
+                            <p:commandButton icon="pi pi-pen-to-square" action="#{editor.openAttribute(null)}" process="@this" title="create #{label}" rendered="#{editor.allowCreation()}" value="create">
+                            </p:commandButton>
+                        </ui:define>
+                    </ui:decorate>
+                </div>
+            </c:if>
+
+        </p:panel>
+    </h:form>
+
+
+</ui:composition>

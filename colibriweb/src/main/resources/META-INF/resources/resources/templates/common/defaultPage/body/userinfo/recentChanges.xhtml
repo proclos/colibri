@@ -1,0 +1,63 @@
+<!-- "Recent changes" in the page header: the user's own changes of this scope with Compare, Undo and Redo (RecentChanges) -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces" xmlns:colibri="http://proclos.com/colibri">
+	<p:commandButton id="recentChangesButton" type="button" icon="pi pi-history" title="Recent changes" ariaLabel="Recent changes" onclick="PF('recentChanges').show(this);return false;" />
+	<p:overlayPanel id="recentChanges" widgetVar="recentChanges" showCloseIcon="true" styleClass="recentChanges panel" dynamic="true" modal="true">
+		<p:ajax event="show" process="@this" update="recentChangesList" listener="#{recentChanges.load()}" />
+		<h:panelGroup id="recentChangesList" layout="block" styleClass="recentChanges__content">
+			<div class="header recentChanges__head">
+				<h2 class="headline">Recent changes</h2>
+				<ui:fragment rendered="#{userSession.currentScope.name eq 'kjub'}">
+					<colibri:helpLink topic="recent-changes" styleClass="commandLink icon-x" />
+				</ui:fragment>
+				<p:selectOneMenu value="#{recentChanges.filter}" ariaLabel="Made in" title="Where the change was made">
+					<f:selectItem itemLabel="All" itemValue="#{null}" noSelectionOption="true" />
+					<f:selectItem itemLabel="Here" itemValue="WEB" />
+					<f:selectItem itemLabel="AI assistant" itemValue="MCP" />
+					<f:selectItem itemLabel="API" itemValue="REST" />
+					<p:ajax process="@this" update="recentChangesList" listener="#{recentChanges.load()}" />
+				</p:selectOneMenu>
+			</div>
+			<h:panelGroup layout="block" styleClass="recentChanges__none" rendered="#{empty recentChanges.rows}">No changes yet. Your saves and deletes show up here.</h:panelGroup>
+			<div class="recentChanges__rows">
+				<ui:repeat value="#{recentChanges.rows}" var="row">
+					<h:panelGroup layout="block" styleClass="recentChanges__day" rendered="#{not empty row.day}">#{row.day}</h:panelGroup>
+					<div class="recentChanges__row #{row.undone ? 'undone' : ''}">
+						<span class="recentChanges__time">#{row.time}</span>
+						<span class="recentChanges__what" title="#{row.type} #{row.name}#{empty row.place ? '' : ', project '}#{row.place}"><span class="recentChanges__type">#{row.type}</span> #{row.name}</span>
+						<span class="recentChanges__action">#{row.undone ? 'undone' : row.action}<h:outputText styleClass="recentChanges__mark" value="#{row.mark}" title="#{row.mark eq 'AI' ? 'made by an AI assistant for you' : 'made through the API'}" rendered="#{not empty row.mark}" /></span>
+						<p:commandLink styleClass="recentChanges__link" value="#{recentChanges.isCompared(row.id) ? 'Hide' : 'Compare'}" action="#{recentChanges.compare(row.id)}" process="@this" update="@form:recentChangesList" />
+						<ui:fragment rendered="#{empty row.problem}">
+							<button type="button" class="recentChanges__link" onclick="undoBar.run(this, #{row.id}, #{row.undone});">#{row.undone ? 'Redo' : 'Undo'}</button>
+						</ui:fragment>
+						<h:panelGroup styleClass="recentChanges__problem" rendered="#{not empty row.problem}">#{row.problem}</h:panelGroup>
+					</div>
+					<ui:fragment rendered="#{recentChanges.isCompared(row.id)}">
+						<div class="recentChanges__comparison">
+							<ui:repeat value="#{recentChanges.comparison}" var="c">
+								<div class="recentChanges__object">#{c.object()} #{c.action()}</div>
+								<h:panelGroup layout="block" rendered="#{not empty c.note()}">#{c.note()}</h:panelGroup>
+								<ui:fragment rendered="#{not empty c.fields()}">
+									<table>
+										<thead><tr><th>Setting</th><th>Before</th><th>After</th></tr></thead>
+										<tbody>
+											<ui:repeat value="#{c.fields()}" var="field">
+												<tr>
+													<td>#{field.part()}#{empty field.part() ? '' : ': '}#{field.field()}</td>
+													<td>#{field.before()}</td>
+													<td>#{field.after()}</td>
+												</tr>
+											</ui:repeat>
+										</tbody>
+									</table>
+								</ui:fragment>
+								<ui:fragment rendered="#{not empty c.xmlDiff()}">
+									<div class="recentChanges__diff"><ui:repeat value="#{recentChanges.lines(c)}" var="line"><div class="#{line.style()}">#{line.text()}</div></ui:repeat></div>
+								</ui:fragment>
+							</ui:repeat>
+						</div>
+					</ui:fragment>
+				</ui:repeat>
+			</div>
+		</h:panelGroup>
+	</p:overlayPanel>
+</ui:composition>

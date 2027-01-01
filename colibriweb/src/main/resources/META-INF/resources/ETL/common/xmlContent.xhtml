@@ -1,0 +1,23 @@
+<!DOCTYPE composition
+	PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core"
+	xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions">
+
+	<p:panel id="codearea" style="grid-area:content;display:grid;height:100%;" rendered="#{editor.xmlMode}">
+		<f:facet name="header" styleClass="settingsHeadline">
+			<div
+				style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr max-content;align-items:center;">
+				<h:outputText styleClass="headline" value="XML Content" />
+				<span />
+				<span />
+			</div>
+		</f:facet>
+
+		<pe:codeMirror id="codeMirror" mode="xml" value="#{xmlSource}" lineNumbers="true" matchBrackets="true" />
+
+
+	</p:panel>
+
+
+
+</ui:composition>

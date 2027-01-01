@@ -1,0 +1,118 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{connectionModule.takeScope()}" />
+		<o:viewParam name="id" value="#{connectionModule.editor.id}" />
+		<f:viewAction action="#{connectionModule.takeScope()}" />
+	</f:metadata>
+	<!--============================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-header											-->
+	<!--========================================================-->
+	<ui:define name="head">
+		<h:outputStylesheet name="etlcomponent.css" library="css/default" target="head" />
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="connection connectionPage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:connection" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="connection" />
+		<c:set var="panelMode" value="fixed fluid collapsible" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<!--====================================================-->
+		<!-- content: center-area, variable-size				-->
+		<!--====================================================-->
+
+		<ui:include src="/ETL/panels/settingsEditor.xhtml">
+			<ui:param name="module" value="#{connectionModule}" />
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+			<ui:param name="entity" value="#{connectionModule.editor.entity}" />
+			<ui:param name="content" value="/ETL/connection/elements/settingsEditor/content.xhtml" />
+		</ui:include>
+
+		<ui:include src="/ETL/panels/logPanel.xhtml">
+			<ui:param name="module" value="#{connectionModule}" />
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+			<ui:param name="entity" value="#{connectionModule.editor.entity}" />
+			<ui:param name="headerPrefix" value="Connection " />
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("connection");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="left">
+		<ui:include src="/ETL/panels/settingsPanel.xhtml">
+			<ui:param name="module" value="#{connectionModule}" />
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+			<ui:param name="content" value="/ETL/connection/elements/settingsPanel/content.xhtml" />
+			<ui:param name="updates" value=":settingsEditor:config" />
+		</ui:include>
+	</ui:define>
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+			<ui:param name="componentName" value="#{connectionModule.editor.entity.name}" />
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="additionalPanels">
+		<ui:include src="/ETL/panels/flowGraph.xhtml">
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+			<ui:param name="entity" value="#{connectionModule.editor.entity}" />
+		</ui:include>
+		<ui:include src="/ETL/panels/dataPreview.xhtml">
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+		<ui:include src="/ETL/panels/actionPanel.xhtml">
+			<ui:param name="editor" value="#{connectionModule.editor}" />
+			<ui:param name="entity" value="#{connectionModule.editor.entity}" />
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

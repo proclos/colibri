@@ -1,0 +1,46 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<span class="label">Label</span>
+	<p:inputNumber inputStyleClass="gma-input input" value="#{module.instance.label}" thousandSeparator="" decimalPlaces="4">
+		<p:ajax process="@this" event="change" update="preview pattern" />
+	</p:inputNumber>
+
+	<span class="label">Currency</span>
+	<p:commandLink action="#{module.instance.setCurrencyUsed(not module.instance.currencyUsed)}" process="@this" update="@this" styleClass="commandLink icon-x" style="">
+		<span class="material-symbols-outlined">#{module.instance.currencyUsed ? 'check_box' : 'check_box_outline_blank'}</span>
+	</p:commandLink>
+
+	<span class="label">Grouping</span>
+	<p:commandLink action="#{module.instance.setGroupingUsed(not module.instance.groupingUsed)}" process="@this" update="@this" styleClass="commandLink icon-x" style="">
+		<span class="material-symbols-outlined">#{module.instance.groupingUsed ? 'check_box' : 'check_box_outline_blank'}</span>
+	</p:commandLink>
+
+	<span class="label">Percentage</span>
+	<p:commandLink action="#{module.instance.setPercentUsed(not module.instance.percentUsed)}" process="@this" update="@this" styleClass="commandLink icon-x" style="">
+		<span class="material-symbols-outlined">#{module.instance.percentUsed ? 'check_box' : 'check_box_outline_blank'}</span>
+	</p:commandLink>
+
+	<span class="label">Min Integer Digits</span>
+	<p:spinner value="#{module.instance.minimumIntegerDigits}" min="0" max="9" size="1">
+		<p:ajax global="true" process="@this" update="preview pattern" event="change" />
+	</p:spinner>
+
+	<span class="label">Min Fraction Digits</span>
+	<p:spinner value="#{module.instance.minimumFractionDigits}" min="0" max="9" size="1">
+		<p:ajax global="true" process="@this" update="preview pattern" event="change" />
+	</p:spinner>
+
+	<span class="label">Max Fraction Digits</span>
+	<p:spinner value="#{module.instance.maximumFractionDigits}" min="0" max="9" size="1">
+		<p:ajax global="true" process="@this" update="preview pattern" event="change" />
+	</p:spinner>
+
+	<span class="label">Pattern</span>
+	<h:outputText id="pattern" styleClass="value" value="#{module.instance.getRawPattern()}" />
+
+	<span class="label">Preview</span>
+	<h:outputText id="preview" styleClass="value" value="#{module.config.label}: #{module.instance.getLabel(module.getLocale())}" />
+
+
+</ui:composition>

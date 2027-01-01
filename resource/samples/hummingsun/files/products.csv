@@ -1,0 +1,15 @@
+product,family,kwp,kwh,list_price,cost_ratio,lead_days,weight_home,weight_business,article,kw
+PV 5 kWp,Solar,5,0,7900,0.72,40,30,0,HS-PV05,
+PV 10 kWp,Solar,10,0,14500,0.71,45,50,10,HS-PV10,
+PV 15 kWp,Solar,15,0,20500,0.70,50,20,35,HS-PV15,
+PV 30 kWp,Solar,30,0,38000,0.69,60,0,55,HS-PV30,
+Battery 5 kWh,Storage,0,5,5200,0.74,30,30,10,HS-BAT05,
+Battery 10 kWh,Storage,0,10,9200,0.73,30,50,40,HS-BAT10,
+Battery 15 kWh,Storage,0,15,12900,0.72,35,20,50,HS-BAT15,
+Air heat pump 8 kW,Heat pumps,0,0,17500,0.70,55,50,10,HS-HPA08,8
+Air heat pump 12 kW,Heat pumps,0,0,21900,0.69,60,30,50,HS-HPA12,12
+Ground heat pump 10 kW,Heat pumps,0,0,31500,0.68,80,20,40,HS-HPG10,10
+Wallbox 11 kW,Wallboxes,0,0,1450,0.64,14,80,40,HS-WB11,11
+Wallbox 22 kW,Wallboxes,0,0,1950,0.63,14,20,60,HS-WB22,22
+Service contract,Service,0,0,290,0.45,0,70,60,HS-SVC,
+Repair visit,Service,0,0,380,0.55,0,30,40,HS-REP,

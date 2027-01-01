@@ -1,0 +1,42 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<h:form id="drillThrough" enctype="multipart/form-data" style="max-width: var(--panel-width);">
+		<p:remoteCommand name="waitForDrillthrough" process="@this" update="@this" global="true" actionListener="#{editor.waitForDrillthrough()}" />
+		<p:panel visible="#{editor.drillPanel.expanded}" closable="false" widgetVar="#{editor.drillPanel.clientWidgetVar}" styleClass="drillPanel centralEditor panel" style="height:calc(100vh - 126px);overflow-y:auto;">
+
+			<f:facet name="header">
+				<h:panelGroup id="cockpit" layout="block" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr max-content max-content;align-items:center;width:100%">
+
+					<div class="panel filterPanel" style="display:grid;grid-gap:20px;grid-template-columns:repeat(2,max-content);align-items:center;padding:var(--padding);">
+						<p:commandLink id="reloadButton" title="calculate Drillthrough" action="#{editor.executeDrillthrough()}" process="@this" update="@form" styleClass="commandLink icon-x" global="true">
+							<span class="material-symbols-outlined" style="transform:rotate(0deg);animation-name:loading;animation-duration: 1.2s;animation-iteration-count:10;animation-timing-function:linear;">refresh</span>
+						</p:commandLink>
+						<h:panelGroup layout="block" styleClass="" style="display:grid;grid-gap:10px;grid-template-columns:repeat(2,max-content);align-items:center;padding:var(--padding);">
+							<span class="label" style="">Drillthrough Size:</span>
+							<p:spinner value="#{editor.drillthroughSampleSize}" readonly="false" min="0" max="99999" size="5" stepFactor="10000" required="true" style="">
+								<p:ajax event="change" process="@this" update="@none" />
+							</p:spinner>
+						</h:panelGroup>
+					</div>
+					<div style="display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;">
+					</div>
+
+					<colibri:helpLink topic="drillthrough" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+					<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.drillPanel.setPanelExpanded(false)}">
+						<span class="material-symbols-outlined">close</span>
+					</p:commandLink>
+
+
+				</h:panelGroup>
+			</f:facet>
+			<div style="max-height:calc(100vh - 180px)">
+				<ui:include src="/ETL/panels/previewTable.xhtml">
+					<ui:param name="storeHelper" value="#{editor.storeHelper}" />
+				</ui:include>
+				<p:focus for="drillThrough:preview:globalFilter" />
+			</div>
+		</p:panel>
+	</h:form>
+
+</ui:composition>

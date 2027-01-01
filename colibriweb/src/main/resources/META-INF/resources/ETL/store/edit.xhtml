@@ -1,0 +1,81 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{storeModule.takeScope()}" />
+		<o:viewParam name="id" value="#{storeModule.editor.id}" />
+		<f:viewAction action="#{storeModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="store storePage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:store" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="store" />
+		<c:set var="panelMode" value="fixed" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+		<ui:include src="/ETL/panels/dataPreview.xhtml">
+			<ui:param name="editor" value="#{storeModule.editor}" />
+		</ui:include>
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("store");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+	<ui:define name="left">
+		<ui:include src="/ETL/store/elements/settingsPanel/content.xhtml">
+			<ui:param name="module" value="#{storeModule}" />
+			<ui:param name="editor" value="#{storeModule.editor}" />
+			<ui:param name="entity" value="#{storeModule.editor.entity}" />
+		</ui:include>
+	</ui:define>
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+			<ui:param name="componentName" value="#{storeModule.editor.entity.tableName}" />
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

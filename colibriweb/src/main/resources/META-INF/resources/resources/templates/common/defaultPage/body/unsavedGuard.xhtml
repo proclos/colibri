@@ -1,0 +1,6 @@
+<!-- Marker for the "leave page?" question of component.js. Param: unsaved (the page has changes the user could save). -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+	<h:panelGroup id="unsavedGuard" styleClass="unsavedGuard #{unsaved ? 'unsaved' : ''}" style="display:none;">
+		<p:autoUpdate />
+	</h:panelGroup>
+</ui:composition>

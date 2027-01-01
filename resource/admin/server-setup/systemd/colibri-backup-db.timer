@@ -1,0 +1,9 @@
+[Unit]
+Description=colibri: daily dump of the colibri database before midnight
+
+[Timer]
+OnCalendar=*-*-* 23:50:00 Europe/Vienna
+Persistent=true
+
+[Install]
+WantedBy=timers.target

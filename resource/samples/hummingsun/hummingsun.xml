@@ -1,0 +1,1700 @@
+<project name="Hummingsun" active="true" tags="sample, start" contactPerson="" contactOnError="">
+  <creator><![CDATA[colibri]]></creator>
+  <headers>
+    <header name="comment">
+      <comment><![CDATA[Hummingsun, a fictitious installer of solar panels, batteries, heat pumps and wallboxes in Austria: orders, revenue, budget and installations since 2019.]]></comment>
+    </header>
+  </headers>
+  <variables>
+    <variable name="seed">
+      <comment><![CDATA[The seed of the generated orders: the same seed gives the same orders on every installation.]]></comment>
+      <default>hummingsun1</default>
+    </variable>
+  </variables>
+  <connections>
+    <connection name="towns_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/hummingsun/towns.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="products_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/hummingsun/products.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="advisers_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/hummingsun/advisers.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="states_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/hummingsun/states.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="teams_file" type="File" tags="">
+      <location>FileSystem</location>
+      <database>samples/hummingsun/teams.csv</database>
+      <header>true</header>
+      <delimiter>,</delimiter>
+      <quote>"</quote>
+      <encoding>UTF-8</encoding>
+    </connection>
+    <connection name="drill" type="ColibriDrill" tags="">
+      <comment>The installation's drill database: the base tables and the generated orders in schema Hummingsun.</comment>
+    </connection>
+    <connection name="olap" type="Olap" tags="">
+      <database>Hummingsun</database>
+      <comment>The OLAP database Hummingsun: cubes Sales, Installations and Sales plan.</comment>
+    </connection>
+  </connections>
+  <extracts>
+    <extract name="BaseTowns" type="File" tags="">
+      <connection nameref="towns_file" />
+      <comment>The base file towns.csv.</comment>
+    </extract>
+    <extract name="BaseProducts" type="File" tags="">
+      <connection nameref="products_file" />
+      <comment>The base file products.csv.</comment>
+    </extract>
+    <extract name="BaseAdvisers" type="File" tags="">
+      <connection nameref="advisers_file" />
+      <comment>The base file advisers.csv.</comment>
+    </extract>
+    <extract name="BaseStates" type="File" tags="">
+      <connection nameref="states_file" />
+      <comment>The base file states.csv.</comment>
+    </extract>
+    <extract name="BaseTeams" type="File" tags="">
+      <connection nameref="teams_file" />
+      <comment>The base file teams.csv.</comment>
+    </extract>
+    <extract name="RegionTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, 'Austria' as child, 1 as weight, null as postcode, 'Österreich' as name_de,
+       'AT' as code, 'Vienna' as capital, null as team, 1 as o
+union all
+select 'Austria', s.state, 1, null, s.name_de, s.code, s.capital, null, 2
+  from "Hummingsun".base_states s where s.state in (select state from "Hummingsun".base_towns)
+union all
+select t.state, t.town, 1, t.postcode, t.name_de, null, null, t.team, 3 from "Hummingsun".base_towns t
+order by o, 1, 2]]></query>
+      <comment><![CDATA[The towns below their federal states below Austria. Attributes: Postcode and Team (the installation team) of the towns; Code (ISO 3166-2) and Capital of the states and Austria; German name of all.]]></comment>
+    </extract>
+    <extract name="ProductTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, 'All products' as child, 1 as weight, null::numeric as kwp, null::numeric as kwh,
+       null::numeric as kw, null as article, null::numeric as lead_days, 1 as o
+union all
+select 'All products', family, 1, null, null, null, null, null, 2 from "Hummingsun".base_products group by family
+union all
+select family, product, 1, nullif(kwp::numeric, 0), nullif(kwh::numeric, 0), nullif(kw::text, '')::numeric, article,
+       nullif(lead_days::numeric, 0), 3
+  from "Hummingsun".base_products
+order by o, 1, 2]]></query>
+      <comment><![CDATA[The products below their families (Solar, Storage, Heat pumps, Wallboxes, Service). Attributes of the products: Article number; kWp, kWh and kW (heat pumps: heating power, wallboxes: charging power), empty where they don't apply; Usual lead days (from order to installation; empty for service).]]></comment>
+    </extract>
+    <extract name="SegmentTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, 'All segments' as child, 1 as weight, null as product_range, 0 as o
+union all
+select 'All segments', s, 1, r, o
+  from (values ('Private homes', 'Home', 1), ('Farms', 'Business', 2), ('Small businesses', 'Business', 3),
+               ('Public buildings', 'Business', 4)) x(s, r, o)
+order by o]]></query>
+      <comment><![CDATA[The customer segments. Attribute Product range: Home (private homes) or Business (farms, small businesses and public buildings): the range of products offered to them.]]></comment>
+    </extract>
+    <extract name="ChannelTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select 'All channels' as parent, c as child, 1 as weight from unnest(array['Web enquiry', 'Partner', 'Trade fair', 'Referral']) with ordinality x(c, o) order by o]]></query>
+      <comment><![CDATA[Where the orders come from.]]></comment>
+    </extract>
+    <extract name="AdviserTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select 'All advisers' as parent, adviser as child, 1 as weight,
+       string_agg(distinct state, ', ') as states, min(since) as since,
+       lower(replace(adviser, ' ', '.')) || '@hummingsun.example' as email
+  from "Hummingsun".base_advisers group by adviser order by 2]]></query>
+      <comment><![CDATA[The sales advisers. Attributes: States (the federal states they serve), Since (the day they joined, yyyy-MM-dd), Email (fictitious addresses in the reserved domain hummingsun.example).]]></comment>
+    </extract>
+    <extract name="TeamTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select 'All teams' as parent, t.team as child, 1 as weight, b.base, b.crews,
+       string_agg(distinct t.state, ', ') as states
+  from "Hummingsun".base_towns t left join "Hummingsun".base_teams b on b.team = t.team
+ group by t.team, b.base, b.crews order by 2]]></query>
+      <comment><![CDATA[The installation teams. Attributes: Base (the town the team works from), Crews (its installation crews), States (the federal states it installs in).]]></comment>
+    </extract>
+    <extract name="MeasureTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, m as child, 1 as weight, u as unit, d as dated_by, o
+  from (values ('Orders', 'count', 'Order date', 1), ('Order intake', 'EUR', 'Order date', 2),
+               ('Discount', 'EUR', 'Order date', 3), ('List value', 'EUR', 'Order date', 4),
+               ('Revenue', 'EUR', 'Installation date', 5), ('Cost', 'EUR', 'Installation date', 6),
+               ('Margin', 'EUR', 'Installation date', 7)) x(m, u, d, o)
+union all select 'List value', 'Order intake', 1, 'EUR', 'Order date', 8
+union all select 'List value', 'Discount', 1, 'EUR', 'Order date', 9
+union all select 'Margin', 'Revenue', 1, 'EUR', 'Installation date', 10
+union all select 'Margin', 'Cost', -1, 'EUR', 'Installation date', 11
+order by o]]></query>
+      <comment><![CDATA[The measures of Sales; List value = Order intake + Discount, Margin = Revenue - Cost. Attributes: Unit; Dated by (Order date: the month the order was signed; Installation date: the month it was installed and invoiced).]]></comment>
+    </extract>
+    <extract name="InstallationMeasureTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, m as child, 1 as weight, u as unit
+  from (values ('Installations', 'count', 1), ('Installed kWp', 'kWp', 2), ('Storage kWh', 'kWh', 3),
+               ('Lead time days', 'days', 4), ('Reworks', 'count', 5)) x(m, u, o)
+ order by o]]></query>
+      <comment><![CDATA[The measures of Installations. Attribute: Unit.]]></comment>
+    </extract>
+    <extract name="TimeTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[with p as (
+  select null as parent, 'All years' as child, 0 as o, '' as k, date '2019-01-01' as first_day,
+         make_date((extract(year from current_date)::int + 1), 12, 31) as last_day,
+         '2019 to ' || (extract(year from current_date)::int + 1) as long_name
+  union all
+  select 'All years', y::text, 1, y::text, make_date(y, 1, 1), make_date(y, 12, 31), y::text
+    from generate_series(2019, (extract(year from current_date)::int + 1)) y
+  union all
+  select y::text, y || ' Q' || q, 2, y::text || q::text, make_date(y, q * 3 - 2, 1),
+         (make_date(y, q * 3 - 2, 1) + interval '3 months' - interval '1 day')::date,
+         to_char(make_date(y, q * 3 - 2, 1), 'FMMonth') || ' to ' || to_char(make_date(y, q * 3, 1), 'FMMonth YYYY')
+    from generate_series(2019, (extract(year from current_date)::int + 1)) y, generate_series(1, 4) q
+  union all
+  select to_char(m, 'YYYY') || ' Q' || extract(quarter from m), to_char(m, 'YYYY-MM'), 3, to_char(m, 'YYYY-MM'), m::date,
+         (m + interval '1 month' - interval '1 day')::date, to_char(m, 'FMMonth YYYY')
+    from generate_series(date '2019-01-01', make_date((extract(year from current_date)::int + 1), 12, 1), interval '1 month') m)
+select parent, child, 1 as weight, to_char(first_day, 'YYYY-MM-DD') as start_date, to_char(last_day, 'YYYY-MM-DD') as end_date,
+       (last_day - first_day + 1)::text as days, long_name
+  from p
+order by o, k]]></query>
+      <comment><![CDATA[The attributes of the periods the extract TimeCalendar builds: Start and End (the first and last day, yyyy-MM-dd), Days (the days in the period), Long name (March 2024, January to March 2024). The load TimeAttributes writes them.]]></comment>
+    </extract>
+    <extract name="TimeCalendar" type="Calendar" tags="">
+      <levels>
+        <root>
+          <pattern>'All years'</pattern>
+        </root>
+        <years>
+          <start>2019</start>
+          <end>+1</end>
+          <pattern>yyyy</pattern>
+        </years>
+        <quarters>
+          <pattern>yyyy 'Q'Q</pattern>
+        </quarters>
+        <months>
+          <pattern>yyyy-MM</pattern>
+        </months>
+      </levels>
+      <comment><![CDATA[The dimension Time: years from 2019 to the next year (to December: the budget plans the whole current year, Sales plan the next), quarters (2024 Q1), months (2024-03), below All years. The load keeps this calendar with the dimension, for KJUB's Timespan elements.]]></comment>
+    </extract>
+    <extract name="VersionTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, v as child, 1 as weight from (values ('Actual', 1), ('Budget', 2), ('Forecast', 3)) x(v, o) order by o]]></query>
+      <comment><![CDATA[Actual, Budget, Forecast.]]></comment>
+    </extract>
+    <extract name="PlanVersionTree" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select null as parent, v as child, 1 as weight from (values ('Actual', 1), ('Plan', 2), ('Scenario', 3), ('Plan - Actual', 4)) x(v, o)
+union all select 'Plan - Actual', 'Plan', 1
+union all select 'Plan - Actual', 'Actual', -1]]></query>
+      <comment><![CDATA[The versions of Sales plan: Actual (the real figures), the plan variants Plan and Scenario, and the comparison Plan - Actual.]]></comment>
+    </extract>
+    <extract name="PlanCells" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select 'Actual' as "Plan version", month as "Time", town as "Region", product as "Product", measure as "Measure",
+       sum(value) as value
+from "Hummingsun".generated_sales
+where version = 'Actual'
+group by month, town, product, measure]]></query>
+      <comment>The actual figures of Sales per month, town, product and measure, for the cube Sales plan. Its plan variants are written by planners in Views; a load of Actual keeps them.</comment>
+    </extract>
+    <extract name="SalesCells" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select version as "Version", month as "Time", town as "Region", product as "Product", segment as "Segment",
+       channel as "Channel", adviser as "Adviser", measure as "Measure", value
+from "Hummingsun".generated_sales]]></query>
+      <comment>The cells of the cube Sales: Actual, Budget and Forecast per month, town, product, segment, channel and adviser.</comment>
+    </extract>
+    <extract name="InstallationCells" type="Relational" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[select to_char(o.install_date, 'YYYY-MM') as "Time", o.town as "Region", o.product as "Product", o.team as "Team",
+       m.measure as "Installation measure", sum(m.value) as value
+from "Hummingsun".generated_orders o
+cross join lateral (values ('Installations', 1::numeric), ('Installed kWp', o.kwp), ('Storage kWh', o.kwh),
+                           ('Lead time days', o.lead_time::numeric), ('Reworks', o.rework::numeric)) m(measure, value)
+where o.installed and o.family <> 'Service' and m.value <> 0
+group by 1, 2, 3, 4, 5]]></query>
+      <comment>The installations completed per month, town, product and team: count, kWp, kWh, lead time in days (a sum), reworks.</comment>
+    </extract>
+  </extracts>
+  <transforms>
+    <transform name="Time" type="TreePC" tags="">
+      <sources>
+        <source nameref="TimeTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Start">
+            <input nameref="start_date" />
+          </attribute>
+          <attribute name="End">
+            <input nameref="end_date" />
+          </attribute>
+          <attribute name="Days">
+            <input nameref="days" />
+          </attribute>
+          <attribute name="Long name">
+            <input nameref="long_name" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Region" type="TreePC" tags="">
+      <sources>
+        <source nameref="RegionTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Postcode">
+            <input nameref="postcode" />
+          </attribute>
+          <attribute name="German name">
+            <input nameref="name_de" />
+          </attribute>
+          <attribute name="Code">
+            <input nameref="code" />
+          </attribute>
+          <attribute name="Capital">
+            <input nameref="capital" />
+          </attribute>
+          <attribute name="Team">
+            <input nameref="team" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Product" type="TreePC" tags="">
+      <sources>
+        <source nameref="ProductTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Article number">
+            <input nameref="article" />
+          </attribute>
+          <attribute name="kWp" type="numeric">
+            <input nameref="kwp" />
+          </attribute>
+          <attribute name="kWh" type="numeric">
+            <input nameref="kwh" />
+          </attribute>
+          <attribute name="kW" type="numeric">
+            <input nameref="kw" />
+          </attribute>
+          <attribute name="Usual lead days" type="numeric">
+            <input nameref="lead_days" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Segment" type="TreePC" tags="">
+      <sources>
+        <source nameref="SegmentTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Product range">
+            <input nameref="product_range" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Channel" type="TreePC" tags="">
+      <sources>
+        <source nameref="ChannelTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Adviser" type="TreePC" tags="">
+      <sources>
+        <source nameref="AdviserTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="States">
+            <input nameref="states" />
+          </attribute>
+          <attribute name="Since">
+            <input nameref="since" />
+          </attribute>
+          <attribute name="Email">
+            <input nameref="email" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Team" type="TreePC" tags="">
+      <sources>
+        <source nameref="TeamTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Base">
+            <input nameref="base" />
+          </attribute>
+          <attribute name="Crews">
+            <input nameref="crews" />
+          </attribute>
+          <attribute name="States">
+            <input nameref="states" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="Version" type="TreePC" tags="">
+      <sources>
+        <source nameref="VersionTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="PlanVersion" type="TreePC" tags="">
+      <sources>
+        <source nameref="PlanVersionTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+      </target>
+    </transform>
+    <transform name="Measure" type="TreePC" tags="">
+      <sources>
+        <source nameref="MeasureTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Unit">
+            <input nameref="unit" />
+          </attribute>
+          <attribute name="Dated by">
+            <input nameref="dated_by" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+    <transform name="InstallationMeasure" type="TreePC" tags="">
+      <sources>
+        <source nameref="InstallationMeasureTree" />
+      </sources>
+      <target>
+        <parent>
+          <input nameref="parent" />
+        </parent>
+        <child>
+          <input nameref="child" />
+        </child>
+        <weight>
+          <input nameref="weight" />
+        </weight>
+        <attributes>
+          <attribute name="Unit">
+            <input nameref="unit" />
+          </attribute>
+        </attributes>
+      </target>
+    </transform>
+  </transforms>
+  <loads>
+    <load name="BaseTowns" type="Relational" tags="">
+      <connection nameref="drill" />
+      <source nameref="BaseTowns" />
+      <mode>create</mode>
+      <table name="base_towns" schema="Hummingsun" />
+      <comment>Copies towns.csv into the drill database (dropped and created again each run).</comment>
+    </load>
+    <load name="BaseProducts" type="Relational" tags="">
+      <connection nameref="drill" />
+      <source nameref="BaseProducts" />
+      <mode>create</mode>
+      <table name="base_products" schema="Hummingsun" />
+      <comment>Copies products.csv into the drill database (dropped and created again each run).</comment>
+    </load>
+    <load name="BaseAdvisers" type="Relational" tags="">
+      <connection nameref="drill" />
+      <source nameref="BaseAdvisers" />
+      <mode>create</mode>
+      <table name="base_advisers" schema="Hummingsun" />
+      <comment>Copies advisers.csv into the drill database (dropped and created again each run).</comment>
+    </load>
+    <load name="BaseStates" type="Relational" tags="">
+      <connection nameref="drill" />
+      <source nameref="BaseStates" />
+      <mode>create</mode>
+      <table name="base_states" schema="Hummingsun" />
+      <comment>Copies states.csv into the drill database (dropped and created again each run).</comment>
+    </load>
+    <load name="BaseTeams" type="Relational" tags="">
+      <connection nameref="drill" />
+      <source nameref="BaseTeams" />
+      <mode>create</mode>
+      <table name="base_teams" schema="Hummingsun" />
+      <comment>Copies teams.csv into the drill database (dropped and created again each run).</comment>
+    </load>
+    <load name="CreateSchema" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query>create schema if not exists "Hummingsun"</query>
+      <comment>The schema of the base and generated tables, if missing.</comment>
+    </load>
+    <load name="CreateFunctions" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[create or replace function "Hummingsun".u(k text) returns float8 language sql immutable as
+'select (''x'' || substr(md5(k), 1, 8))::bit(32)::bigint / 4294967296.0']]></query>
+      <comment>u(key): a uniform number in [0, 1) from a hash of the key, the same on every installation.</comment>
+    </load>
+    <load name="DropViews" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[drop view if exists "Hummingsun".generate_sales, "Hummingsun".generate_orders cascade]]></query>
+      <comment><![CDATA[Drops the generation queries' views: they depend on the base tables, and their columns may change with the queries.]]></comment>
+    </load>
+    <load name="DropTables" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[drop table if exists "Hummingsun".generated_sales, "Hummingsun".generated_orders]]></query>
+      <comment><![CDATA[Drops the generated tables.]]></comment>
+    </load>
+    <load name="CreateOrdersView" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[create view "Hummingsun".generate_orders as
+-- Hummingsun: one row per order from January 2019 up to yesterday, with its installation (date, team, lead time,
+-- rework). The randomness is u(key), a hash of ${seed} and the keys: the same seed gives the same orders everywhere;
+-- the dates are relative to the current date. Plan: resource/doc-internal/plans/sample-data.md §3.
+with
+last as (select current_date - 1 as last_day),
+towns as (
+  select town, state, team, weight::numeric as w, sum(weight::numeric) over () as w_all from "Hummingsun".base_towns),
+products as (
+  select product, family, kwp::numeric as kwp, kwh::numeric as kwh, list_price::numeric as list_price,
+         cost_ratio::numeric as cost_ratio, lead_days::numeric as lead_days,
+         weight_home::numeric as w_home, weight_business::numeric as w_business
+  from "Hummingsun".base_products),
+advisers as (
+  select adviser, state, share::numeric as share, since::date as since,
+         coalesce(nullif(until, '')::date, date '9999-12-31') as until
+  from "Hummingsun".base_advisers),
+-- the product families: orders in 2019, growth per year (log), the orders' season (January to December)
+fam(family, orders_2019, trend, season) as (values
+  ('Solar',      850, 0.10, array[0.6, 0.8, 1.3, 1.5, 1.4, 1.1, 0.9, 0.8, 1.0, 1.0, 0.8, 0.5]),
+  ('Storage',    230, 0.16, array[0.7, 0.8, 1.2, 1.4, 1.3, 1.1, 0.9, 0.8, 1.0, 1.0, 0.9, 0.7]),
+  ('Heat pumps', 320, 0.15, array[0.9, 0.8, 0.9, 0.8, 0.7, 0.6, 0.6, 0.8, 1.3, 1.6, 1.5, 1.2]),
+  ('Wallboxes',  190, 0.22, array[0.9, 0.9, 1.0, 1.1, 1.1, 1.0, 1.0, 0.9, 1.0, 1.0, 1.0, 1.0]),
+  ('Service',    450, 0.12, array[1.2, 1.1, 1.0, 0.9, 0.9, 0.9, 0.8, 0.8, 1.0, 1.1, 1.1, 1.0])),
+-- the customer segments' shares per family
+seg(segment, ord, solar, storage, heat, wall, service) as (values
+  ('Private homes',    1, 0.70, 0.85, 0.86, 0.68, 0.74),
+  ('Farms',            2, 0.14, 0.08, 0.07, 0.05, 0.10),
+  ('Small businesses', 3, 0.12, 0.06, 0.05, 0.24, 0.13),
+  ('Public buildings', 4, 0.04, 0.01, 0.02, 0.03, 0.03)),
+-- the channels' shares; in Styria from March 2023 the partner network (roofers, electricians) brings most orders
+chan(channel, ord, w, w_styria) as (values
+  ('Web enquiry', 1, 0.38, 0.20), ('Partner', 2, 0.22, 0.55), ('Trade fair', 3, 0.10, 0.07), ('Referral', 4, 0.30, 0.18)),
+-- the advisers' habits: discount (share of the list price) and their own addition to the budget target
+adv(adviser, discount, target) as (values
+  ('Anna Huber', 0.04, 0.06), ('Lukas Bauer', 0.035, 0.05), ('Katharina Wagner', 0.04, 0.06),
+  ('Florian Gruber', 0.12, 0.10), ('Thomas Pichler', 0.045, 0.06), ('Sabine Moser', 0.04, 0.05),
+  ('Stefan Hofer', 0.05, 0.08), ('Julia Steiner', 0.04, 0.25), ('Martin Kofler', 0.04, 0.05),
+  ('Elena Mayr', 0.035, 0.07), ('Daniel Fink', 0.045, 0.06)),
+-- the installation teams: lead time factor and the share of installations that need rework
+team(team, lead_factor, rework) as (values
+  ('Team Vienna', 1.0, 0.03), ('Team Lower Austria', 1.0, 0.03), ('Team Upper Austria', 0.95, 0.025),
+  ('Team Styria', 1.05, 0.035), ('Team Carinthia', 1.35, 0.13), ('Team West', 1.0, 0.03)),
+-- list prices per family and year (index on the base price; later years keep the last one), cost ratio additions
+pidx(family, y, idx) as (values
+  ('Solar', 2019, 1.00), ('Solar', 2020, 0.97), ('Solar', 2021, 0.96), ('Solar', 2022, 1.12), ('Solar', 2023, 1.08),
+  ('Solar', 2024, 0.90), ('Solar', 2025, 0.84), ('Solar', 2026, 0.81),
+  ('Storage', 2019, 1.00), ('Storage', 2020, 0.95), ('Storage', 2021, 0.92), ('Storage', 2022, 1.02), ('Storage', 2023, 0.95),
+  ('Storage', 2024, 0.78), ('Storage', 2025, 0.68), ('Storage', 2026, 0.62),
+  ('Heat pumps', 2019, 1.00), ('Heat pumps', 2020, 1.02), ('Heat pumps', 2021, 1.05), ('Heat pumps', 2022, 1.18),
+  ('Heat pumps', 2023, 1.26), ('Heat pumps', 2024, 1.22), ('Heat pumps', 2025, 1.21), ('Heat pumps', 2026, 1.23),
+  ('Wallboxes', 2019, 1.00), ('Wallboxes', 2020, 0.96), ('Wallboxes', 2021, 0.93), ('Wallboxes', 2022, 0.95),
+  ('Wallboxes', 2023, 0.90), ('Wallboxes', 2024, 0.86), ('Wallboxes', 2025, 0.83), ('Wallboxes', 2026, 0.80),
+  ('Service', 2019, 1.00), ('Service', 2020, 1.02), ('Service', 2021, 1.04), ('Service', 2022, 1.09), ('Service', 2023, 1.16),
+  ('Service', 2024, 1.21), ('Service', 2025, 1.24), ('Service', 2026, 1.27)),
+cdrift(y, add) as (values (2022, 0.03), (2023, 0.02)),
+months as (
+  select m::date as m, extract(month from m)::int as mon,
+         case when m = date_trunc('month', l.last_day) then extract(day from l.last_day)::int
+              else extract(day from (m + interval '1 month' - interval '1 day'))::int end as days,
+         extract(day from (m + interval '1 month' - interval '1 day'))::int as days_in_month
+  from last l cross join generate_series(date '2019-01-01', date_trunc('month', l.last_day), interval '1 month') m),
+-- the expected orders per month, town and family: the family's level and growth, its season, the town's weight and
+-- the stories: the energy-price peak (Mar 2022 to Aug 2023), the heat-pump subsidy (2021 to June 2024, ending
+-- abruptly), heat pumps overtaking solar in the West, Styria's partner network (from March 2023)
+expected as (
+  select mo.m, mo.mon, mo.days, t.town, t.state, t.team, f.family,
+         f.orders_2019 / 12.0 * exp(f.trend * (mo.m - date '2019-01-01') / 365.25) * f.season[mo.mon] * t.w / t.w_all
+         * mo.days / mo.days_in_month
+         * case when mo.m between date '2022-03-01' and date '2023-08-01'
+                then case f.family when 'Storage' then 2.2 when 'Heat pumps' then 1.6 when 'Solar' then 1.4 else 1 end
+                else 1 end
+         * case when f.family <> 'Heat pumps' or mo.m < date '2021-01-01' then 1
+                when mo.m < date '2024-04-01' then 1.25 when mo.m < date '2024-07-01' then 2.4
+                when mo.m < date '2025-01-01' then 0.55 when mo.m < date '2026-01-01' then 0.85 else 1 end
+         * case when t.state in ('Tyrol', 'Vorarlberg')
+                then case f.family when 'Heat pumps' then power(1.15, (mo.m - date '2019-01-01') / 365.25)
+                                   when 'Solar' then power(0.95, (mo.m - date '2019-01-01') / 365.25) else 1 end
+                else 1 end
+         * case when t.state = 'Styria' and mo.m >= date '2023-03-01'
+                then 1 + 1.1 * least(1, (mo.m - date '2023-03-01') / 730.0) else 1 end
+         -- Lower Austria: Florian Gruber's discounts win orders
+         * case when t.state = 'Lower Austria' then 1.3 else 1 end as lambda
+  from months mo cross join towns t cross join fam f),
+counted as (
+  select e.*, floor(e.lambda * (0.8 + 0.4 * "Hummingsun".u('${seed}:n:' || e.m || ':' || e.town || ':' || e.family))
+                    + "Hummingsun".u('${seed}:r:' || e.m || ':' || e.town || ':' || e.family))::int as n
+  from expected e),
+drawn as (
+  select c.m, c.mon, c.town, c.state, c.team, c.family, k,
+         c.m + floor("Hummingsun".u('${seed}:d:' || c.m || ':' || c.town || ':' || c.family || ':' || k) * c.days)::int as order_date,
+         '${seed}:' || c.m || ':' || c.town || ':' || c.family || ':' || k as key
+  from counted c cross join generate_series(1, c.n) k),
+picked as (
+  select d.*, s.segment, p.product, ch.channel, a.adviser
+  from drawn d
+  cross join lateral (
+    select x.segment from (
+      select s.segment, s.ord, sum(case d.family when 'Solar' then s.solar when 'Storage' then s.storage
+                                    when 'Heat pumps' then s.heat when 'Wallboxes' then s.wall else s.service end)
+                              over (order by s.ord) as cum
+      from seg s) x
+    where x.cum >= "Hummingsun".u(d.key || ':s') * 0.9999 order by x.ord limit 1) s
+  cross join lateral (
+    select y.product from (
+      select p.product, sum(case when s.segment = 'Private homes' then p.w_home else p.w_business end) over (order by p.product)
+             / sum(case when s.segment = 'Private homes' then p.w_home else p.w_business end) over () as cum
+      from products p where p.family = d.family) y
+    where y.cum >= "Hummingsun".u(d.key || ':p') order by y.cum limit 1) p
+  cross join lateral (
+    select z.channel from (
+      select c.channel, c.ord,
+             sum(case when d.state = 'Styria' and d.m >= date '2023-03-01' then c.w_styria else c.w end
+                 * case when c.channel = 'Trade fair' and d.mon = 3 then 3 else 1 end) over (order by c.ord)
+             / sum(case when d.state = 'Styria' and d.m >= date '2023-03-01' then c.w_styria else c.w end
+                 * case when c.channel = 'Trade fair' and d.mon = 3 then 3 else 1 end) over () as cum
+      from chan c) z
+    where z.cum >= "Hummingsun".u(d.key || ':c') order by z.cum limit 1) ch
+  cross join lateral (
+    select v.adviser from (
+      select a.adviser, sum(a.share) over (order by a.adviser) / sum(a.share) over () as cum
+      from advisers a where a.state = d.state and d.order_date between a.since and a.until) v
+    where v.cum >= "Hummingsun".u(d.key || ':a') order by v.cum limit 1) a),
+priced as (
+  select pk.*, p.kwp, p.kwh, p.lead_days as base_lead,
+         round(p.list_price * ix.idx * (1 + ("Hummingsun".u(pk.key || ':l')::numeric - 0.5) * 0.08), -1) as list_value,
+         greatest(0, av.discount + ("Hummingsun".u(pk.key || ':x')::numeric - 0.5) * 0.04) as discount_rate,
+         p.list_price * ix.idx * (p.cost_ratio + coalesce(cd.add, 0)) * (1 + ("Hummingsun".u(pk.key || ':k')::numeric - 0.5) * 0.06) as cost_raw,
+         tm.lead_factor, tm.rework as rework_rate
+  from picked pk
+  join products p on p.product = pk.product
+  join pidx ix on ix.family = pk.family and ix.y = least(extract(year from pk.order_date)::int, 2026)
+  left join cdrift cd on cd.y = extract(year from pk.order_date)::int
+  join adv av on av.adviser = pk.adviser
+  join team tm on tm.team = pk.team),
+installed as (
+  select pr.*,
+         case when pr.family = 'Service' then 0
+              else round(pr.base_lead * pr.lead_factor
+                         * case when extract(month from pr.order_date) in (11, 12, 1, 2) then 1.4 else 1 end
+                         * case when pr.family in ('Heat pumps', 'Storage')
+                                 and pr.order_date between date '2022-03-01' and date '2023-08-31' then 1.8 else 1 end
+                         * (0.7 + 0.6 * "Hummingsun".u(pr.key || ':t')))::int end as lead_time,
+         pr.family <> 'Service' and "Hummingsun".u(pr.key || ':w') < pr.rework_rate as reworked
+  from priced pr)
+select 'HS-' || to_char(i.order_date, 'YYMM') || '-'
+       || lpad(row_number() over (partition by i.m order by i.order_date, i.town, i.family, i.k)::text, 4, '0') as order_id,
+       i.order_date, i.order_date + i.lead_time as install_date, i.order_date + i.lead_time <= l.last_day as installed,
+       i.town, i.state, i.team, i.family, i.product, i.segment, i.channel, i.adviser,
+       i.kwp, i.kwh, i.list_value, round(i.list_value * i.discount_rate, 2) as discount,
+       round(i.list_value * (1 - i.discount_rate), 2) as order_intake, round(i.cost_raw, 2) as cost,
+       case when i.family = 'Service' then null else i.lead_time end as lead_time,
+       case when i.reworked then 1 else 0 end as rework, case when i.reworked then round(i.cost_raw * 0.08, 2) else 0 end as rework_cost
+from installed i cross join last l]]></query>
+      <comment><![CDATA[The orders since 2019 up to yesterday as a view (seed ${seed}): one row per order with its installation.]]></comment>
+    </load>
+    <load name="Orders" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[create table "Hummingsun".generated_orders as select * from "Hummingsun".generate_orders]]></query>
+      <comment><![CDATA[Writes the generated orders into the table generated_orders.]]></comment>
+    </load>
+    <load name="CreateSalesView" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[create view "Hummingsun".generate_sales as
+-- Hummingsun: the cells of the cube Sales from the generated orders: Actual (orders, order intake and discount in the
+-- order's month; revenue and cost, with rework, in the month of the installation), Budget (the year before plus the
+-- company's target of 8 % and the adviser's own) and Forecast (the current year: Actual for the months before this
+-- one, the Budget scaled by the year's achievement so far for the others). Plan: resource/doc-internal/plans/sample-data.md §3.
+with
+last as (select current_date - 1 as last_day, date_trunc('month', current_date)::date as this_month,
+                extract(year from current_date - 1)::int as this_year),
+targets(adviser, target) as (values
+  ('Anna Huber', 0.06), ('Lukas Bauer', 0.05), ('Katharina Wagner', 0.06), ('Florian Gruber', 0.10),
+  ('Thomas Pichler', 0.06), ('Sabine Moser', 0.05), ('Stefan Hofer', 0.08), ('Julia Steiner', 0.25),
+  ('Martin Kofler', 0.05), ('Elena Mayr', 0.07), ('Daniel Fink', 0.06)),
+towns as (select town, state from "Hummingsun".base_towns),
+advisers as (
+  select adviser, state, share::numeric as share, since::date as since,
+         coalesce(nullif(until, '')::date, date '9999-12-31') as until
+  from "Hummingsun".base_advisers),
+actual as (
+  select to_char(o.order_date, 'YYYY-MM') as month, o.town, o.product, o.segment, o.channel, o.adviser, m.measure, m.value
+  from "Hummingsun".generated_orders o
+  cross join lateral (values ('Orders', 1::numeric), ('Order intake', o.order_intake), ('Discount', o.discount)) m(measure, value)
+  union all
+  select to_char(o.install_date, 'YYYY-MM'), o.town, o.product, o.segment, o.channel, o.adviser, m.measure, m.value
+  from "Hummingsun".generated_orders o
+  cross join lateral (values ('Revenue', o.order_intake), ('Cost', o.cost + o.rework_cost)) m(measure, value)
+  where o.installed),
+actual_cells as (
+  select month, town, product, segment, channel, adviser, measure, sum(value) as value
+  from actual group by month, town, product, segment, channel, adviser, measure),
+-- the budget of a year: each cell of the year before, raised by the targets; its adviser is drawn from those serving
+-- the town's state in that month (so Styria's budget is split between two advisers from March 2023)
+budget_cells as (
+  select b.y || '-' || b.mm as month, b.town, b.product, b.segment, b.channel, a.adviser, b.measure,
+         round(b.value * (1 + 0.08 + t.target), 2) as value
+  from (select left(c.month, 4)::int + 1 as y, substr(c.month, 6, 2) as mm, c.*
+        from actual_cells c cross join last l where left(c.month, 4)::int + 1 <= l.this_year) b
+  join towns tw on tw.town = b.town
+  cross join lateral (
+    select v.adviser from (
+      select a.adviser, sum(a.share) over (order by a.adviser) / sum(a.share) over () as cum
+      from advisers a
+      where a.state = tw.state and (b.y || '-' || b.mm || '-15')::date between a.since and a.until) v
+    where v.cum >= "Hummingsun".u('${seed}:b:' || b.month || ':' || b.town || ':' || b.product || ':' || b.segment
+                                 || ':' || b.channel || ':' || b.adviser)
+    order by v.cum limit 1) a
+  join targets t on t.adviser = a.adviser),
+-- the year's achievement so far per measure: Actual / Budget over the complete months of the current year;
+-- materialized: computed once, not for every row of the forecast
+achievement as materialized (
+  select b.measure, coalesce(sum(a.value) / nullif(sum(b.value), 0), 1) as ratio
+  from (select measure, sum(value) as value from budget_cells, last l
+        where left(month, 4)::int = l.this_year and (month || '-01')::date < l.this_month group by measure) b
+  left join (select measure, sum(value) as value from actual_cells, last l
+             where left(month, 4)::int = l.this_year and (month || '-01')::date < l.this_month group by measure) a
+         on a.measure = b.measure
+  group by b.measure),
+forecast_cells as (
+  select c.month, c.town, c.product, c.segment, c.channel, c.adviser, c.measure, c.value
+  from actual_cells c, last l where left(c.month, 4)::int = l.this_year and (c.month || '-01')::date < l.this_month
+  union all
+  select b.month, b.town, b.product, b.segment, b.channel, b.adviser, b.measure,
+         round(b.value * coalesce((select r.ratio from achievement r where r.measure = b.measure), 1), 2)
+  from budget_cells b, last l where left(b.month, 4)::int = l.this_year and (b.month || '-01')::date >= l.this_month)
+select 'Actual' as version, * from actual_cells
+union all select 'Budget', * from budget_cells
+union all select 'Forecast', * from forecast_cells]]></query>
+      <comment><![CDATA[The cells of the cube Sales from generated_orders as a view: Actual, Budget, Forecast.]]></comment>
+    </load>
+    <load name="SalesCells" type="RelationalSQL" tags="">
+      <connection nameref="drill" />
+      <query><![CDATA[create table "Hummingsun".generated_sales as select * from "Hummingsun".generate_sales]]></query>
+      <comment><![CDATA[Writes the cells of the cube Sales into the table generated_sales.]]></comment>
+    </load>
+    <load name="Time" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="TimeCalendar" />
+      <dimension name="Time" type="time" />
+      <meanings>
+        <meaning element="All years">Every year since 2019 added up.</meaning>
+      </meanings>
+    </load>
+    <load name="TimeAttributes" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Time" />
+      <dimension name="Time" type="time">
+        <elements mode="inactive" />
+        <consolidations mode="inactive" />
+        <attributes mode="update" />
+      </dimension>
+      <comment>Only the attributes of Time: a calendar has no pattern for a period's last day and number of days.</comment>
+    </load>
+    <load name="Region" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Region" />
+      <dimension name="Region" />
+      <meanings>
+        <meaning element="Vienna 21 Floridsdorf">A district of Vienna.</meaning>
+        <meaning element="Vienna 22 Donaustadt">A district of Vienna.</meaning>
+        <meaning element="Vienna 23 Liesing">A district of Vienna.</meaning>
+        <meaning element="Vienna 13 Hietzing">A district of Vienna.</meaning>
+      </meanings>
+    </load>
+    <load name="Product" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Product" />
+      <dimension name="Product" />
+      <meanings>
+        <meaning element="Service">Service contracts (yearly maintenance) and repair visits: sold, not installed.</meaning>
+        <meaning element="Storage">Home batteries that store solar power.</meaning>
+      </meanings>
+    </load>
+    <load name="Segment" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Segment" />
+      <dimension name="Segment" />
+    </load>
+    <load name="Channel" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Channel" />
+      <dimension name="Channel" />
+      <meanings>
+        <meaning element="Partner">Orders brought by partner firms, such as roofers and electricians.</meaning>
+        <meaning element="Referral">Orders from customers recommended by earlier customers.</meaning>
+        <meaning element="Web enquiry">Orders that began with an enquiry on the website.</meaning>
+      </meanings>
+    </load>
+    <load name="Adviser" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Adviser" />
+      <dimension name="Adviser" />
+    </load>
+    <load name="Team" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Team" />
+      <dimension name="Team" />
+      <meanings>
+        <meaning element="Team Vienna">Installs in Vienna and Burgenland.</meaning>
+        <meaning element="Team Upper Austria">Installs in Upper Austria and Salzburg.</meaning>
+        <meaning element="Team West">Installs in Tyrol and Vorarlberg.</meaning>
+      </meanings>
+    </load>
+    <load name="Version" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Version" />
+      <dimension name="Version" />
+      <meanings>
+        <meaning element="Budget">The plan, made before the year: the same month of the year before plus the company's target of 8 % and the adviser's own target.</meaning>
+        <meaning element="Forecast">Only the current year: Actual for the months that are over, the Budget scaled by the year's achievement so far for the others.</meaning>
+      </meanings>
+    </load>
+    <load name="PlanVersion" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="PlanVersion" />
+      <dimension name="Plan version" type="plan" master="Actual" />
+      <meanings>
+        <meaning element="Actual">The real figures, the same as Actual in Sales: loaded by the ETL project, never written by planners.</meaning>
+        <meaning element="Plan">A plan variant that planners write in Views, for example the next year's plan copied from this year's Actual plus a percentage.</meaning>
+        <meaning element="Scenario">A second plan variant, for an alternative to Plan.</meaning>
+        <meaning element="Plan - Actual">Plan minus Actual: positive where the plan is above the real figures. Read-only.</meaning>
+      </meanings>
+    </load>
+    <load name="Measure" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="Measure" />
+      <dimension name="Measure" type="measure" />
+      <meanings>
+        <meaning element="Orders">Orders signed in the month (count; the Budget's may have decimals).</meaning>
+        <meaning element="Order intake">The value of the orders signed in the month, in euros after discount, without VAT.</meaning>
+        <meaning element="Discount">The price reductions granted on the orders signed in the month, in euros.</meaning>
+        <meaning element="List value">Order intake + Discount: the month's orders at list prices. Discount / List value is the discount rate.</meaning>
+        <meaning element="Revenue">The value of the orders installed in the month, in euros without VAT (invoiced on installation); service contracts and repair visits in the month they were sold. Lags Order intake by the lead time.</meaning>
+        <meaning element="Cost">The cost of the orders installed in the month, in euros, including rework after installation.</meaning>
+        <meaning element="Margin">Revenue − Cost, in euros. Margin / Revenue is the margin rate.</meaning>
+      </meanings>
+    </load>
+    <load name="InstallationMeasure" type="Dimension" tags="">
+      <connection nameref="olap" />
+      <source nameref="InstallationMeasure" />
+      <dimension name="Installation measure" type="measure" />
+      <meanings>
+        <meaning element="Installations">Installations completed in the month (count).</meaning>
+        <meaning element="Installed kWp">The solar power installed, in kilowatt peak.</meaning>
+        <meaning element="Storage kWh">The battery capacity installed, in kilowatt hours.</meaning>
+        <meaning element="Lead time days">The days from order to installation, added up over the installations: never read alone; divided by Installations it is the average lead time.</meaning>
+        <meaning element="Reworks">Installations that had to be worked on again after completion (count).</meaning>
+      </meanings>
+    </load>
+    <load name="Sales" type="Cube" tags="">
+      <connection nameref="olap" />
+      <source nameref="SalesCells" />
+      <mode>update</mode>
+      <cube name="Sales" failSave="true" />
+    </load>
+    <load name="Installations" type="Cube" tags="">
+      <connection nameref="olap" />
+      <source nameref="InstallationCells" />
+      <mode>update</mode>
+      <cube name="Installations" failSave="true" />
+    </load>
+    <load name="SalesPlan" type="Cube" tags="">
+      <connection nameref="olap" />
+      <source nameref="PlanCells" />
+      <mode>update</mode>
+      <cube name="Sales plan" failSave="false" />
+    </load>
+  </loads>
+  <jobs>
+    <job name="Base" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="CreateSchema" />
+        <execution type="load" nameref="DropViews" />
+        <execution type="load" nameref="BaseTowns" />
+        <execution type="load" nameref="BaseProducts" />
+        <execution type="load" nameref="BaseAdvisers" />
+        <execution type="load" nameref="BaseStates" />
+        <execution type="load" nameref="BaseTeams" />
+        <execution type="load" nameref="CreateFunctions" />
+      </executions>
+      <comment>The base files into tables of the drill database (schema Hummingsun), and the hash function u(key).</comment>
+    </job>
+    <job name="Generate" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="DropViews" />
+        <execution type="load" nameref="DropTables" />
+        <execution type="load" nameref="CreateOrdersView" />
+        <execution type="load" nameref="Orders" />
+        <execution type="load" nameref="CreateSalesView" />
+        <execution type="load" nameref="SalesCells" />
+      </executions>
+      <comment>The orders since 2019 up to yesterday (seed ${seed}) and the cells of the cube Sales, as tables of the drill database.</comment>
+    </job>
+    <job name="Dimensions" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Time" />
+        <execution type="load" nameref="TimeAttributes" />
+        <execution type="load" nameref="Region" />
+        <execution type="load" nameref="Product" />
+        <execution type="load" nameref="Segment" />
+        <execution type="load" nameref="Channel" />
+        <execution type="load" nameref="Adviser" />
+        <execution type="load" nameref="Team" />
+        <execution type="load" nameref="Version" />
+        <execution type="load" nameref="PlanVersion" />
+        <execution type="load" nameref="Measure" />
+        <execution type="load" nameref="InstallationMeasure" />
+      </executions>
+    </job>
+    <job name="SalesCube" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Sales" />
+      </executions>
+    </job>
+    <job name="InstallationsCube" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="Installations" />
+      </executions>
+    </job>
+    <job name="SalesPlanCube" type="Standard" tags="" manual="true" service="false">
+      <executions>
+        <execution type="load" nameref="SalesPlan" />
+      </executions>
+      <comment>The actual figures into the cube Sales plan; its plan variants stay.</comment>
+    </job>
+    <job name="default" type="Standard" tags="start" manual="true" service="false">
+      <executions>
+        <execution type="job" nameref="Base" />
+        <execution type="job" nameref="Generate" />
+        <execution type="job" nameref="Dimensions" />
+        <execution type="job" nameref="SalesCube" />
+        <execution type="job" nameref="InstallationsCube" />
+        <execution type="job" nameref="SalesPlanCube" />
+      </executions>
+      <comment>The whole Hummingsun database: the base tables, the orders up to yesterday, the dimensions, then each cube. Run it daily to move the data with the date.</comment>
+    </job>
+  </jobs>
+  <guide># Hummingsun
+
+Hummingsun (a fictitious company) installs solar panels, home batteries, heat pumps and wallboxes for homes, farms, small businesses and public buildings across Austria, and sells service contracts and repair visits. Its sales advisers sign the orders; six installation teams install them. Amounts are euros without VAT. The data run from January 2019 up to yesterday; Budget and Forecast cover the whole current year. Time goes on to the next year, which only the plan variants of Sales plan fill.
+
+## Sales (Version × Time × Region × Product × Segment × Channel × Adviser × Measure)
+
+- **Always choose a Version**: Actual, Budget or Forecast; `*Actual vs Budget` is Actual minus Budget.
+- **Orders, Order intake, Discount** belong to the month an order was signed; **Revenue and Cost** to the month it was installed (invoiced then), so Revenue lags Order intake by the lead time, and recent orders not yet installed are in Order intake only. Service contracts and repair visits count as Revenue in the month they are sold.
+- `List value` = Order intake + Discount (the orders at list prices); `Margin` = Revenue − Cost. Cost includes rework after installation.
+- Rates are dynamic elements of Measure, calculated from the summed values of each cell: `*Margin %` (Margin / Revenue) and `*Discount %` (Discount / List value). Never add or average percentages yourself across rows.
+- Budget: planned before the year, from the same month of the year before plus the company's target of 8 % and each adviser's own target. Forecast: only the current year, Actual for the months that are over, the Budget scaled by the year's achievement so far for the others.
+- Region: towns below their nine federal states below Austria (the Vienna elements are districts). Product: products below their families (Solar, Storage, Heat pumps, Wallboxes, Service).
+- Channel: Web enquiry, Partner (orders brought by partner firms such as roofers and electricians), Trade fair, Referral (recommended by earlier customers).
+
+## Installations (Time × Region × Product × Team × Installation measure)
+
+- One value per month of completion, town, product and team; Actual only. Service products are never installed.
+- `Installations`, `Installed kWp`, `Storage kWh`, `Reworks` add up. `Lead time days` is a sum of days: never read it alone.
+- Averages and rates: `*Average lead time` (days from order to installation: Lead time days / Installations) and `*Rework rate %` (Reworks / Installations).
+- Teams: Team Vienna also installs in Burgenland, Team Upper Austria in Salzburg, Team West in Tyrol and Vorarlberg; the other teams in their own state.
+
+## Sales plan (Plan version × Time × Region × Product × Measure)
+
+- **Always choose a Plan version**: Actual (the real figures of Sales, added up over segment, channel and adviser), the plan variants Plan and Scenario, or `Plan - Actual` (Plan minus Actual). Plan and Scenario are written by people in Views (planning); they are empty until someone plans, and may change at any time.
+- Measures as in Sales: Orders, Order intake, Discount, Revenue, Cost, and the consolidations List value and Margin.
+- Budget and Forecast are in Sales, not here; the plan variants are not the Budget.
+
+## Attributes
+
+Attributes describe elements; they are not cube values. `describe_cube` lists them; a View shows one instead of the element name (`attribute` in a layout axis).
+
+- Region: towns `Postcode`, `German name`, `Team` (the installation team that serves the town); states and Austria `Code` (ISO 3166-2), `Capital`, `German name`.
+- Product: `Article number`, `kWp` (solar), `kWh` (storage), `kW` (heat pumps: heating power; wallboxes: charging power), `Usual lead days` (the planned days from order to installation; the actual average is `*Average lead time` in Installations). Empty where they don't apply.
+- Segment: `Product range`: Home (private homes) or Business (farms, small businesses, public buildings).
+- Adviser: `States` (the federal states served), `Since` (the day they joined), `Email`.
+- Team: `Base` (the town it works from), `Crews`, `States`.
+- Time: `Start`, `End` (first and last day, yyyy-MM-dd), `Days`, `Long name` (March 2024).
+- Measure: `Unit` (count or EUR), `Dated by` (Order date or Installation date: which month a value belongs to). Installation measure: `Unit`.
+- Composite attributes combine them for Views (one label, or one column each): Region `Postcode and town`, `Location`, `State facts`; Product `Article`, `Product sheet`; Adviser `Adviser and states`, `Adviser card`; Team `Team card`; Time `Period`; Measure and Installation measure `Measure with unit`; Measure `Definition`. The View Products shows `Product sheet`.
+
+## Questions this project answers
+
+- How are orders, revenue and margin developing, by product family, region and month, against Budget?
+- Which advisers bring the most orders and the best margin? What discounts do they give?
+- Which regions and channels grow? Which products' share rises?
+- How long do installations take, and where is rework a problem?</guide>
+  <olap>
+    <connection nameref="olap">
+      <dimensions>
+        <dimension name="Adviser" friendlyName="Adviser" label="Adviser">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes>
+            <syntheticAttribute name="Adviser and states" multiColumn="false" delimiter=" – ">
+              <description><![CDATA[The adviser with the federal states they serve: Elena Mayr – Tyrol, Vorarlberg.]]></description>
+              <template />
+              <content>
+                <item />
+                <item>States</item>
+              </content>
+            </syntheticAttribute>
+            <syntheticAttribute name="Adviser card" multiColumn="true" delimiter="">
+              <description><![CDATA[An adviser with the states they serve, the day they joined and their email address.]]></description>
+              <template />
+              <content>
+                <item label="Adviser" />
+                <item label="States">States</item>
+                <item label="Since" dateInputFormat="yyyy-MM-dd" dateOutputFormat="dd.MM.yyyy">Since</item>
+                <item label="Email">Email</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Channel" friendlyName="Channel" label="Channel">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Installation measure" friendlyName="Installation measure" label="Installation measure">
+          <description />
+          <accessRules />
+          <dynamicElements>
+            <dynamicElement name="Average lead time" visible="true" open="FLEXIBLE" operation="SCRIPT" calcConsolidates="false" levelOpen="0" orderMode="false" type="EXPLICIT" dimension="Installation measure">
+              <description><![CDATA[The average days from order to installation: Lead time days / Installations.]]></description>
+              <script><![CDATA[return Installations ? Lead_time_days / Installations : 0]]></script>
+              <filters>
+                <accept id="398355" mode="onlyNodes" value="Lead time days" operator="equal" weight="1.0" />
+                <accept id="398356" mode="onlyNodes" value="Installations" operator="equal" weight="1.0" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="Rework rate %" visible="true" open="FLEXIBLE" operation="SCRIPT" calcConsolidates="false" levelOpen="0" orderMode="false" type="EXPLICIT" dimension="Installation measure">
+              <description><![CDATA[Reworks as a share of Installations, in percent.]]></description>
+              <script><![CDATA[return Installations ? Reworks / Installations * 100 : 0]]></script>
+              <filters>
+                <accept id="398357" mode="onlyNodes" value="Reworks" operator="equal" weight="1.0" />
+                <accept id="398358" mode="onlyNodes" value="Installations" operator="equal" weight="1.0" />
+              </filters>
+            </dynamicElement>
+          </dynamicElements>
+          <syntheticAttributes>
+            <syntheticAttribute name="Measure with unit" multiColumn="false" delimiter=", ">
+              <description><![CDATA[The measure with its unit: Installed kWp, kWp.]]></description>
+              <template />
+              <content>
+                <item />
+                <item>Unit</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Measure" friendlyName="Measure" label="Measure">
+          <description />
+          <accessRules />
+          <dynamicElements>
+            <dynamicElement name="Discount %" visible="true" open="FLEXIBLE" operation="SCRIPT" calcConsolidates="false" levelOpen="0" orderMode="false" type="EXPLICIT" dimension="Measure">
+              <description><![CDATA[Discount as a share of the List value (the orders at list prices), in percent.]]></description>
+              <script><![CDATA[return List_value ? Discount / List_value * 100 : 0]]></script>
+              <filters>
+                <accept id="398361" mode="onlyNodes" value="Discount" operator="equal" weight="1.0" />
+                <accept id="398362" mode="onlyNodes" value="List value" operator="equal" weight="1.0" />
+              </filters>
+            </dynamicElement>
+            <dynamicElement name="Margin %" visible="true" open="FLEXIBLE" operation="SCRIPT" calcConsolidates="false" levelOpen="0" orderMode="false" type="EXPLICIT" dimension="Measure">
+              <description><![CDATA[Margin as a share of Revenue, in percent, calculated from the summed values of each cell.]]></description>
+              <script><![CDATA[return Revenue ? Margin / Revenue * 100 : 0]]></script>
+              <filters>
+                <accept id="398351" mode="onlyNodes" value="Margin" operator="equal" weight="1.0" />
+                <accept id="398352" mode="onlyNodes" value="Revenue" operator="equal" weight="1.0" />
+              </filters>
+            </dynamicElement>
+          </dynamicElements>
+          <syntheticAttributes>
+            <syntheticAttribute name="Definition" multiColumn="true" delimiter="">
+              <description><![CDATA[A measure with its unit and the date its month comes from: the order date (signed) or the installation date (installed and invoiced).]]></description>
+              <template />
+              <content>
+                <item label="Measure" />
+                <item label="Unit">Unit</item>
+                <item label="Dated by">Dated by</item>
+              </content>
+            </syntheticAttribute>
+            <syntheticAttribute name="Measure with unit" multiColumn="false" delimiter=", ">
+              <description><![CDATA[The measure with its unit: Order intake, EUR. Rates (dynamic elements) show their name alone.]]></description>
+              <template />
+              <content>
+                <item />
+                <item>Unit</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Product" friendlyName="Product" label="Product">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes>
+            <syntheticAttribute name="Article" multiColumn="false" delimiter=" ">
+              <description><![CDATA[The article number before the product: HS-PV10 PV 10 kWp. Families show their name alone.]]></description>
+              <template />
+              <content>
+                <item>Article number</item>
+                <item />
+              </content>
+            </syntheticAttribute>
+            <syntheticAttribute name="Product sheet" multiColumn="true" delimiter="">
+              <description><![CDATA[A product with its article number, size (kWp for solar, kWh for storage, kW for heat pumps and wallboxes) and usual lead time in days.]]></description>
+              <template />
+              <content>
+                <item label="Product" />
+                <item label="Article number">Article number</item>
+                <item label="kWp">kWp</item>
+                <item label="kWh">kWh</item>
+                <item label="kW">kW</item>
+                <item label="Usual lead days">Usual lead days</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Region" friendlyName="Region" label="Region">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes>
+            <syntheticAttribute name="Location" multiColumn="true" delimiter="">
+              <description><![CDATA[A town with its postcode, German name and the installation team that serves it.]]></description>
+              <template />
+              <content>
+                <item label="Region" />
+                <item label="Postcode">Postcode</item>
+                <item label="German name">German name</item>
+                <item label="Installation team">Team</item>
+              </content>
+            </syntheticAttribute>
+            <syntheticAttribute name="Postcode and town" multiColumn="false" delimiter=" ">
+              <description><![CDATA[The postcode before the town, as on an address: 1210 Vienna 21 Floridsdorf. States and Austria show their name alone.]]></description>
+              <template />
+              <content>
+                <item>Postcode</item>
+                <item />
+              </content>
+            </syntheticAttribute>
+            <syntheticAttribute name="State facts" multiColumn="true" delimiter="">
+              <description><![CDATA[A federal state with its ISO 3166-2 code, capital and German name.]]></description>
+              <template />
+              <content>
+                <item label="Region" />
+                <item label="Code">Code</item>
+                <item label="Capital">Capital</item>
+                <item label="German name">German name</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Segment" friendlyName="Segment" label="Segment">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes />
+        </dimension>
+        <dimension name="Team" friendlyName="Team" label="Team">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes>
+            <syntheticAttribute name="Team card" multiColumn="true" delimiter="">
+              <description><![CDATA[An installation team with the town it works from, its crews and the states it installs in.]]></description>
+              <template />
+              <content>
+                <item label="Team" />
+                <item label="Base">Base</item>
+                <item label="Crews">Crews</item>
+                <item label="States">States</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Time" friendlyName="Time" label="Time">
+          <description />
+          <accessRules />
+          <dynamicElements />
+          <syntheticAttributes>
+            <syntheticAttribute name="Period" multiColumn="true" delimiter="">
+              <description><![CDATA[A period with its first and last day and the number of days in it.]]></description>
+              <template />
+              <content>
+                <item label="Time" />
+                <item label="From" dateInputFormat="yyyy-MM-dd" dateOutputFormat="dd.MM.yyyy">Start</item>
+                <item label="To" dateInputFormat="yyyy-MM-dd" dateOutputFormat="dd.MM.yyyy">End</item>
+                <item label="Days">Days</item>
+              </content>
+            </syntheticAttribute>
+          </syntheticAttributes>
+        </dimension>
+        <dimension name="Version" friendlyName="Version" label="Version">
+          <description />
+          <accessRules />
+          <dynamicElements>
+            <dynamicElement name="Actual vs Budget" visible="true" open="FLEXIBLE" operation="SUM" calcConsolidates="false" levelOpen="0" orderMode="false" type="EXPLICIT" dimension="Version">
+              <description><![CDATA[Actual minus Budget: positive where Actual is above the plan.]]></description>
+              <filters>
+                <accept id="398359" mode="onlyNodes" value="Actual" operator="equal" weight="1.0" />
+                <accept id="398360" mode="onlyNodes" value="Budget" operator="equal" weight="-1.0" />
+              </filters>
+            </dynamicElement>
+          </dynamicElements>
+          <syntheticAttributes />
+        </dimension>
+      </dimensions>
+      <views>
+        <view label="start" layout="2" name="Revenue against budget" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Revenue per year: Actual, Budget, the difference, and the Forecast of the current year. Euros without VAT.">
+          <filters>
+            <dimension name="Measure" database="Hummingsun">
+              <e active="true">Margin\Revenue</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Product" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Segment" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Channel" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Adviser" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Version" database="Hummingsun">
+              <e>Actual</e>
+              <e>Budget</e>
+              <e>*Actual vs Budget</e>
+              <e>Forecast</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Time" database="Hummingsun">
+              <e open="children">All years</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Advisers" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Per adviser: orders, order intake, margin, margin rate and discount rate (Actual; choose a year in Time).">
+          <filters>
+            <dimension name="Version" database="Hummingsun">
+              <e active="true">Actual</e>
+              <expansions />
+            </dimension>
+            <dimension name="Time" database="Hummingsun">
+              <e active="true">All years</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Product" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Segment" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Channel" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Measure" database="Hummingsun">
+              <e>Orders</e>
+              <e>List value\Order intake</e>
+              <e>Margin</e>
+              <e>*Margin %</e>
+              <e>*Discount %</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Adviser" database="Hummingsun">
+              <e open="children">All advisers</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view label="start" layout="2" name="Product mix" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Order intake per product family and year (Actual), euros.">
+          <filters>
+            <dimension name="Version" database="Hummingsun">
+              <e active="true">Actual</e>
+              <expansions />
+            </dimension>
+            <dimension name="Measure" database="Hummingsun">
+              <e active="true">List value\Order intake</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Segment" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Channel" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Adviser" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Product" database="Hummingsun">
+              <e open="children">All products</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Time" database="Hummingsun">
+              <e open="children">All years</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Regions" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Order intake per federal state and year (Actual), euros.">
+          <filters>
+            <dimension name="Version" database="Hummingsun">
+              <e active="true">Actual</e>
+              <expansions />
+            </dimension>
+            <dimension name="Measure" database="Hummingsun">
+              <e active="true">List value\Order intake</e>
+              <expansions />
+            </dimension>
+            <dimension name="Product" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Segment" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Channel" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Adviser" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Time" database="Hummingsun">
+              <e open="children">All years</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Region" database="Hummingsun">
+              <e open="children">Austria</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Installation teams" type="Installations" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Per installation team: installations, kWp and kWh installed, average lead time in days, rework rate (choose a year in Time).">
+          <filters>
+            <dimension name="Time" database="Hummingsun">
+              <e active="true">All years</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Product" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Installation measure" database="Hummingsun">
+              <e>Installations</e>
+              <e>Installed kWp</e>
+              <e>Storage kWh</e>
+              <e>*Average lead time</e>
+              <e>*Rework rate %</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Team" database="Hummingsun">
+              <e open="children">All teams</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Products" type="Sales" rowSum="NONE" breakLines="false" language="de" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" description="Per product with its article number, size and usual lead time in days (the attribute Product sheet): orders, order intake, discount rate and margin rate (Actual; choose a year in Time).">
+          <filters>
+            <dimension name="Version" database="Hummingsun">
+              <e active="true">Actual</e>
+              <expansions />
+            </dimension>
+            <dimension name="Time" database="Hummingsun">
+              <e active="true">All years</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Segment" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Channel" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Adviser" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Measure" database="Hummingsun" attribute="Measure with unit" attributeId="3604">
+              <e>Orders</e>
+              <e>Order intake</e>
+              <e>*Discount %</e>
+              <e>*Margin %</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Product" database="Hummingsun" attribute="Product sheet" attributeId="3607">
+              <e open="children">All products\Solar</e>
+              <e open="children">All products\Storage</e>
+              <e open="children">All products\Heat pumps</e>
+              <e open="children">All products\Wallboxes</e>
+              <e open="children">All products\Service</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+        <view layout="2" name="Plan next year" type="Sales plan" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="false" zeroSupMode="NONE" maxRows="0" drillthroughEnabled="false" description="Order intake per year: Actual, the plan variants Plan and Scenario, and Plan - Actual. With the role planner, switch planning on to write Plan or Scenario, or copy this year's Actual onto next year. Euros without VAT.">
+          <filters>
+            <dimension name="Measure" database="Hummingsun">
+              <e active="true">List value\Order intake</e>
+              <expansions />
+            </dimension>
+            <dimension name="Region" database="Hummingsun">
+              <expansions />
+            </dimension>
+            <dimension name="Product" database="Hummingsun">
+              <expansions />
+            </dimension>
+          </filters>
+          <passive />
+          <columns>
+            <dimension name="Time" database="Hummingsun">
+              <e open="children">All years</e>
+              <expansions />
+            </dimension>
+          </columns>
+          <rows>
+            <dimension name="Plan version" database="Hummingsun">
+              <e>Actual</e>
+              <e>Plan</e>
+              <e>Scenario</e>
+              <e>Plan - Actual</e>
+              <expansions />
+            </dimension>
+          </rows>
+          <access />
+        </view>
+      </views>
+      <dashboards>
+        <dashboard label="start" name="Hummingsun at a glance" immutable="false" audience="NONE" producerPage="NONE" sortOrder="0" project="Hummingsun" connection="olap" description="Hummingsun (fictitious): revenue against budget, the product mix, advisers, states and installation teams." numberFormat="#,##0" language="en">
+          <views>
+            <view name="Revenue per year" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="Revenue per year, Actual and Budget, euros without VAT." connection="olap">
+              <filters>
+                <dimension name="Measure" database="Hummingsun">
+                  <e active="true">Margin\Revenue</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Version" database="Hummingsun">
+                  <e>Actual</e>
+                  <e>Budget</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Time" database="Hummingsun">
+                  <e open="children">All years</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Revenue per year: Actual and Budget (€)" sortOrder="0" id="20957" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="0" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Order intake by family" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="Order intake per product family and year (Actual), euros." connection="olap">
+              <filters>
+                <dimension name="Version" database="Hummingsun">
+                  <e active="true">Actual</e>
+                  <expansions />
+                </dimension>
+                <dimension name="Measure" database="Hummingsun">
+                  <e active="true">List value\Order intake</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns>
+                <dimension name="Product" database="Hummingsun">
+                  <e>All products\Solar</e>
+                  <e>All products\Storage</e>
+                  <e>All products\Heat pumps</e>
+                  <e>All products\Wallboxes</e>
+                  <e>All products\Service</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Time" database="Hummingsun">
+                  <e open="children">All years</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Order intake per product family (€)" sortOrder="1" id="20958" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="1" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Advisers' margin" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="Margin / Revenue per adviser since 2019 (Actual)." connection="olap">
+              <filters>
+                <dimension name="Version" database="Hummingsun">
+                  <e active="true">Actual</e>
+                  <expansions />
+                </dimension>
+                <dimension name="Time" database="Hummingsun">
+                  <e active="true">All years</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns sortColumn="{&quot;dim&quot;:{&quot;Measure&quot;:&quot;*Margin %&quot;},&quot;type&quot;:0}" reverseOrder="true">
+                <dimension name="Measure" database="Hummingsun">
+                  <e>*Margin %</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Adviser" database="Hummingsun">
+                  <e open="children">All advisers</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Margin rate per adviser since 2019 (%)" sortOrder="2" id="20959" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="11" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="States" type="Sales" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="Order intake per federal state since 2019 (Actual), euros." connection="olap">
+              <filters>
+                <dimension name="Version" database="Hummingsun">
+                  <e active="true">Actual</e>
+                  <expansions />
+                </dimension>
+                <dimension name="Time" database="Hummingsun">
+                  <e active="true">All years</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns sortColumn="{&quot;dim&quot;:{&quot;Measure&quot;:&quot;Order intake&quot;},&quot;type&quot;:0}" reverseOrder="true">
+                <dimension name="Measure" database="Hummingsun">
+                  <e>List value\Order intake</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Region" database="Hummingsun">
+                  <e open="children">Austria</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Order intake per state since 2019 (€)" sortOrder="3" id="20960" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="11" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="0" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="0" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+            <view name="Teams" type="Installations" rowSum="NONE" breakLines="false" language="en" numberFormat="#,##0.0" zeroSuppression="true" zeroSupMode="BOTH" maxRows="0" drillthroughEnabled="false" viewType="NORMAL" description="Per installation team since 2019: average days from order to installation, and the share of installations reworked." connection="olap">
+              <filters>
+                <dimension name="Time" database="Hummingsun">
+                  <e active="true">All years</e>
+                  <expansions />
+                </dimension>
+              </filters>
+              <passive />
+              <columns sortColumn="{&quot;dim&quot;:{&quot;Installation measure&quot;:&quot;*Average lead time&quot;},&quot;type&quot;:0}" reverseOrder="true">
+                <dimension name="Installation measure" database="Hummingsun">
+                  <e>*Average lead time</e>
+                  <e>*Rework rate %</e>
+                  <expansions />
+                </dimension>
+              </columns>
+              <rows>
+                <dimension name="Team" database="Hummingsun">
+                  <e open="children">All teams</e>
+                  <expansions />
+                </dimension>
+              </rows>
+              <access />
+              <charts>
+                <chart active="true" title="Average lead time per team (days)" sortOrder="4" id="20961" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="11" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="760" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="1" rowCount="0" minRows="0" hideNegative="false" />
+                <chart active="true" title="Rework rate per team (%)" sortOrder="5" id="20962" searchable="false" sortable="false" drillable="true" aggregateMode="null" selectionMode="1" selectionMax="0" selectionMin="0" selectionPre="0" chartType="11" swapAxes="false" swapData="false" multiAxis="false" fillAccumulatedLineArea="false" aggregateValues="false" compression="0" columnLevel="0" rowLevel="1" circularColumns="2" height="300" width="760" fontSize="13" chartViewType="NORMAL" showLegend="10" columnCount="2" rowCount="0" minRows="0" hideNegative="false" />
+              </charts>
+            </view>
+          </views>
+          <access />
+        </dashboard>
+      </dashboards>
+    </connection>
+  </olap>
+  <access />
+</project>

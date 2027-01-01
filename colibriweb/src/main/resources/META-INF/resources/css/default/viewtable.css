@@ -1,0 +1,340 @@
+.viewTable {
+    max-height: var(--viewHeight, calc(100vh - 125px));
+}
+
+.viewTable.ui-datatable .toggleCell {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.viewTable .rowDimension {
+    text-align: left;
+}
+
+.viewTable .columnDimension {
+    text-align: left;
+}
+
+.viewTable.ui-datatable thead th.rowDimension,
+.viewTable.ui-datatable thead th.rowDimension.ui-state-default {
+    background: rgb(from var(--row-color) r g b / 0.2);
+    color: black;
+}
+
+.viewTable.ui-datatable thead th.columnDimension,
+.viewTable.ui-datatable thead th.columnDimension.ui-state-default {
+    background: rgb(from var(--column-color) r g b / 0.1);
+    color: black;
+}
+
+.viewTable .columnDimension .data.sum {
+    background: rgb(from var(--row-color) r g b / 0.5);
+    padding-right: 2px;
+}
+
+.viewTable.ui-datatable thead th.rowDimension .ui-column-title,
+.viewTable.ui-datatable thead th.columnDimension .ui-column-title,
+.viewTable.ui-datatable thead th.rowDimension .toggleCell,
+.viewTable.ui-datatable thead th.columnDimension .toggleCell,
+.viewTable.ui-datatable thead th.rowDimension .toggleCell *,
+.viewTable.ui-datatable thead th.columnDimension .toggleCell * {
+    background: transparent;
+    color: inherit;
+    font-size: var(--view-table-font-size, inherit);
+}
+
+.viewTable.ui-datatable thead th .ui-column-title {
+    display: block;
+    width: 100%;
+    font-size: var(--view-table-font-size, inherit);
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-header table,
+.viewTable.ui-datatable .ui-datatable-scrollable-body table,
+.viewTable.ui-datatable .ui-datatable-scrollable-footer table {
+    width: var(--olap-table-width, 100%);
+    table-layout: fixed;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-header {
+    width: fit-content !important;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-body,
+.viewTable.ui-datatable .ui-datatable-scrollable-footer {
+    width: fit-content !important;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Firefox leaves a vertical scrollbar out of a fit-content box's width, so the scrollbar took it from the table: it
+   covered the last column and forced a horizontal scrollbar (Chrome counts it in). A stable gutter is part of the
+   box's width in both. Not for fitWidth tables, which take their container's width anyway. */
+.viewTable.ui-datatable:not(.fitWidth) .ui-datatable-scrollable-body {
+    scrollbar-gutter: stable;
+}
+
+/* fitWidth (dashboard widgets, viewTable.xhtml): the table fills its container, the columns share it by their
+   configured widths (LazyOlapViewModel.columnWidth), which are also their minimums: below --olap-table-min-width (their
+   sum) it scrolls horizontally.
+   The scroll boxes take the container's width instead of their table's (fit-content above), so a vertical scrollbar
+   narrows the table instead of covering its last column. */
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-header table,
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-body table,
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-footer table {
+    min-width: var(--olap-table-min-width, 0);
+}
+
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-header,
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-body,
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-footer {
+    width: auto !important;
+    /* the same gutter on all three, or the header and footer, without the body's vertical scrollbar, are wider than
+       the body and can't follow it to the end of its horizontal scroll: their last columns were off by the scrollbar */
+    scrollbar-gutter: stable;
+}
+
+/* PrimeFaces reserves the body's scrollbar in the header and footer itself (alignScrollBody: margin-right on their
+   boxes while the body overflows vertically); with the gutter above that counted twice and the header columns came
+   out narrower than the body's. The gutter does it here. margin-left (horizontal scroll sync) stays PrimeFaces'. */
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-header-box,
+.viewTable.fitWidth.ui-datatable .ui-datatable-scrollable-footer-box {
+    margin-right: 0 !important;
+}
+
+/* the percentages include the cells' padding and borders, or the columns add up to more than the table */
+.viewTable.fitWidth.ui-datatable th,
+.viewTable.fitWidth.ui-datatable td {
+    box-sizing: border-box;
+}
+
+/* the table's search field (was an inline style in viewTable.xhtml; a class, so a theme can restyle it) */
+.viewTable .settingsPanel .viewTableSearch {
+    width: 15rem;
+    padding-left: 3px;
+}
+
+.viewTable.ui-datatable tfoot td {
+    padding: 0px;
+    text-align: right;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer {
+    position: static;
+    z-index: 1;
+    overflow-y: hidden;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer table {
+    background: #fff;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer table {
+    background: #fff;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer .ui-datatable-scrollable-footer-box {
+    margin-right: 0px !important;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer td {
+    background: #fff;
+    font-weight: 700;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-footer .rowDimension {
+    background: var(--scope-bg-gray);
+}
+
+.viewTable .columnDimension .data {
+    text-align: right;
+    width: 100%;
+    display: inline-block;
+}
+
+.viewTable.ui-datatable .ui-datatable-header {
+    border-width: 0px;
+}
+
+.viewTable .columnDimension .header {
+    color: black;
+    font-weight: 400;
+}
+
+.viewTable .rowDimension .header {
+    color: black;
+    font-weight: 400;
+}
+
+.viewTable .rowDimension .attribute {
+    background-color: var(--scope-bg-gray);
+    color: black;
+    font-weight: 400;
+}
+
+.viewTable.ui-datatable thead th {
+    padding-top: 2px;
+    padding-left: 2px;
+    padding-bottom: 0px;
+    padding-right: 0px;
+}
+
+.viewTable .sortIcon {
+    font-size: calc(var(--view-table-font-size, 13px) * 0.85);
+    padding: 3px;
+}
+
+.viewTable .sortPriority {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.1em;
+    height: 1.1em;
+    margin-left: 2px;
+    border-radius: 999px;
+    font-size: calc(var(--view-table-font-size, 13px) * 0.62);
+    line-height: 1;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.viewTable td,
+.viewTable th {
+    font-size: var(--view-table-font-size, inherit);
+}
+
+.viewTable .toggleCell,
+.viewTable .toggleCell .material-icons-outlined,
+.viewTable .toggleCell .material-symbols-outlined,
+.viewTable .toggleCell span,
+.viewTable .toggleCell i {
+    font-size: inherit;
+}
+
+.viewTable.ui-datatable .ui-datatable-scrollable-theadclone,
+.viewTable.ui-datatable .ui-datatable-scrollable-theadclone th {
+    height: 0 !important;
+    min-height: 0 !important;
+    line-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    visibility: hidden !important;
+}
+
+.data.prognosis {
+    background-color: gold
+}
+
+/* a forecast element's cell with too little history: the total so far, no forecast (title says why) */
+.data.prognosis-none {
+    background-color: #e9ecef;
+    font-style: italic;
+}
+
+.material-icons-outlined.treeToggleIcon {
+    text-transform: none !important;
+}
+
+/* Report mode (report.xhtml, role reporter): the table as it is saved, nothing to click. The expand icons stay in the
+   layout, they carry the indent of their row. */
+.reportMode .viewTable .sortIcon,
+.reportMode .viewTable .sortPriority {
+    display: none;
+}
+
+/* nothing is left in the header line above the columns */
+.reportMode .viewTable>.ui-datatable-header {
+    display: none;
+}
+
+.reportMode .viewTable .treeToggleIcon {
+    visibility: hidden;
+}
+
+.reportMode .viewTable .toggleCell,
+.reportMode .viewTable .toggleCell * {
+    cursor: default;
+}
+
+/* the report pages' left panel: name, description and filters as text */
+.reportInfo .reportTitle {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.reportInfo .reportDescription {
+    display: block;
+    white-space: pre-line;
+}
+
+.reportInfo .reportFilters {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    grid-gap: 6px 12px;
+    align-items: baseline;
+    overflow-wrap: anywhere;
+}
+
+/* The planning dialogs (KJUB/view/elements/planning.xhtml): the material-compact theme styles .ui-dialog as a
+   full-window frame around a .ui-dialog-box, which PrimeFaces 15 doesn't render; without this the dialog is a
+   transparent frame over the whole window. A plain box, placed by PrimeFaces (its inline top/left). */
+body .ui-dialog.planningDialog {
+    right: auto;
+    bottom: auto;
+    height: auto !important;
+    padding: 0;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 11px 15px -7px rgba(0, 0, 0, .2), 0 24px 38px 3px rgba(0, 0, 0, .14);
+}
+
+body .ui-dialog.planningDialog .ui-dialog-titlebar {
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* the close icon: the theme has no ui-icon-closethick, PrimeIcons' "times" instead */
+body .ui-dialog.planningDialog .ui-dialog-titlebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -.25rem;
+    border-radius: 50%;
+    color: rgba(0, 0, 0, .6);
+    text-decoration: none;
+}
+
+body .ui-dialog.planningDialog .ui-dialog-titlebar-close:hover {
+    background: rgba(0, 0, 0, .04);
+}
+
+body .ui-dialog.planningDialog .ui-dialog-titlebar-close .ui-icon {
+    width: auto;
+    height: auto;
+    background: none;
+    text-indent: 0;
+}
+
+body .ui-dialog.planningDialog .ui-dialog-titlebar-close .ui-icon::before {
+    content: "\e90b";
+    font-family: "primeicons";
+    font-size: 1rem;
+}
+
+body .ui-dialog.planningDialog .ui-dialog-content {
+    padding: 0 1.25rem 1.25rem;
+}

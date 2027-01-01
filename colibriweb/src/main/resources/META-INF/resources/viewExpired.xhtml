@@ -1,0 +1,9 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets" xmlns:p="primefaces" template="/layout/template_NoColumns.xhtml">
+
+    <ui:define name="maincontent">
+        <h2>Session expired</h2>
+        <p>Your session has expired. Return to the previous page to sign in again.</p>
+        <p:button value="Back to previous page" onclick="return colibriNavigateToPreviousPage();" />
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,28 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<div class="infoHead">
+		<div class="infoGrid">
+
+			<span class="label">Project</span>
+			<p:link value="#{entity.project.name}" styleClass="link" propagation="none" outcome="/ETL/project/edit.xhtml" style="color:var(--scope-color-dark);">
+				<f:param name="id" value="#{entity.project.id}" />
+			</p:link>
+
+			<span class="label">Name</span>
+			<span class="value no-wrap" title="#{entity.name}">#{entity.name}</span>
+
+			<span class="label">Type</span>
+			<span class="value no-wrap" title="#{entity.type}">#{entity.type}</span>
+
+			<span class="label">Responsible</span>
+			<span class="value no-wrap" title="#{entity.contactPerson}">#{entity.contactPerson}</span>
+
+			<span class="label">Access</span>
+			<span class="value no-wrap" title="#{editor.accessString}">#{editor.accessString}</span>
+
+		</div>
+
+	</div>
+
+</ui:composition>

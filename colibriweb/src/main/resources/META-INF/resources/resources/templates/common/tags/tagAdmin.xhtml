@@ -1,0 +1,36 @@
+<!-- The global tag list (KJUB and ETL administration): the tags with the number of objects carrying each, add and delete,
+     and below them the words that are still on objects but no longer in the list. Editing needs the manage permission. -->
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+	<h:form id="tagAdmin" styleClass="tagAdmin">
+		<h:panelGroup id="tagList" layout="block">
+			<div class="tagAdminRow">
+				<span class="tagChips">
+					<ui:repeat value="#{tagAdmin.tags}" var="tag">
+						<span class="tagChip" title="on #{tag.count()} object#{tag.count() == 1 ? '' : 's'}">
+							#{tag.name()} <span class="tagCount">#{tag.count()}</span>
+							<p:commandLink rendered="#{tagAdmin.canEdit}" title="delete tag: it is no longer offered, objects keep it" styleClass="tagRemove" process="@this" update="@form" global="false" action="#{tagAdmin.delete(tag.name())}">×</p:commandLink>
+						</span>
+					</ui:repeat>
+					<h:outputText rendered="#{empty tagAdmin.tags}" value="no tags yet" styleClass="label" />
+				</span>
+				<h:panelGroup rendered="#{tagAdmin.canEdit}" style="display:inline-flex;gap:6px;align-items:center;">
+					<p:inputText id="newTag" value="#{tagAdmin.newName}" maxlength="40" placeholder="new tag..." styleClass="gma-input input" style="width:180px" onkeydown="if (event.key === 'Enter') { event.preventDefault(); document.getElementById('tagAdmin:addTag').click(); }" />
+					<p:commandButton id="addTag" value="add" icon="pi pi-plus" styleClass="button-x" process="@this newTag" update="@form" global="false" action="#{tagAdmin.add()}" />
+				</h:panelGroup>
+				<colibri:helpLink topic="tags" styleClass="commandLink icon-x" />
+			</div>
+			<h:panelGroup layout="block" rendered="#{not empty tagAdmin.orphans}" styleClass="tagAdminRow">
+				<span class="label">On objects, not in the tag list:</span>
+				<span class="tagChips">
+					<ui:repeat value="#{tagAdmin.orphans}" var="tag">
+						<span class="tagChip gone" title="on #{tag.count()} object#{tag.count() == 1 ? '' : 's'}">
+							#{tag.name()} <span class="tagCount">#{tag.count()}</span>
+							<p:commandLink rendered="#{tagAdmin.canEdit}" title="add to the tag list again" styleClass="tagRemove" process="@this" update="@form" global="false" action="#{tagAdmin.restore(tag.name())}">+</p:commandLink>
+							<p:commandLink rendered="#{tagAdmin.canEdit}" title="remove from all objects" styleClass="tagRemove" process="@this" update="@form" global="false" action="#{tagAdmin.removeEverywhere(tag.name())}"><p:confirm type="popup" message="Remove this tag from all #{tag.count()} objects that carry it?" />×</p:commandLink>
+						</span>
+					</ui:repeat>
+				</span>
+			</h:panelGroup>
+		</h:panelGroup>
+	</h:form>
+</ui:composition>

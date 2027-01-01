@@ -1,0 +1,10 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough" xmlns:colibri="http://proclos.com/colibri">
+<article class="#{pageTheme.classPrefix}kpi-card">
+  <div class="#{pageTheme.classPrefix}kpi-card__body">
+    <p class="#{pageTheme.classPrefix}kpi-card__label">#{label}</p>
+    <p class="#{pageTheme.classPrefix}kpi-card__value">#{value}</p>
+    <ui:fragment rendered="#{not empty trend}"><p class="#{pageTheme.classPrefix}kpi-card__trend" data-trend="#{trend}"><ui:fragment rendered="#{trend ne 'flat'}"><colibri:icon name="trend-up"/></ui:fragment><span>#{trendText}</span></p></ui:fragment>
+  </div>
+  <ui:fragment rendered="#{not empty info}"><colibri:info id="#{id}" title="#{label}" text="#{info}" note="#{note}"/></ui:fragment>
+</article>
+</ui:composition>

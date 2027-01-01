@@ -1,0 +1,52 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+
+	<ui:fragment rendered="#{not executionModule.editor.executing}">
+		<div class="#{styleClass}" style="box-sizing:border-box;padding:var(--padding);height:100%;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:fit-content(100%) fit-content(100%);grid-template-areas:'messages' 'details';">
+
+			<div style="--list-height:400px;">
+				<ui:decorate id="list" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="grid-area:messages;height:100%;overflow:hidden;display:grid;grid-template-areas:'centerPanel';">
+					<ui:param name="panelStyle" value="#{panelStyle}" />
+					<ui:param name="module" value="#{executionModule.editor.getMessageModule()}" />
+					<ui:param name="label" value="Message" />
+					<ui:param name="labels" value="Messages" />
+					<ui:define name="link">
+						<h:outputText value="#{col.eval(result)}" />
+					</ui:define>
+				</ui:decorate>
+			</div>
+
+			<p:divider align="center">
+				<span class="ui-tag">Performance</span>
+			</p:divider>
+			<ui:param name="ds" value="#{executionModule.editor.detailSummary}" />
+			<h:panelGroup styleClass="executionDetailSummary" rendered="#{not empty ds}" layout="block">
+				<span title="from start to end of the execution">Wall clock #{executionModule.editor.duration(ds.wallMicros())}</span>
+				<span title="the sum of the components' runtimes below: each component's own work, in all threads">in the details #{executionModule.editor.duration(ds.detailMicros())}</span>
+				<h:outputText rendered="#{not ds.exceedsWall()}" value="not attributed #{executionModule.editor.duration(ds.notAttributedMicros())}"
+					title="time charged to no component: setting up jobs and contexts, waiting" />
+				<h:outputText rendered="#{ds.exceedsWall()}" value="work ran in parallel: each component's runtime counts all its threads"
+					title="the runtimes are busy time, so their sum can exceed the wall clock" />
+			</h:panelGroup>
+			<div style="--list-height:calc(100vh - 580px);">
+				<ui:decorate id="list" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="grid-area:messages;height:100%;overflow:hidden;display:grid;grid-template-areas:'centerPanel';">
+					<ui:param name="panelStyle" value="#{panelStyle}" />
+					<ui:param name="module" value="#{executionModule.editor.getDetailModule()}" />
+					<ui:param name="label" value="Detail" />
+					<ui:param name="labels" value="Details" />
+					<ui:define name="link">
+						<h:outputText value="#{col.eval(result)}" />
+					</ui:define>
+				</ui:decorate>
+			</div>
+		</div>
+
+	</ui:fragment>
+
+
+
+
+
+
+</ui:composition>

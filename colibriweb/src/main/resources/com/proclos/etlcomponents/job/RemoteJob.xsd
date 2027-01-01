@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace="http://schemas.proclos.com/etlcore"
+	elementFormDefault="qualified"
+	xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:c="http://schemas.proclos.com/etlcore"
+	xmlns:l="http://schemas.proclos.com/etlcore">
+
+	<include schemaLocation="resource.xsd" />
+	<element name="job" type="c:jobtype" />
+
+	<complexType name="variables">
+		<sequence>
+			<element name="variable" type="c:variable" minOccurs="1" maxOccurs="unbounded">
+				<annotation>
+					<appinfo>metadata.variable</appinfo>
+				</annotation>
+			</element>
+		</sequence>
+	</complexType>
+
+
+	<complexType name="jobtype">
+		<all>
+			<element name="host" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="port" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="user" type="string" minOccurs="1" maxOccurs="1" />
+			<element name="password" type="c:password" minOccurs="1" maxOccurs="1" />
+			<element name="clientId" type="string" minOccurs="1" maxOccurs="1" default="" />
+			<element name="clientSecret" type="c:password" minOccurs="1" maxOccurs="1" default="" />
+			<element name="oidcRealm" type="string" minOccurs="1" maxOccurs="1" default="" />
+			<element name="locator" type="string" minOccurs="1" maxOccurs="1">
+			</element>
+			<element name="failStatus" type="c:failstatustype" minOccurs="0" maxOccurs="1" />
+			<element name="logLevel" type="c:loglevel" minOccurs="0" maxOccurs="1" />
+			<element name="ssl" type="c:serversslmode" minOccurs="0" maxOccurs="1" />
+			<element name="comment" type="string" minOccurs="0" maxOccurs="1" />
+			<element name="variables" type="c:variables" minOccurs="0" maxOccurs="1">
+			</element>
+		</all>
+		<attribute name="name" type="string" default="default" />
+		<attribute name="type" type="string" />
+		<attribute name="modified" type="string" />
+		<attribute name="modifiedBy" type="string" />
+		<anyAttribute processContents="lax" />
+	</complexType>
+
+</schema>

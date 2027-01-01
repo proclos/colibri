@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+    <p:spinner id="offset" value="#{selector.value}" styleClass="calendar" stepFactor="1" decimalSeparator="" thousandSeparator="" buttons="vertical" style="width:325px;">
+        <p:ajax process="@this" update="@none" listener="#{calendar.notifyChange()}" />
+        <p:focus for="offset" />
+    </p:spinner>
+    <p:selectOneRadio id="offsetUnit" value="#{selector.field}" layout="lineDirection" columns="1" style="padding:24px 0px 24px 6px">
+        <f:selectItems value="#{selector.getAvailableFields()}" var="field" itemLabel="#{field.label}" itemValue="#{field.value}" />
+        <p:ajax process="@this" update="@none" event="change" listener="#{calendar.calculate()}" />
+    </p:selectOneRadio>
+    <div style="display:grid;grid-gap:20px;grid-template-columns:1fr max-content 1fr;align-items:center;">
+        <span style="text-align:right;" title="Calculate based on days from now">Exact Day</span>
+        <p:toggleSwitch value="#{selector.full}">
+            <p:ajax process="@this" update="@none" listener="#{calendar.calculate()}" />
+        </p:toggleSwitch>
+        <span title="Append to start / end of offset period">Full Period</span>
+    </div>
+
+</ui:composition>

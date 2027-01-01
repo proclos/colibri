@@ -1,0 +1,104 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+	<h:panelGroup id="prognosis">
+		<p:divider align="center">
+			<span class="ui-tag">Comparison &amp; Prognosis</span>
+		</p:divider>
+		<div style="box-sizing:border-box;display:grid;grid-gap:20px;grid-template-columns: 1fr 1fr;align-items: start;padding-top:33px;">
+			<h:panelGroup styleClass="fieldPair">
+				<span class="label" title="The calculation Mode">Mode</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:selectOneMenu value="#{builder.getCompareModeSelector().selection}" required="true" style="width:100%" styleClass="input name">
+						<p:ajax process="@this" update="prognosis" listener="#{builder.notifyChange()}" />
+						<f:selectItems value="#{builder.getCompareModeSelector().selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+					</p:selectOneMenu>
+				</ui:decorate>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair">
+				<span class="label" title="The Dimension used for comparison">Dimension</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:selectOneMenu value="#{builder.getDimensionSelector().selection}" required="true" style="width:100%">
+						<p:ajax process="@this" update="prognosis" listener="#{builder.onDimensionSelect()}" />
+						<f:selectItem value="#{null}" itemLabel="Select Dimension..." />
+						<f:selectItems value="#{builder.getDimensionSelector().selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+					</p:selectOneMenu>
+				</ui:decorate>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsStart()}">
+				<span class="label" title="The Start Date retrieved from the dimension">Start Date</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:selectOneMenu value="#{builder.getStartAttributeSelector().selection}" required="true" style="width:100%">
+						<p:ajax process="@this" update="@this @next" listener="#{builder.notifyChange()}" />
+						<f:selectItem value="#{null}" itemLabel="Select Attribute..." />
+						<f:selectItems value="#{builder.getStartAttributeSelector().selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+					</p:selectOneMenu>
+				</ui:decorate>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsStart()}">
+				<h:outputText styleClass="label" title="Date format to parse" value="Format: "></h:outputText>
+				<p:inputText rendered="#{builder.needsStart()}" id="startPatternField" value="#{builder.startFormat}" required="false" placeholder="enter Pattern.." styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" global="false" process="@this" update="@none" />
+				</p:inputText>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsEnd()}">
+				<span class="label" title="The End Date retrieved from the dimension">End Date</span>
+				<ui:decorate template="/layout/fieldvalidation.xhtml">
+					<p:selectOneMenu value="#{builder.getEndAttributeSelector().selection}" required="true" style="width:100%;">
+						<p:ajax process="@this" update="@this @next" listener="#{builder.notifyChange()}" />
+						<f:selectItem value="#{null}" itemLabel="Select Attribute..." />
+						<f:selectItems value="#{builder.getEndAttributeSelector().selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+					</p:selectOneMenu>
+				</ui:decorate>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsEnd()}">
+				<h:outputText styleClass="label" title="Date format to parse" value="Format: "></h:outputText>
+				<p:inputText rendered="#{builder.needsEnd()}" id="endPatternField" value="#{builder.endFormat}" required="false" placeholder="enter Pattern.." styleClass="gma-input input" style="width:100%;">
+					<p:ajax event="change" global="false" process="@this" update="@none" />
+				</p:inputText>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsPercent()}">
+				<h:outputText rendered="#{builder.needsPercent()}" styleClass="label" value="% Start: "></h:outputText>
+				<p:spinner rendered="#{builder.needsPercent()}" value="#{builder.startPercent}" thousandSeparator="" styleClass="ui-spinner" style="" min="0" max="100">
+					<p:ajax event="change" process="@this" listener="#{builder.notifyChange()}" />
+				</p:spinner>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.needsPercent()}">
+				<h:outputText rendered="#{builder.needsPercent()}" styleClass="label" style="#{labelStyle}" value="% End: "></h:outputText>
+				<p:spinner rendered="#{builder.needsPercent()}" value="#{builder.endPercent}" thousandSeparator="" styleClass="ui-spinner" style="" min="0" max="100">
+					<p:ajax event="change" process="@this" listener="#{builder.notifyChange()}" />
+				</p:spinner>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{not builder.needsPercent()}">
+				<span class="label" title="The way the reference span is calculated">Reference</span>
+				<p:selectOneMenu value="#{builder.getReferenceModeSelector().selection}" required="true" style="width:100%;">
+					<p:ajax process="@this" update="@none" listener="#{builder.notifyChange}" />
+					<f:selectItems value="#{builder.getReferenceModeSelector().selectionRoot}" var="selectitem" itemLabel="#{selectitem}" itemValue="#{selectitem}" />
+				</p:selectOneMenu>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{not builder.needsPercent()}" />
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.isPrognosis()}">
+				<h:outputText styleClass="label" title="Compute as on this date, to reproduce an earlier state" value="Fixed Today: "></h:outputText>
+				<p:datePicker id="date" value="#{builder.today}" inline="false" pattern="dd.MM.yyyy" yearNavigator="true" placeholder="[dd.MM.yyyy]" focusOnSelect="true" hideOnDateTimeSelect="true" inputStyle="width:100%" locale="en_GB">
+					<p:ajax event="change" process="@this" />
+					<p:ajax event="dateSelect" process="@this" />
+				</p:datePicker>
+			</h:panelGroup>
+			<h:panelGroup rendered="#{builder.isPrognosis()}" />
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.isPrognosis()}">
+				<h:outputText styleClass="label" style="#{labelStyle}" title="The forecast is at most this percentage of the largest final of the comparison elements" value="Upper Bound: "></h:outputText>
+				<p:spinner value="#{builder.upperThreshold}" thousandSeparator="" styleClass="ui-spinner" style="" min="0" max="999">
+					<p:ajax event="change" process="@this" />
+				</p:spinner>
+			</h:panelGroup>
+			<h:panelGroup styleClass="fieldPair" rendered="#{builder.isPrognosis()}">
+				<h:outputText styleClass="label" style="#{labelStyle}" title="The forecast is at least this percentage of the smallest final of the comparison elements" value="Lower Bound: "></h:outputText>
+				<p:spinner value="#{builder.lowerThreshold}" thousandSeparator="" styleClass="ui-spinner" style="" min="0" max="999">
+					<p:ajax event="change" process="@this" />
+				</p:spinner>
+			</h:panelGroup>
+		</div>
+	</h:panelGroup>
+
+
+</ui:composition>

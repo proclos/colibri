@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://schemas.opensmc.proclos.com/modules"
+	xmlns:tns="http://schemas.opensmc.proclos.com/modules">
+
+	<complexType name="conditionType">
+		<simpleContent>
+			<extension base="string">
+				<attribute name="short" type="boolean" />
+			</extension>
+		</simpleContent>
+	</complexType>
+
+
+	<complexType name="itemType">
+		<all>
+			<element ref="tns:default" minOccurs="0" maxOccurs="1" />
+			<element ref="tns:condition" minOccurs="0" maxOccurs="1" />
+		</all>
+		<attribute name="name" type="string" use="required" />
+	</complexType>
+
+	<complexType name="itemListType">
+		<sequence>
+			<element ref="tns:item" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="mode" type="string" />
+		<attribute name="enabled" type="string" />
+		<attribute name="field" type="string" />
+	</complexType>
+
+	<complexType name="filterDefinition">
+		<sequence>
+			<element ref="tns:selectonemenu" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="order">
+		<attribute name="name" type="string" use="required" />
+		<attribute name="label" type="string" />
+		<attribute name="enabled" type="boolean" />
+		<attribute name="mode" type="string" />
+	</complexType>
+
+	<complexType name="sorterDefinition">
+		<sequence>
+			<element ref="tns:order" minOccurs="0" maxOccurs="unbounded" />
+		</sequence>
+	</complexType>
+
+	<complexType name="moduleType">
+		<all>
+			<element ref="tns:submodules" minOccurs="0" maxOccurs="1" />
+			<element ref="tns:filterDefinition" minOccurs="0" maxOccurs="1" />
+			<element ref="tns:sorterDefinition" minOccurs="0" maxOccurs="1" />
+		</all>
+		<!--  
+		<sequence>
+			<any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+		</sequence>
+		-->
+		<attribute name="name" type="string" use="required" />
+		<attribute name="label" type="string" use="optional" />
+		<attribute name="navigable" type="boolean" use="optional" />
+		<attribute name="permission" type="string" use="optional" />
+		<attribute name="administrable" type="boolean" use="optional" />
+		<attribute name="path" type="string" use="optional" />
+		<attribute name="editor" type="string" use="optional" />
+		<attribute name="minSearchChars" type="positiveInteger" use="optional" default="2" />
+	</complexType>
+
+	<complexType name="importType">
+		<attribute name="scope" type="string" use="required" />
+		<attribute name="name" type="string" use="required" />
+		<attribute name="navigable" type="boolean" use="optional" />
+		<attribute name="administrable" type="boolean" use="optional" />
+	</complexType>
+
+	<complexType name="importsType">
+		<sequence maxOccurs="unbounded">
+			<element ref="tns:import" />
+		</sequence>
+	</complexType>
+
+	<complexType name="scopeType">
+		<sequence maxOccurs="unbounded">
+			<element ref="tns:module" minOccurs="0" maxOccurs="1" />
+		</sequence>
+		<attribute name="name" type="string" use="required" />
+		<attribute name="default" type="boolean" />
+		<attribute name="label" type="string" />
+		<attribute name="defaultModule" type="string" />
+		<attribute name="guestModule" type="string" />
+		<attribute name="defaultTheme" type="string" />
+		<attribute name="landingPage" type="string" />
+		<attribute name="adminRole" type="string" />
+		<attribute name="customerAdminRole" type="string" />
+		<attribute name="userRole" type="string" />
+		<attribute name="guestRole" type="string" />
+	</complexType>
+
+	<complexType name="modulesType">
+		<all>
+			<element ref="tns:scope" minOccurs="1" maxOccurs="1" />
+			<element ref="tns:imports" minOccurs="0" maxOccurs="1" />
+		</all>
+	</complexType>
+
+	<complexType name="submodulesType">
+		<sequence maxOccurs="unbounded">
+			<element ref="tns:module" minOccurs="1" maxOccurs="1" />
+		</sequence>
+	</complexType>
+
+
+	<element name="module" type="tns:moduleType" />
+
+	<element name="scope" type="tns:scopeType">
+		<unique name="modulenames">
+			<selector xpath=".//tns:module" />
+			<field xpath="@name" />
+		</unique>
+	</element>
+
+	<element name="imports" type="tns:importsType" />
+	<element name="import" type="tns:importType" />
+
+	<element name="modules" type="tns:modulesType">
+		<unique name="scopenames">
+			<selector xpath=".//tns:scope" />
+			<field xpath="@name" />
+		</unique>
+	</element>
+
+	<element name="submodules" type="tns:submodulesType">
+		<unique name="submodulenames">
+			<selector xpath=".//tns:module" />
+			<field xpath="@name" />
+		</unique>
+	</element>
+
+	<element name="filterDefinition" type="tns:filterDefinition" />
+	<element name="sorterDefinition" type="tns:sorterDefinition" />
+	<element name="selectonemenu" type="tns:itemListType" />
+
+	<element name="item" type="tns:itemType" />
+	<element name="default" type="string" />
+	<element name="condition" type="tns:conditionType" />
+
+	<element name="text" type="string" />
+	<element name="link" type="string" />
+	<element name="icon" type="string" />
+
+	<element name="order" type="tns:order" />
+
+</schema>

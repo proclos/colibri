@@ -1,0 +1,94 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- The read-only presentation of a View, for users without the edit permission (role reporter): what is saved, as it is
+     saved. The page holds no panel, toolbar or command of the editor (edit.xhtml), so there is nothing to guard; what it can
+     send besides scrolling is the download, the favourite star and, on a dashboard, the row selection of a SELECTION or PDF table. edit.xhtml sends a reporter here. -->
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{viewModule.takeScope()}" />
+		<o:viewParam name="id" value="#{viewModule.editor.id}" />
+		<f:viewAction action="#{viewModule.takeScope()}" />
+	</f:metadata>
+
+	<ui:define name="head">
+		<h:outputStylesheet name="viewtable.css" library="css/default" target="head" />
+	</ui:define>
+
+	<ui:define name="pageName">
+		<c:set var="pageName" value="view viewPage reportPage" />
+		<c:set var="scopeClass" value="KJUB" />
+		<c:set var="documentTitle" value="kjub:view" />
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="view" />
+		<c:set var="panelMode" value="fixed" />
+	</ui:define>
+
+	<ui:define name="content">
+		<script>
+			setPageClass("view");
+		</script>
+	</ui:define>
+
+	<!-- what the editor shows as controls, as text: name, description, filters -->
+	<ui:define name="left">
+		<ui:param name="editor" value="#{viewModule.editor}" />
+		<p:panel styleClass="settingsPanel leftEditor reportInfo" closable="false" style="max-height:calc(100vh - 120px);overflow-y:auto;--panel-width:340px">
+			<f:facet name="header">
+				<!-- the favourite star, as in the editor's left panel: the reader's own mark, it changes nothing of the View -->
+				<h:form id="reportFavorite" style="display:grid;grid-gap:15px;grid-template-columns:max-content 1fr repeat(2,max-content);align-items:center;width:var(--panel-width)">
+					<h:panelGroup id="favoriteButton" style="display:contents;">
+						<p:commandLink id="favOff" type="submit" styleClass="commandLink icon-x iconOnly" title="add to favorits" delay="100" global="false" rendered="#{not viewModule.list.isFavorit(editor.instance.id)}" action="#{viewModule.list.addToFavorits(editor.instance.id)}" process="@this" update="@parent">
+							<h:outputText styleClass="material-icons-outlined" value="star_outline" style="opacity:0.3;" />
+						</p:commandLink>
+						<p:commandLink id="favOn" type="submit" styleClass="commandLink icon-x favorite iconOnly" title="remove from favorits" delay="100" global="false" rendered="#{viewModule.list.isFavorit(editor.instance.id)}" action="#{viewModule.list.removeFromFavorits(editor.instance.id)}" process="@this" update="@parent">
+							<h:outputText styleClass="material-icons-outlined" value="star" style="" />
+						</p:commandLink>
+					</h:panelGroup>
+					<div class="reportTitle">#{editor.entity.name}</div>
+					<!-- help and download here, not above the table: the table then starts level with this panel -->
+					<colibri:helpLink topic="view-report" styleClass="commandLink icon-x" />
+					<p:commandButton id="xlsButton" process="@this" title="download xlsx" ajax="false" icon="pi pi-arrow-down" styleClass="button-x" style="background-color:black;">
+						<p:fileDownload value="#{editor.getXLSX()}" />
+					</p:commandButton>
+				</h:form>
+			</f:facet>
+			<div class="reportText" style="width:var(--panel-width)">
+				<h:outputText rendered="#{not empty editor.entity.description}" value="#{editor.entity.description}" styleClass="reportDescription" />
+				<p:divider align="center" style="margin-top:10px;margin-bottom:10px;">
+					<span class="ui-tag">Filters</span>
+				</p:divider>
+				<div class="reportFilters">
+					<ui:repeat value="#{editor.dimensionConfig}" var="dim">
+						<ui:fragment rendered="#{dim.showSelection()}">
+							<span class="label">#{dim.dimension.friendlyName}</span>
+							<span>#{dim.filterText}</span>
+						</ui:fragment>
+					</ui:repeat>
+				</div>
+			</div>
+		</p:panel>
+	</ui:define>
+
+	<!-- project and name as text: the project page is not for a reporter. One line while there is room left of the menu;
+	     on a narrow screen the name goes to a second line, left-aligned -->
+	<ui:define name="additionalCockpit">
+		<div class="ui-panel">
+			<div class="panel ui-panel-titlebar ui-widget-header activeProject KJUB" style="z-index:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--grid-gap);max-width:calc(50vw - 260px);padding:0px;">
+				<span class="link" style="color:var(--text-color);">#{viewModule.editor.entity.project.name}.</span>
+				<span class="link" style="color:var(--text-color);">#{viewModule.editor.entity.name}</span>
+			</div>
+		</div>
+	</ui:define>
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/KJUB/view/elements/viewTable.xhtml">
+			<ui:param name="editor" value="#{viewModule.editor}" />
+			<ui:param name="reportMode" value="#{true}" />
+		</ui:include>
+	</ui:define>
+
+	<ui:define name="popUps">
+	</ui:define>
+
+</ui:composition>

@@ -1,0 +1,145 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+
+	<f:metadata>
+		<!-- the scope before the view parameters load the entity: its access checks use the current scope (an immediate viewAction would skip the parameters) -->
+		<f:event type="preValidate" listener="#{olapProjectModule.takeScope()}" />
+		<o:viewParam name="id" value="#{olapProjectModule.editor.id}" />
+		<f:viewAction action="#{olapProjectModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="kjub projectPage" />
+		<c:set var="scopeClass" value="KJUB" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="kjub:project" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/KJUB/" />
+		<c:set var="activePage" value="project" />
+		<c:set var="panelMode" value="fixed fluid collapsible" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<ui:include src="/KJUB/project/elements/settingsEditor.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+			<ui:param name="entity" value="#{olapProjectModule.editor.entity}" />
+			<ui:param name="renderVars" value="false" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/dynamicPanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/accessPanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/attributePanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+
+		<ui:include src="/KJUB/project/elements/connectionPanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+
+
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("project");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+	<ui:define name="left">
+		<ui:include src="/KJUB/project/elements/settingsPanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+	</ui:define>
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:decorate template="/ETL/common/activeProject/activeProject.xhtml">
+			<ui:define name="componentData">
+				<ui:fragment rendered="#{not empty currentProject.connection}">
+					<h:outputText styleClass="link" style="color:var(--text-color);" value=".#{currentProject.connection.name}" />
+				</ui:fragment>
+			</ui:define>
+		</ui:decorate>
+	</ui:define>
+
+	<ui:define name="additionalPanels">
+		<ui:include src="/KJUB/project/elements/dimensionPanel.xhtml">
+			<ui:param name="module" value="#{olapProjectModule}" />
+			<ui:param name="editor" value="#{olapProjectModule.editor}" />
+		</ui:include>
+	</ui:define>
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+		<h:form id="cloneProjectForm" class="settingsPanel">
+			<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="cloneProjectPanel" styleClass="fieldset" appendToBody="true">
+				<h:panelGroup id="newName" styleClass="labeledForm">
+					<span class="label">Clone as:</span>
+					<ui:decorate template="/layout/fieldvalidation.xhtml">
+						<p:inputText styleClass="gma-input input" value="#{projectModule.newName}" required="true" style="" placeholder="enter new name.." validator="#{projectModule.validateClone}">
+							<p:clientValidator event="keyup" />
+						</p:inputText>
+					</ui:decorate>
+				</h:panelGroup>
+				<div class="dialogActions">
+					<p:commandButton value="Clone Project" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="newName" action="#{projectModule.cloneProject()}" validateClient="true" enabledByValidateClient="true" />
+				</div>
+			</p:overlayPanel>
+		</h:form>
+		<h:form id="cloneConnectionForm" class="settingsPanel">
+			<p:overlayPanel dynamic="true" showCloseIcon="true" dismissable="true" widgetVar="cloneConnectionPanel" styleClass="fieldset" appendToBody="true">
+				<h:panelGroup id="newName" styleClass="labeledForm">
+					<span class="label">Clone as:</span>
+					<ui:decorate template="/layout/fieldvalidation.xhtml">
+						<p:inputText styleClass="gma-input input" value="#{editor.cloneName}" required="true" style="" placeholder="enter new name.." validator="#{editor.validateConnectionClone}">
+							<p:clientValidator event="keyup" />
+						</p:inputText>
+					</ui:decorate>
+				</h:panelGroup>
+				<div class="dialogActions">
+					<p:commandButton value="Clone Connection" type="submit" styleClass="ui-confirm-popup-yes" icon="pi pi-check" process="@form" update="newName" action="#{editor.cloneConnection()}" validateClient="true" enabledByValidateClient="true" />
+				</div>
+			</p:overlayPanel>
+		</h:form>
+
+
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

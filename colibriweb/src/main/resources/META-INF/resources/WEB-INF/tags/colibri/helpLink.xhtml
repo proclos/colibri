@@ -1,0 +1,4 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html">
+<!-- a plain link, no request to the application: the help site is static content -->
+<a href="#{helpTopics.url(topic)}" target="_blank" rel="noopener" class="helpLink#{empty styleClass ? '' : ' '.concat(styleClass)}" title="Help" aria-label="Help"><span class="material-symbols-outlined">help</span></a>
+</ui:composition>

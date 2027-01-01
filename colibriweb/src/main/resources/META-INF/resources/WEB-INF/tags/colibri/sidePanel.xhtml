@@ -1,0 +1,12 @@
+<!-- the close button is a plain button, not the kit's <form method="dialog">: portal content sits in JSF forms and forms can't nest (the theme's script closes it) -->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:h="jakarta.faces.html" xmlns:pt="jakarta.faces.passthrough" xmlns:colibri="http://proclos.com/colibri">
+<dialog class="#{pageTheme.classPrefix}side-panel" id="#{id}" aria-labelledby="#{id}-title">
+  <button class="#{pageTheme.classPrefix}side-panel__close" type="button" data-dialog-close="true" aria-label="Schließen"><colibri:icon name="close"/></button>
+  <div class="#{pageTheme.classPrefix}side-panel__body">
+    <h2 class="#{pageTheme.classPrefix}side-panel__title" id="#{id}-title">#{title}</h2>
+    <ui:fragment rendered="#{not empty text}"><p class="#{pageTheme.classPrefix}side-panel__text">#{text}</p></ui:fragment>
+    <ui:insert/>
+    <ui:fragment rendered="#{not empty note}"><p class="#{pageTheme.classPrefix}side-panel__note">#{note}</p></ui:fragment>
+  </div>
+</dialog>
+</ui:composition>

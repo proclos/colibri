@@ -1,0 +1,101 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<h:form id="userEditor">
+		<p:panel id="userEditorPanel" closable="false" header="User Details" visible="#{accountModule.editor.userPanel.expanded}" rendered="#{accountModule.editor.managed}" widgetVar="#{accountModule.editor.userPanel.clientWidgetVar}" styleClass="panel rightPanel userEditor">
+
+			<f:facet name="actions">
+				<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{accountModule.editor.close()}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<colibri:helpLink topic="admin-users" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+			</f:facet>
+
+			<div style="width:var(--panel-width);box-sizing:border-box;padding:var(--padding);height:100%;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(3,max-content) 1fr;grid-template-areas:'settings' 'groups' 'roles';">
+
+				<div id="config" class="userDataPanel" style="grid-area:settings;display:grid;--outer-padding:0;">
+					<h:outputText styleClass="headline" value="User Data" />
+
+					<div style="box-sizing:border-box;padding:var(--padding);display:grid;grid-gap:var(--grid-gap);grid-template-columns:max-content 1fr;align-items:center;">
+						<span class="label">User</span>
+						<h:outputText id="user" styleClass="gma-input input" value="#{accountModule.editor.instance.username}">
+						</h:outputText>
+
+						<span class="label">Title</span>
+						<h:outputText id="title" styleClass="gma-input input" value="#{accountModule.editor.instance.title}">
+						</h:outputText>
+
+						<span class="label">First Name</span>
+						<h:outputText styleClass="gma-input input" value="#{accountModule.editor.instance.firstname}">
+						</h:outputText>
+
+						<span class="label">Last Name</span>
+						<h:outputText styleClass="gma-input input" value="#{accountModule.editor.instance.lastname}">
+						</h:outputText>
+
+						<span class="label">E-Mail</span>
+						<h:outputText styleClass="gma-input input" value="#{accountModule.editor.instance.email}">
+						</h:outputText>
+
+						<span class="label">Job Title</span>
+						<h:outputText styleClass="gma-input input" placeholder="enter Job Title.." value="#{accountModule.editor.instance.jobtitle}">
+						</h:outputText>
+
+						<span class="label">Active</span>
+						<span class="material-symbols-outlined">#{accountModule.editor.instance.active ? 'check_box' :
+							'check_box_outline_blank'}</span>
+
+					</div>
+
+				</div>
+
+
+
+				<div style="grid-area:groups;">
+					<p:dataTable value="#{accountModule.editor.instance.groups}" var="result" styleClass="scroll table noheader">
+
+						<f:facet name="header">
+							<div class="header panel">
+								<h:outputText styleClass="headline" value="Group Membership" />
+							</div>
+						</f:facet>
+
+						<p:column style="text-align:left;min-width:150px;width:50%" styleClass="link" field="#{result.name}">
+							<p:commandLink styleClass="ellipsisLink" action="#{groupModule.editor.open}" process="@this" value="#{result.name}" update="" title="#{result.name}">
+								<f:param name="id" value="#{result.id}" />
+							</p:commandLink>
+						</p:column>
+
+						<p:column style="text-align:left;width:100%;" field="#{result.label}">
+							<h:outputText value="#{result.label}" title="#{result.label}" />
+						</p:column>
+
+					</p:dataTable>
+
+				</div>
+				<div style="grid-area:roles;">
+					<p:dataTable value="#{accountModule.editor.instance.roles}" var="result" styleClass="scroll table noheader">
+
+						<f:facet name="header">
+							<div class="header panel">
+								<h:outputText styleClass="headline" value="Role Membership" />
+							</div>
+						</f:facet>
+
+						<p:column style="text-align:left;min-width:150px;width:50%" styleClass="link" field="#{result.name}">
+							<p:commandLink styleClass="ellipsisLink" action="#{roleModule.editor.open}" process="@this" value="#{result.name}" update="" title="#{result.name}">
+								<f:param name="id" value="#{result.id}" />
+							</p:commandLink>
+						</p:column>
+
+						<p:column style="text-align:left;width:100%;" field="#{result.label}">
+							<h:outputText value="#{result.label}" title="#{result.label}" />
+						</p:column>
+
+					</p:dataTable>
+				</div>
+			</div>
+
+		</p:panel>
+	</h:form>
+
+</ui:composition>

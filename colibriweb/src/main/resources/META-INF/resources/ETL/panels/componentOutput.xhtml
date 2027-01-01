@@ -1,0 +1,38 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces">
+
+	<p:dataTable value="#{selector.selectionRoot}" var="listItem" maxRows="500" style="width:280px;box-sizing:border-box;" styleClass="noheader compact" widgetVar="outputTable#{component.id}" filteredValue="#{selector.selectionFilter}" dynamic="true" globalFilterOnly="true">
+
+		<f:facet name="header">
+			<!--
+			<span class="ui-input-icon-right">
+				<i class="pi pi-search-minus" style="padding-top:2px;"
+					onclick="PF('globalFilter').jq.val('');PF('globalFilter').jq.trigger(jQuery.Event('keyup', { keycode: 8 }));" />
+				<p:inputText id="globalFilter" widgetVar="globalFilter"
+					onkeyup="PrimeFaces.debounce(() => PF('outputTable#{component.id}').filter())"
+					style="width:10rem;padding:0px 10px 0px 10px;" />
+			</span>
+		-->
+			<p:inputText id="globalFilter" widgetVar="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('outputTable#{component.id}').filter())" style="width:10rem;padding:0px 10px 0px 10px;" />
+			<p:commandLink styleClass="commandLink icon-x" global="true" title="reload" style="vertical-align: middle;float:right; --icon-font-size:18px" action="#{editor.calculateOutputDescription(data.component)}" process="@this" update="@parent:@parent">
+				<span class="material-symbols-outlined icon-txt">refresh</span>
+			</p:commandLink>
+		</f:facet>
+
+		<p:column field="#{listItem.name}" orderBy="#{listItem.name}" style="width:75%" filterBy="#{listItem.name}">
+			<f:facet name="header">
+				<h:outputText value="Name" />
+			</f:facet>
+			<h:outputText styleClass="ellipsis" value="#{listItem.name}" />
+		</p:column>
+
+		<p:column field="#{listItem.type}" orderBy="#{listItem.type}" style="width:25%;text-align: right;">
+			<f:facet name="header">
+				<h:outputText value="Type" />
+			</f:facet>
+			<h:outputText styleClass="ellipsis" value="#{listItem.getDisplayType()}" />
+		</p:column>
+
+	</p:dataTable>
+
+</ui:composition>

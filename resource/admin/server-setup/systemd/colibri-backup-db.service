@@ -1,0 +1,8 @@
+[Unit]
+Description=colibri: pg_dump of colibri and rotation of /opt/colibri/db-dumps
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/colibri/scripts/backup.sh db

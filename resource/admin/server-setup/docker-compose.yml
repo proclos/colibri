@@ -1,0 +1,178 @@
+# colibri on __DOMAIN__: template, see resource/doc/server-setup.md (placeholders __DOMAIN__, __HOSTNAME__, __IMAGE__).
+# Everything is under /opt/colibri, host paths equal to the container paths. PostgreSQL, -Xmx and the OLAP server share a
+# dedicated 64 GB VM: adjust them. The OLAP engine is the fluxolap server `olap`: no login, so it publishes no port and
+# sits on a network of its own with colibri only. The login is the bundled Keycloak `keycloak` at https://__DOMAIN__/auth
+# (realm colibri from keycloak/colibri-realm.json, imported at its first start; nginx forwards /auth/ to it); with a
+# Keycloak of your own, leave the service out (resource/doc/server-setup.md §10). stop_grace_period: fluxolap saves on
+# shutdown (resource/doc/deployment.md §4.2). Container logs are
+# rotated (Docker's default grows without limit). Fresh databases: colibri's by POSTGRES_DB, its xmloption by pginit/;
+# colibristore (with the aggregates of temporary.sql) and colibridrill are created by the application at start-up.
+# Ports are published on 127.0.0.1 only: Docker's rules bypass ufw, nginx is in front.
+# Two editions in one file (resource/doc/deployment.md §10), switched in .env, never by editing this file:
+#   free:         COMPOSE_PROFILES=public, COLIBRI_EDITION=public: the OLAP engine is the fluxolap server `olap`.
+#   subscription: COMPOSE_PROFILES= (empty), COLIBRI_EDITION=subscription, COLIBRI_LICENCE_KEY=CLB-...: colibri runs the
+#                 OLAP engine itself on the same flux-data, with the driver its entrypoint fetches into premium/.
+# Switch with scripts/upgrade-to-subscription.sh (and --back). By hand: stop the engine that runs (`docker compose stop olap`
+# or `stop colibri`), change .env, `docker compose up -d`. Needs Docker Compose 2.20 or newer (depends_on ... required: false).
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 100m
+    max-file: "5"
+
+services:
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:5432:5432
+    command: >-
+      postgres -c max_connections=400 -c shared_buffers=4GB -c work_mem=40MB -c effective_cache_size=16GB
+      -c random_page_cost=1.1 -c effective_io_concurrency=64
+    shm_size: 1g
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d colibri"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    environment:
+      POSTGRES_PASSWORD: ${COLIBRI_PG_PASSWORD}
+      POSTGRES_DB: colibri
+      # pginit/02-keycloak.sh: the database and user of the bundled Keycloak
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - /opt/colibri/pgdata:/var/lib/postgresql
+      - /opt/colibri/pginit:/docker-entrypoint-initdb.d:ro
+
+  colibri:
+    image: __IMAGE__
+    restart: unless-stopped
+    stop_grace_period: 120s
+    hostname: __HOSTNAME__
+    logging: *logging
+    ports:
+      - 127.0.0.1:9997:8000
+    networks:
+      - default
+      - olap
+    environment:
+      JAVA_OPTS: --enable-native-access=ALL-UNNAMED -Duser.timezone=Europe/Vienna -Djava.awt.headless=true -Xmx16g -XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational -XX:+UseCompactObjectHeaders -Djava.library.path=/usr/lib/R/site-library/rJava/jri -Duser.language=de -Duser.region=AT -XX:+StartAttachListener
+      R_HOME: /usr/lib/R
+      COLIBRI_PG_PASSWORD: ${COLIBRI_PG_PASSWORD}
+      QUARKUS_OIDC_CREDENTIALS_SECRET: ${COLIBRI_OIDC_SECRET}
+      QUARKUS_OIDC_API_CREDENTIALS_SECRET: ${COLIBRI_OIDC_SECRET}
+      # MCP clients log in at the bundled Keycloak's public address (colibri itself reaches it at http://keycloak:8080)
+      QUARKUS_OIDC_MCP_RESOURCE_METADATA_AUTHORIZATION_SERVER: https://__DOMAIN__/auth/realms/colibri
+      QUARKUS_MAILER_PASSWORD: ${QUARKUS_MAILER_PASSWORD}
+      COLIBRI_ETL_ENCRYPTION_PASSWORD: ${COLIBRI_ETL_ENCRYPTION_PASSWORD}
+      COLIBRI_OLAP_TRANSFER_PASSWORD: ${COLIBRI_OLAP_TRANSFER_PASSWORD:-}
+      # colibri itself runs as this user, not as root (resource/doc/deployment.md §4.6)
+      COLIBRI_RUN_AS: "10001:10001"
+      # the edition (above); the licence key only with a subscription
+      COLIBRI_EDITION: ${COLIBRI_EDITION:-public}
+      COLIBRI_LICENCE_KEY: ${COLIBRI_LICENCE_KEY:-}
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    volumes:
+      - /opt/colibri/etldata:/opt/colibri/etldata
+      - /opt/colibri/vpn:/opt/colibri/vpn
+      # JDBC drivers colibri doesn't ship (Oracle, Db2, ...), placed by the administrator (deployment.md §4.4)
+      - /opt/colibri/jdbc-drivers:/opt/colibri/jdbc-drivers:ro
+      - /opt/colibri/config:/opt/colibri/config
+      - /opt/colibri/Ressourcen/Logos:/opt/colibri/Ressourcen/Logos
+      - /opt/colibri/shared:/opt/colibri/shared
+      - /opt/colibri/backup:/opt/colibri/backup
+      # the OLAP data, opened by colibri itself with a subscription (by `olap` in the free edition)
+      - /opt/colibri/flux-data:/opt/colibri/flux-data
+      # the subscription's driver, fetched by the entrypoint
+      - /opt/colibri/premium:/opt/colibri/premium
+      - type: bind
+        source: /opt/colibri/application.properties
+        target: /opt/colibri/config/application.properties
+        read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+      olap:
+        condition: service_healthy
+        # with a subscription `olap` isn't started (profile public)
+        required: false
+      keycloak:
+        condition: service_healthy
+
+  # The login: Keycloak, realm colibri (client colibri, colibri's roles, the user admin with the password
+  # COLIBRI_ADMIN_PASSWORD, to be changed at the first login). Browsers reach it at https://__DOMAIN__/auth through nginx,
+  # colibri inside (http://keycloak:8080/auth, colibri's built-in default). The admin console is /auth/admin, user
+  # KEYCLOAK_ADMIN. Its data is in PostgreSQL (database keycloak).
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    restart: unless-stopped
+    logging: *logging
+    command: ["start", "--import-realm"]
+    ports:
+      - 127.0.0.1:9180:8080
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://__DOMAIN__/auth
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      # placeholders of the realm file
+      COLIBRI_URL: https://__DOMAIN__
+      COLIBRI_OIDC_SECRET: ${COLIBRI_OIDC_SECRET}
+      COLIBRI_ADMIN_PASSWORD: ${COLIBRI_ADMIN_PASSWORD}
+      COLIBRI_ADMIN_EMAIL: ${COLIBRI_ADMIN_EMAIL:-admin@example.invalid}
+    volumes:
+      - /opt/colibri/keycloak:/opt/keycloak/data/import:ro
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /auth/health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # The OLAP engine: a fluxolap server (github.com/vherolf/fluxolap), reached by colibri as olap:7777 (the default of
+  # colibri.olap.host/port). Its databases live in flux-data and stay in memory while it runs: size the VM for them.
+  # No example databases, no web UI. Only in the free edition (profile public); it saves its data when stopped.
+  # It runs as user 10001, not as root, and doesn't start unless flux-data on the host belongs to 10001:10001 (the user
+  # of COLIBRI_RUN_AS above, so both editions can open it).
+  olap:
+    image: ghcr.io/vherolf/fluxolap:v5.1.0
+    profiles: ["public"]
+    restart: unless-stopped
+    stop_grace_period: 120s
+    logging: *logging
+    networks:
+      - olap
+    environment:
+      FLUXOLAP_DATA_DIR: /opt/colibri/flux-data
+      FLUXOLAP_EXAMPLES: ""
+      FLUXOLAP_UI_DIR: ""
+      FLUXOLAP_ALLOWED_HOSTS: olap
+    volumes:
+      - /opt/colibri/flux-data:/opt/colibri/flux-data
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/7777 && printf 'GET /api/v1/stats HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+networks:
+  default: {}
+  # colibri and the OLAP server only; internal: no way out to other networks or the internet
+  olap:
+    internal: true

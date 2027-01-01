@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:relational="http://www.omg.org/spec/CWM/1.1/resource/relational"
+    xmlns:rolapcat="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/catalog"
+    xmlns:rolapcube="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/olap/cube"
+    xmlns:rolapmeas="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/olap/cube/measure"
+    xmlns:rolapsrc="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/database/source"
+    xmlns:rolapdim="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/olap/dimension"
+    xmlns:rolaphier="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/olap/dimension/hierarchy"
+    xmlns:rolaplev="https://www.daanse.org/spec/org.eclipse.daanse.rolap.mapping/olap/dimension/hierarchy/level">
+  <rolapcat:Catalog xmi:id="_catalog" name="JocTest" importedElement="_schema">
+    <ownedElement xsi:type="rolapsrc:TableSource" xmi:id="_src_fact" name="Fact" table="_table_fact"/>
+    <ownedElement xsi:type="rolapsrc:TableSource" xmi:id="_src_town" name="Town" table="_table_town"/>
+    <ownedElement xsi:type="rolaplev:Level" xmi:id="_level_region" name="Region" column="_col_town_region"/>
+    <ownedElement xsi:type="rolaplev:Level" xmi:id="_level_town" name="Town" column="_col_town_id" nameColumn="_col_town_name">
+      <memberProperties xmi:id="_prop_capital" name="Capital" column="_col_town_capital" propertyType="String"/>
+      <memberProperties xmi:id="_prop_population" name="Population" column="_col_town_population" propertyType="Integer"/>
+    </ownedElement>
+    <ownedElement xsi:type="rolaphier:ExplicitHierarchy" xmi:id="_hier_town" name="TownHierarchy" hasAll="true" primaryKey="_col_town_id" source="_src_town" levels="_level_region _level_town"/>
+    <ownedElement xsi:type="rolapdim:StandardDimension" xmi:id="_dim_town" name="Town" hierarchies="_hier_town"/>
+    <ownedElement xsi:type="rolapcube:PhysicalCube" xmi:id="_cube" name="Sales" source="_src_fact">
+      <dimensionConnectors xmi:id="_conn_town" dimension="_dim_town" foreignKey="_col_fact_town"/>
+      <measureGroups xmi:id="_mg" name="Sales">
+        <measures xsi:type="rolapmeas:SumMeasure" xmi:id="_m_value" name="Value" column="_col_fact_value"/>
+      </measureGroups>
+    </ownedElement>
+    <ownedElement xsi:type="rolapsrc:TableSource" xmi:id="_src_bigfact" name="BigFact" table="_table_bigfact"/>
+    <ownedElement xsi:type="rolapsrc:TableSource" xmi:id="_src_item" name="Item" table="_table_item"/>
+    <ownedElement xsi:type="rolapsrc:TableSource" xmi:id="_src_month" name="Month" table="_table_month"/>
+    <ownedElement xsi:type="rolaplev:Level" xmi:id="_level_group" name="Group" column="_col_item_grp"/>
+    <ownedElement xsi:type="rolaplev:Level" xmi:id="_level_item" name="Item" column="_col_item_id" nameColumn="_col_item_name">
+      <memberProperties xmi:id="_prop_weight" name="Weight" column="_col_item_weight" propertyType="Integer"/>
+    </ownedElement>
+    <ownedElement xsi:type="rolaplev:Level" xmi:id="_level_month" name="Month" column="_col_month_id" nameColumn="_col_month_name"/>
+    <ownedElement xsi:type="rolaphier:ExplicitHierarchy" xmi:id="_hier_item" name="ItemHierarchy" hasAll="true" primaryKey="_col_item_id" source="_src_item" levels="_level_group _level_item"/>
+    <ownedElement xsi:type="rolaphier:ExplicitHierarchy" xmi:id="_hier_month" name="MonthHierarchy" hasAll="true" primaryKey="_col_month_id" source="_src_month" levels="_level_month"/>
+    <ownedElement xsi:type="rolapdim:StandardDimension" xmi:id="_dim_item" name="Item" hierarchies="_hier_item"/>
+    <ownedElement xsi:type="rolapdim:StandardDimension" xmi:id="_dim_month" name="Month" hierarchies="_hier_month"/>
+    <ownedElement xsi:type="rolapcube:PhysicalCube" xmi:id="_cube_big" name="Big" source="_src_bigfact">
+      <dimensionConnectors xmi:id="_conn_item" dimension="_dim_item" foreignKey="_col_bigfact_item"/>
+      <dimensionConnectors xmi:id="_conn_month" dimension="_dim_month" foreignKey="_col_bigfact_month"/>
+      <measureGroups xmi:id="_mg_big" name="Big">
+        <measures xsi:type="rolapmeas:SumMeasure" xmi:id="_m_bigvalue" name="Value" column="_col_bigfact_value"/>
+      </measureGroups>
+    </ownedElement>
+  </rolapcat:Catalog>
+  <relational:SQLSimpleType xmi:id="_t_varchar" name="CHARACTER VARYING" typeNumber="12"/>
+  <relational:SQLSimpleType xmi:id="_t_int" name="INTEGER" typeNumber="4"/>
+  <relational:Schema xmi:id="_schema" importer="_catalog">
+    <ownedElement xsi:type="relational:Table" xmi:id="_table_fact" name="Fact">
+      <feature xsi:type="relational:Column" xmi:id="_col_fact_town" name="TOWN_ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_fact_value" name="VALUE" type="_t_int"/>
+    </ownedElement>
+    <ownedElement xsi:type="relational:Table" xmi:id="_table_town" name="Town">
+      <feature xsi:type="relational:Column" xmi:id="_col_town_id" name="ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_town_name" name="NAME" type="_t_varchar"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_town_region" name="REGION" type="_t_varchar"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_town_capital" name="CAPITAL" type="_t_varchar"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_town_population" name="POPULATION" type="_t_int"/>
+    </ownedElement>
+    <ownedElement xsi:type="relational:Table" xmi:id="_table_item" name="Item">
+      <feature xsi:type="relational:Column" xmi:id="_col_item_id" name="ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_item_name" name="NAME" type="_t_varchar"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_item_grp" name="GRP" type="_t_varchar"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_item_weight" name="WEIGHT" type="_t_int"/>
+    </ownedElement>
+    <ownedElement xsi:type="relational:Table" xmi:id="_table_month" name="Month">
+      <feature xsi:type="relational:Column" xmi:id="_col_month_id" name="ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_month_name" name="NAME" type="_t_varchar"/>
+    </ownedElement>
+    <ownedElement xsi:type="relational:Table" xmi:id="_table_bigfact" name="BigFact">
+      <feature xsi:type="relational:Column" xmi:id="_col_bigfact_item" name="ITEM_ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_bigfact_month" name="MONTH_ID" type="_t_int"/>
+      <feature xsi:type="relational:Column" xmi:id="_col_bigfact_value" name="VALUE" type="_t_int"/>
+    </ownedElement>
+  </relational:Schema>
+</xmi:XMI>

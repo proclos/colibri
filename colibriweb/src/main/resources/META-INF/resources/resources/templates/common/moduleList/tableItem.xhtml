@@ -1,0 +1,93 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:fn="http://java.sun.com/jsp/jstl/functions" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<f:facet name="header">
+		<h:outputText id="header" title="#{col.type}" value="#{col.displayName}" style="" />
+	</f:facet>
+
+	<ui:fragment>
+		<ui:fragment rendered="#{col.link}">
+			<ui:param name="useDefaultLink" value="false" />
+			<ui:insert name="link">
+				<ui:param name="useDefaultLink" value="true" />
+			</ui:insert>
+			<ui:fragment rendered="#{useDefaultLink}">
+				<p:link value="#{col.eval(result)}" title="#{col.eval(result)}" propagation="none" outcome="#{target.moduleConfig.path}/edit.xhtml" style="display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;" rendered="#{not empty target}" onclick="showAjax();">
+					<f:param name="id" value="#{result.id}" />
+				</p:link>
+				<h:outputText value="#{col.eval(result)}" title="#{col.eval(result)}" rendered="#{empty target}" />
+			</ui:fragment>
+		</ui:fragment>
+
+		<ui:fragment rendered="#{col.temporal}">
+
+			<h:outputText value="#{col.eval(result)}" title="#{col.eval(result)}" />
+
+		</ui:fragment>
+
+		<ui:fragment rendered="#{not col.temporal and not col.link}">
+
+			<ui:fragment rendered="#{col.type eq 'checkbox' and col.eval(result)}">
+				<span class="" style="display:inline;width:max-content;">
+					<span class="icon-txt pi pi-check" style="" />
+				</span>
+			</ui:fragment>
+
+			<ui:fragment rendered="#{col.type eq 'checkbox-eye'}">
+
+				<ui:fragment rendered="#{col.eval(result)}">
+					<span class="" style="display:grid;width:max-content;">
+						<span class="icon-txt material-symbols-outlined">visibility</span>
+					</span>
+				</ui:fragment>
+
+			</ui:fragment>
+
+			<ui:fragment rendered="#{col.type eq 'icon'}">
+
+				<ui:fragment rendered="#{not empty col.eval(result)}">
+					<span class="" style="display:grid;width:max-content;">
+						<span class="icon-txt material-symbols-outlined">#{col.eval(result)}</span>
+					</span>
+				</ui:fragment>
+
+			</ui:fragment>
+
+
+			<ui:fragment rendered="#{col.type eq 'download'}">
+
+				<h:form id="downloadForm">
+					<h:commandLink id="exportButton" action="#{col.eval(result)}" title="export #{label}" immediate="true" styleClass="commandLink button-x" style="border:none;padding:0;">
+						<span class="gma-icon material-symbols-outlined">download</span>
+					</h:commandLink>
+				</h:form>
+
+			</ui:fragment>
+
+
+
+			<!-- an object's tags as chips; a click on one searches the list for it -->
+			<ui:fragment rendered="#{col.type eq 'tags'}">
+				<span class="tagChips">
+					<ui:repeat value="#{tagTool.list(col.eval(result))}" var="tag">
+						<span class="tagChip clickable #{tagTool.offered(tag) ? '' : 'gone'}" title="#{tagTool.offered(tag) ? 'search for this tag' : 'not in the tag list (a former label or a deleted tag); click to search for it'}" onclick="tagSearch('#{module.config.name}GlobalFilter', this)">#{tag}</span>
+					</ui:repeat>
+				</span>
+			</ui:fragment>
+
+			<!-- a value with a bar in front of it, its share from the list (barPercent) -->
+			<ui:fragment rendered="#{col.type eq 'bar'}">
+				<span class="inlineBar"><span style="width:#{module.barPercent(col.name, result)}%"></span></span>
+				<h:outputText value="#{col.eval(result)}" title="#{col.eval(result)}" />
+			</ui:fragment>
+
+			<ui:fragment rendered="#{col.type eq 'default'}">
+				<h:outputText id="content" value="#{col.eval(result)}" title="#{col.eval(result)}" />
+			</ui:fragment>
+
+		</ui:fragment>
+
+	</ui:fragment>
+
+
+</ui:composition>

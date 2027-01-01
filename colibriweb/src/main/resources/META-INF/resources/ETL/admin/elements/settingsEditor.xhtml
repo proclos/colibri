@@ -1,0 +1,32 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:c="http://java.sun.com/jsp/jstl/core">
+
+	<div id="body-content-panel" class="panel adminPanel #{pageName} #{scopeClass}" style="--list-max-height:250px;--list-height:250px;overflow-y:auto;overflow-x:hidden;">
+		<ui:insert name="menu" />
+		<c:forEach items="#{etlAdminEditor.getAdministrableModules()}" var="adminmodule" varStatus="varStatus">
+			<p:divider align="center" styleClass="#{varStatus.index == 0 ? 'topDivider' : ''}">
+				<span class="ui-tag">#{adminmodule.list.config.label}</span>
+			</p:divider>
+			<ui:decorate id="list" template="/resources/templates/common/moduleList/moduleListPage.xhtml" style="display:grid;grid-template-areas:'centerPanel';overflow:hidden;">
+				<ui:param name="panelStyle" value="#{panelStyle} panel-right edit-panel" />
+				<ui:param name="module" value="#{adminmodule.list}" />
+				<ui:param name="editor" value="#{adminmodule.editor}" />
+				<ui:param name="label" value="#{adminmodule.list.config.label}" />
+				<ui:param name="labels" value="#{adminmodule.list.config.label}" />
+				<ui:define name="specificPanel">
+					<p:commandButton icon="pi pi-pen-to-square" action="#{etlAdminEditor.create(varStatus.index)}" process="@this" title="create #{module.config.label}" value="Create" rendered="#{security.hasAdminPermission()}">
+					</p:commandButton>
+					<span />
+				</ui:define>
+
+				<ui:define name="link">
+					<p:commandLink styleClass="ellipsisLink" actionListener="#{etlAdminEditor.open(varStatus.index,result.id)}" process="@this" disabled="#{!security.hasAdminPermission()}" value="#{col.eval(result)}" title="#{col.eval(result)}" />
+
+				</ui:define>
+
+			</ui:decorate>
+
+
+		</c:forEach>
+	</div>
+</ui:composition>

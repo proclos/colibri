@@ -1,0 +1,6 @@
+[Unit]
+Description=colibri: copy the OLAP zips of the nightly backup job to /opt/colibri/db-dumps
+
+[Service]
+Type=oneshot
+ExecStart=/opt/colibri/scripts/backup.sh olap

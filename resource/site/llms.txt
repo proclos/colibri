@@ -1,0 +1,17 @@
+# colibri
+
+> Open-source business intelligence for AI assistants: ETL, OLAP cubes and dashboards on your own server, with MCP servers for Claude and others.
+
+colibri is free software (GPLv2) and runs with Docker. Two MCP servers let an assistant work with the signed-in user's own permissions: `/mcp/kjub` for reading and analysing OLAP data, `/mcp/etl` for building data loads.
+
+## Documentation
+
+- [Quick start](https://github.com/proclos/colibri/blob/main/resource/doc/quickstart.md): run colibri on your computer and connect an assistant
+- [Server setup](https://github.com/proclos/colibri/blob/main/resource/doc/server-setup.md): a server of your own
+- [AI assistants](https://colibri.proclos.com/docs/kjub-help/ai-assistants.html): connecting an assistant and what it can do
+- [KJUB help](https://colibri.proclos.com/docs/kjub-help/index.html): Views, dashboards and dynamic elements
+- [ETL components](https://colibri.proclos.com/docs/etl-components/index.html): connections, extracts, transforms, loads and jobs
+
+## Project
+
+- [Source on GitHub](https://github.com/proclos/colibri)

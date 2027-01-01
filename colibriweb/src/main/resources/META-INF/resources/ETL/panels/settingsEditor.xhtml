@@ -1,0 +1,89 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+	<div>
+		<ui:insert name="popUps" />
+		<h:form id="settingsEditor">
+			<p:panel id="settingsEditorPanel" closable="false" visible="#{editor.settingsEditor.expanded}" widgetVar="#{editor.settingsEditor.clientWidgetVar}" styleClass="centralEditor settingsPanel">
+
+
+				<f:facet name="header">
+					<h:panelGroup id="cockpit" layout="block" styleClass="actionBar">
+
+						<div class="panel buttonPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(3,max-content);align-items:center;">
+							<h:panelGroup id="actionDrop" rendered="#{not empty editor.persistedEntity.name and security.hasManagePermission()}">
+								<span class="gma-icon material-symbols-outlined" title="Clone/Copy/Rename" style="vertical-align: bottom;" onclick="PF('actionPanel').show(this);return false;">copy_all</span>
+							</h:panelGroup>
+							<p:commandLink type="submit" action="#{editor.toggleXmlMode()}" process="@form" update="@form" global="true" styleClass="commandLink button-x active stackLink" >
+								<span>#{editor.xmlMode ? 'XML-View' : 'Editor-View'}</span>
+							</p:commandLink>
+							<h:outputLink value="#{request.contextPath}#{editor.documentationUrl}" target="_blank" rendered="#{editor.documentationUrl != null}" styleClass="commandLink button-x" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(2,max-content);align-items:center;color:inherit;" title="the project's documentation, also as PDF (opens in a new tab)">
+								<span class="gma-icon material-symbols-outlined">description</span>
+								<span>Docs</span>
+							</h:outputLink>
+						</div>
+
+						<h:panelGroup id="actions" styleClass="panel buttonPanel" style="display:grid;grid-gap:var(--grid-gap);grid-template-columns:repeat(4,max-content);align-items:center;">
+
+							<ui:fragment rendered="#{editor.isValidable()}">
+								<p:commandLink type="submit" action="#{editor.validateComponent()}" process="@this" update=":logPanel:logDisplay" global="true" disabled="#{not editor.instance.isPersisted()}" styleClass="commandLink button-x stackLink" >
+									<span>Validate</span>
+								</p:commandLink>
+
+								<p:commandLink type="submit" action="#{editor.testComponent()}" process="@this" update=":logPanel:logDisplay" global="true" disabled="#{not editor.instance.isPersisted()}" onstart="clearMessages();" styleClass="commandLink button-x stackLink" oncomplete="PF('executionPoller').start();" >
+									<span>Test</span>
+								</p:commandLink>
+							</ui:fragment>
+
+							<ui:fragment rendered="#{editor.hasPreviewPanel()}">
+								<p:commandLink global="false" type="submit" action="#{editor.calculatePreview()}" process="@form" update="@form" disabled="#{not editor.instance.isPersisted()}" rendered="#{not editor.executing}" onstart="clearMessages();" styleClass="commandLink button-x stackLink" oncomplete="PF('executionPoller').start();" >
+									<span>Preview</span>
+								</p:commandLink>
+
+								<p:commandLink global="true" type="submit" action="#{editor.stopExecution()}" process="@this" update="actions" disabled="#{not editor.instance.isPersisted()}" rendered="#{editor.executing}" styleClass="commandLink button-x stackLink" >
+									<span>Stop</span>
+								</p:commandLink>
+							</ui:fragment>
+
+							<ui:fragment rendered="#{editor.hasMetadataPanel()}">
+								<p:commandLink global="false" type="submit" action="#{editor.calculateMetadata()}" process="@form" update="@form" disabled="#{not editor.instance.isPersisted()}" rendered="#{not editor.executing}" onstart="clearMessages();" styleClass="commandLink button-x stackLink" oncomplete="PF('executionPoller').start();" >
+									<span>Metadata</span>
+								</p:commandLink>
+								<p:commandLink type="submit" action="#{editor.toggleExternal()}" process="@this" rendered="#{editor.getComponentType() == 1}" update="@form" global="true" styleClass="commandLink button-x iconText" >
+									<span class="gma-icon material-symbols-outlined">#{editor.external ? 'check_box' : 'check_box_outline_blank'}</span>
+									<span>External</span>
+								</p:commandLink>
+							</ui:fragment>
+
+							<ui:fragment rendered="#{editor.isExecutable()}">
+								<p:commandLink global="false" type="submit" action="#{editor.execute()}" process="@form" update="actions" disabled="#{not editor.instance.isPersisted()}" rendered="#{not editor.executing}" onstart="clearMessages();" styleClass="commandLink button-x stackLink" oncomplete="PF('executionPoller').start();" >
+									<span>Execute</span>
+								</p:commandLink>
+
+								<p:commandLink global="true" type="submit" action="#{editor.stopExecution()}" process="@this" update="actions" disabled="#{not editor.instance.isPersisted()}" rendered="#{editor.executing}" styleClass="commandLink button-x stackLink" >
+									<span>Stop</span>
+								</p:commandLink>
+							</ui:fragment>
+
+						</h:panelGroup>
+
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@this" actionListener="#{editor.settingsEditor.setPanelExpanded(false)}">
+							<span class="material-symbols-outlined">close</span>
+						</p:commandLink>
+
+
+					</h:panelGroup>
+
+				</f:facet>
+				<ui:fragment rendered="#{editor.hasLogPanel()}">
+					<p:poll interval="2" listener="#{editor.checkMessages()}" global="false" process="@this" update="actions" autoStart="#{editor.isRunning()}" stop="#{not editor.isRunning()}" oncomplete="scrollLogs();" widgetVar="executionPoller" onstart="return !confirmOpen();" />
+				</ui:fragment>
+
+				<ui:include src="#{content}">
+					<ui:param name="list" value="#{module.list}" />
+					<ui:param name="editor" value="#{module.editor}" />
+					<ui:param name="entity" value="#{entity}" />
+				</ui:include>
+			</p:panel>
+		</h:form>
+	</div>
+</ui:composition>

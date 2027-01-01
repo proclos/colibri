@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The engine's own databases in the tests: H2 in memory, where the application uses PostgreSQL -->
+<project name="default">
+	<variables />
+	<connections>
+		<connection name="Temporary" type="H2">
+			<database>engine-temporary;DB_CLOSE_DELAY=-1</database>
+			<mode>Memory</mode>
+			<parameters>
+				<parameter name="#keep">true</parameter>
+				<parameter name="#createSchemata">true</parameter>
+			</parameters>
+		</connection>
+		<connection name="Drillthrough" type="H2">
+			<database>engine-drillthrough;DB_CLOSE_DELAY=-1</database>
+			<mode>Memory</mode>
+			<parameters>
+				<parameter name="#createSchemata">true</parameter>
+			</parameters>
+		</connection>
+	</connections>
+</project>

@@ -1,0 +1,102 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--============================================================-->
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui" xmlns:c="http://java.sun.com/jsp/jstl/core" template="/resources/templates/common/defaultPage/defaultPage.xhtml">
+	<!--============================================================-->
+	<f:metadata>
+		<f:event type="preValidate" listener="#{storeModule.takeScope()}" />
+		<f:viewAction action="#{storeModule.takeScope()}" />
+	</f:metadata>
+
+
+	<!--========================================================-->
+	<!--	html-page cssClasses								-->
+	<!--========================================================-->
+	<ui:define name="pageName">
+
+		<!-- page styleClasses -->
+		<c:set var="pageName" value="store moduleListPage" />
+		<c:set var="scopeClass" value="ETL" />
+
+		<!-- documentTitle, shown in browserTab -->
+		<c:set var="documentTitle" value="etl:store" />
+
+		<!-- userinfo-parameters -->
+		<c:set var="panelStyle" value="userinfo" />
+
+		<!-- menu-parameters -->
+		<c:set var="menuSource" value="/ETL/" />
+		<c:set var="activePage" value="store" />
+		<c:set var="detailPage" value="true" />
+
+		<c:set var="widgetVar" value="store-" />
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--	html-page content									-->
+	<!--========================================================-->
+	<ui:define name="content">
+
+		<ui:include src="/resources/templates/common/moduleList/moduleListPage.xhtml">
+			<ui:param name="panelStyle" value="#{panelStyle} panel-right" />
+			<ui:param name="module" value="#{storeModule.list}" />
+			<ui:param name="label" value="Store" />
+			<ui:param name="labels" value="Stores" />
+			<ui:param name="target" value="#{storeModule}" />
+
+
+		</ui:include>
+
+		<!--====================================================-->
+		<!-- script to set pageClasses							-->
+		<!--====================================================-->
+		<script>
+			setPageClass("store");
+		</script>
+		<!--====================================================-->
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- specificPanel for createButtons						-->
+	<!--========================================================-->
+	<ui:define name="specificPanel">
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Cockpit										-->
+	<!--========================================================-->
+	<ui:define name="additionalCockpit">
+		<ui:include src="/ETL/common/activeProject/activeProject.xhtml">
+		</ui:include>
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!-- additional Panel										-->
+	<!--========================================================-->
+	<ui:define name="additionalPanels">
+
+	</ui:define>
+	<!--========================================================-->
+
+
+	<!--========================================================-->
+	<!--  place to put popups									-->
+	<!--========================================================-->
+	<ui:define name="popUps">
+
+
+	</ui:define>
+	<!--========================================================-->
+
+
+</ui:composition>

@@ -1,0 +1,280 @@
+# colibri on Kubernetes, to try it out: resource/doc/deployment.md §11. The free edition with everything it needs:
+# PostgreSQL, the OLAP server, Keycloak (the login) and colibri. The commands there create the namespace, the passwords (Secret
+# colibri) and two ConfigMaps before this file is applied.
+#
+# Each service is one pod with a volume of its own. colibri and the OLAP server must never run twice on the same data: a
+# StatefulSet stops the old pod before it starts the new one, so don't turn them into Deployments or scale them.
+# enableServiceLinks: false keeps Kubernetes from setting variables such as COLIBRI_PG_PORT, which colibri would read as its own.
+# No pod needs root: they run under the pod security standard "restricted".
+apiVersion: v1
+kind: Service
+metadata: {name: db, namespace: colibri}
+spec:
+  selector: {app: db}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: db, namespace: colibri}
+spec:
+  serviceName: db
+  replicas: 1 # never more
+  selector: {matchLabels: {app: db}}
+  template:
+    metadata: {labels: {app: db}}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: db
+          image: postgres:18
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: pg-password}}
+            - name: KEYCLOAK_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: keycloak-db-password}}
+            - {name: POSTGRES_DB, value: "colibri"}
+          ports: [{containerPort: 5432}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "colibri"]}
+            periodSeconds: 5
+          resources: {requests: {memory: 512Mi, cpu: 250m}}
+          volumeMounts:
+            - {name: pgdata, mountPath: /var/lib/postgresql}
+            - {name: pginit, mountPath: /docker-entrypoint-initdb.d}
+      volumes:
+        - name: pginit
+          configMap: {name: colibri-pginit, defaultMode: 0555}
+  volumeClaimTemplates:
+    - metadata: {name: pgdata}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 10Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: olap, namespace: colibri}
+spec:
+  selector: {app: olap}
+  ports: [{port: 7777}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: olap, namespace: colibri}
+spec:
+  serviceName: olap
+  replicas: 1 # never more
+  selector: {matchLabels: {app: olap}}
+  template:
+    metadata: {labels: {app: olap}}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 120
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: olap
+          image: ghcr.io/vherolf/fluxolap:v5.1.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: FLUXOLAP_DATA_DIR, value: "/data"}
+            - {name: FLUXOLAP_EXAMPLES, value: ""}
+            - {name: FLUXOLAP_UI_DIR, value: ""}
+            - {name: FLUXOLAP_ALLOWED_HOSTS, value: "olap"}
+          ports: [{containerPort: 7777}]
+          readinessProbe:
+            httpGet: {path: /api/v1/stats, port: 7777, httpHeaders: [{name: Host, value: olap}]}
+            periodSeconds: 5
+          # the databases stay in memory: raise this with them
+          resources: {requests: {memory: 1Gi, cpu: 250m}, limits: {memory: 1Gi}}
+          volumeMounts: [{name: fluxdata, mountPath: /data}]
+  volumeClaimTemplates:
+    - metadata: {name: fluxdata}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 5Gi}}
+---
+# the OLAP server has no login of its own: only colibri may reach it (needs a cluster network that knows network policies)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: olap, namespace: colibri}
+spec:
+  podSelector: {matchLabels: {app: olap}}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: colibri}}}]
+      ports: [{port: 7777}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: keycloak, namespace: colibri}
+spec:
+  selector: {app: keycloak}
+  ports: [{port: 8080}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: keycloak, namespace: colibri}
+spec:
+  serviceName: keycloak
+  replicas: 1 # never more
+  selector: {matchLabels: {app: keycloak}}
+  template:
+    metadata: {labels: {app: keycloak}}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait
+          image: quay.io/keycloak/keycloak:26.8.4
+          command:
+            - bash
+            - -c
+            - for s in db:5432; do until (exec 3<>/dev/tcp/${s/:/\/}) 2>/dev/null; do echo "waiting for $s"; sleep 2; done; done
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.8.4
+          args: ["start", "--import-realm"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: KC_DB, value: "postgres"}
+            - {name: KC_DB_URL, value: "jdbc:postgresql://db:5432/keycloak"}
+            - {name: KC_DB_USERNAME, value: "keycloak"}
+            - name: KC_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: keycloak-db-password}}
+            - {name: KC_HTTP_ENABLED, value: "true"}
+            - {name: KC_HTTP_RELATIVE_PATH, value: "/auth"}
+            # the address the browser uses; colibri itself reaches Keycloak at http://keycloak:8080
+            - {name: KC_HOSTNAME, value: "http://localhost:8080/auth"}
+            - {name: KC_HOSTNAME_BACKCHANNEL_DYNAMIC, value: "true"}
+            - {name: KC_HEALTH_ENABLED, value: "true"}
+            - {name: KC_CACHE, value: "local"}
+            - {name: KC_BOOTSTRAP_ADMIN_USERNAME, value: "kcadmin"}
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: keycloak-admin-password}}
+            # for the realm, imported at the first start only
+            - {name: COLIBRI_URL, value: "http://localhost:8000"}
+            - name: COLIBRI_OIDC_SECRET
+              valueFrom: {secretKeyRef: {name: colibri, key: oidc-secret}}
+            - name: COLIBRI_ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: admin-password}}
+            - {name: COLIBRI_ADMIN_EMAIL, value: "admin@example.invalid"}
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /auth/health/ready, port: 9000}
+            periodSeconds: 5
+          resources: {requests: {memory: 768Mi, cpu: 250m}}
+          volumeMounts: [{name: realm, mountPath: /opt/keycloak/data/import}]
+      volumes:
+        - name: realm
+          configMap: {name: colibri-realm}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: colibri, namespace: colibri}
+spec:
+  selector: {app: colibri}
+  ports: [{port: 8000}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: colibri, namespace: colibri}
+spec:
+  serviceName: colibri
+  replicas: 1 # never more
+  selector: {matchLabels: {app: colibri}}
+  template:
+    metadata: {labels: {app: colibri}}
+    spec:
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 120
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait
+          image: ghcr.io/proclos/colibri:latest
+          command:
+            - bash
+            - -c
+            - for s in db:5432 olap:7777 keycloak:8080; do until (exec 3<>/dev/tcp/${s/:/\/}) 2>/dev/null; do echo "waiting for $s"; sleep 2; done; done
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+      containers:
+        - name: colibri
+          image: ghcr.io/proclos/colibri:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          env:
+            - {name: HOME, value: "/tmp"}
+            - {name: JAVA_OPTS, value: "-Xmx2g -Djava.awt.headless=true"}
+            - {name: COLIBRI_EDITION, value: "public"}
+            - {name: COLIBRI_SCOPES_ENABLED, value: "etl,kjub"}
+            - {name: COLIBRI_PG_HOST, value: "db"}
+            - name: COLIBRI_PG_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: pg-password}}
+            - name: COLIBRI_ETL_ENCRYPTION_PASSWORD
+              valueFrom: {secretKeyRef: {name: colibri, key: etl-encryption-password}}
+            - name: QUARKUS_OIDC_CREDENTIALS_SECRET
+              valueFrom: {secretKeyRef: {name: colibri, key: oidc-secret}}
+            - name: QUARKUS_OIDC_API_CREDENTIALS_SECRET
+              valueFrom: {secretKeyRef: {name: colibri, key: oidc-secret}}
+            - {name: COLIBRI_MCP_ENABLED, value: "true"}
+            - {name: QUARKUS_OIDC_MCP_RESOURCE_METADATA_AUTHORIZATION_SERVER, value: "http://localhost:8080/auth/realms/colibri"}
+            # mails are only logged, not sent
+            - {name: QUARKUS_MAILER_MOCK, value: "true"}
+            - {name: QUARKUS_MAILER_FROM, value: "colibri@localhost"}
+          ports: [{containerPort: 8000}]
+          startupProbe:
+            httpGet: {path: /api/etl/status, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 60
+          # no livenessProbe: a restart would end the running jobs
+          readinessProbe:
+            httpGet: {path: /api/etl/status, port: 8000}
+            periodSeconds: 10
+            failureThreshold: 6
+          resources: {requests: {memory: 3Gi, cpu: 500m}, limits: {memory: 3Gi}}
+          volumeMounts:
+            - {name: etldata, mountPath: /opt/colibri/etldata}
+            - {name: backup, mountPath: /opt/colibri/backup}
+  volumeClaimTemplates:
+    - metadata: {name: etldata}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 5Gi}}
+    - metadata: {name: backup}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: {requests: {storage: 5Gi}}

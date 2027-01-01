@@ -1,0 +1,200 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:colibri="http://proclos.com/colibri">
+    <!-- the widgets' (colibri: tags: KPI cards, event list, ranking) own skin; with the customer shell the kit's CSS styles them instead -->
+    <h:outputStylesheet library="css" name="widgets-default-skin.css" rendered="#{not pageTheme.shellActive}" />
+    <h:panelGroup id="#{treeId}" layout="block" styleClass="analytics-chart-tree-root">
+        <ui:repeat value="#{treeValue}" var="chartEditor" varStatus="editorStatus">
+            <!-- ids of the info panels: by position, the settings of a presented dashboard have no id -->
+            <ui:param name="widgetKey" value="#{treeId}-#{editorStatus.index}" />
+            <!-- a View whose widgets are all inactive is left out, like an inactive widget below -->
+            <h:panelGroup id="container" styleClass="analytics-panel-container" rendered="#{chartEditor.view.hasActiveCharts() or (security.hasManagePermission() and not editor.presentationMode and not reportMode)}">
+                <h:outputText value="#{chartEditor.instance.id}" styleClass="chart-view-id" style="display:none;" />
+                <p:draggable rendered="#{not reportMode}" for="container" handle=".ui-panel-titlebar" containment="parent" opacity="0.85" scope="chart-editor-panel" zindex="10000" onStart="document.body.classList.add('analytics-panels-dragging');" onStop="document.body.classList.remove('analytics-panels-dragging');" refreshPositions="true" />
+                <p:droppable rendered="#{not reportMode}" for="container" scope="chart-editor-panel" tolerance="pointer" activeStyleClass="analytics-drop-active" hoverStyleClass="analytics-drop-hover" onDrop="handleChartPanelDrop" />
+
+                <!-- aligned: the block's widgets have one height, the leftmost one's; stretched: no height on the leftmost, the
+                     widgets keep theirs and only their boxes are equally high (css/default/analytics.css) -->
+                <div class="analytics-chart-settings-row#{empty chartEditor.view.charts or chartEditor.view.charts.size() lt 2 ? '' : (chartEditor.view.charts[0].blockAligned ? ' analytics-chart-row-aligned' : ' analytics-chart-row-stretched')}">
+                    <ui:repeat value="#{chartEditor.view.charts}" var="chartSetting" varStatus="chartStatus">
+                        <ui:param name="chart" value="#{chartEditor.chart(chartSetting)}" />
+                        <!-- an inactive widget, or one whose View has fewer rows than its minimum, is left out; the designer (who has the settings menu) sees it all the same -->
+                        <h:panelGroup layout="block" styleClass="analytics-chart-setting-item #{chartSetting.autoHeight ? 'analytics-chart-setting-auto-height' : ''}#{chartSetting.active eq false ? ' analytics-chart-inactive' : ''}" style="#{chartSetting.panelStyle}" rendered="#{(chartSetting.active ne false and not chart.belowMinRows) or (security.hasManagePermission() and not editor.presentationMode and not reportMode)}">
+                            <h:form id="chartItemForm">
+                                <p:panel id="chartPanel" styleClass="analytics-chart-panel" toggleable="#{not reportMode}" collapsed="false">
+                                    <f:facet name="header">
+                                        <div class="analytics-chart-header#{chartEditor.chartTitle(chartSetting, chartStatus.index).trim().isEmpty() ? ' untitled' : ''}">
+                                            <span class="analytics-chart-title">#{chartEditor.chartTitle(chartSetting, chartStatus.index)}<ui:fragment rendered="#{chartSetting.active eq false}"><span class="analytics-chart-inactive-mark"> (inactive)</span></ui:fragment><ui:fragment rendered="#{chartEditor.isKpiMode(chartSetting) and not empty chartSetting.description}"><colibri:info id="kpi-info-#{widgetKey}-#{chartStatus.index}" title="#{chartEditor.chartTitle(chartSetting, chartStatus.index)}" text="#{chartSetting.description}" note="#{widgetSupport.dataState(editor.dataState, editor.liveData)}" /></ui:fragment></span>
+                                            <!-- the reader's switch between the top and the bottom rows (ChartViewSetting.orderSwitch): the
+                                                 kit's segmented control (the theme's class prefix); session only, the chart is built again -->
+                                            <ui:fragment rendered="#{chartSetting.orderSwitchShown and (chartEditor.isChartMode(chartSetting) or chartEditor.isEventListMode(chartSetting) or chartEditor.isRankingMode(chartSetting))}">
+                                                <span class="#{pageTheme.classPrefix}segmented analytics-order-switch" role="radiogroup">
+                                                    <p:commandLink styleClass="#{pageTheme.classPrefix}segmented__item" action="#{chartSetting.setBottomShown(false)}" process="@this" update="container" global="false" title="#{chart.topLabel}">
+                                                        <ui:fragment rendered="#{not chartSetting.bottomShown}"><input type="radio" tabindex="-1" checked="checked" /></ui:fragment>
+                                                        <ui:fragment rendered="#{chartSetting.bottomShown}"><input type="radio" tabindex="-1" /></ui:fragment>
+                                                        <span>#{chart.topLabel}</span>
+                                                    </p:commandLink>
+                                                    <p:commandLink styleClass="#{pageTheme.classPrefix}segmented__item" action="#{chartSetting.setBottomShown(true)}" process="@this" update="container" global="false" title="#{chart.bottomLabel}">
+                                                        <ui:fragment rendered="#{chartSetting.bottomShown}"><input type="radio" tabindex="-1" checked="checked" /></ui:fragment>
+                                                        <ui:fragment rendered="#{not chartSetting.bottomShown}"><input type="radio" tabindex="-1" /></ui:fragment>
+                                                        <span>#{chart.bottomLabel}</span>
+                                                    </p:commandLink>
+                                                </span>
+                                            </ui:fragment>
+                                            <span class="analytics-chart-actions">
+                                                <p:speedDial rendered="#{security.hasManagePermission() and not editor.presentationMode and not reportMode}" type="linear" direction="left" showIcon="pi pi-cog" hideIcon="pi pi-times" buttonStyleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" radius="90">
+                                                    <p:menuitem title="toggle chart properties" icon="pi pi-sliders-h" action="#{chartSetting.setShowChartProperties(not chartSetting.showChartProperties)}" process="@this" update="chartSettings" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" global="true" />
+                                                    <p:menuitem title="edit chart detail" icon="pi pi-pencil" action="#{editor.setDetailEdit(chartEditor)}" process="@this" update="@none" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" global="true" />
+                                                    <p:menuitem title="move left" icon="pi pi-arrow-left" action="#{editor.moveChartSettingLeft(chartEditor.view, chartSetting)}" process="@this" update="container" rendered="#{chartStatus.index > 0}" oncomplete="if (window.refreshAnalyticsAutoTableHeights) { window.refreshAnalyticsAutoTableHeights(document); }" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" global="true" />
+                                                    <p:menuitem title="move right" icon="pi pi-arrow-right" action="#{editor.moveChartSettingRight(chartEditor.view, chartSetting)}" process="@this" update="container" rendered="#{chartStatus.index + 1 lt chartEditor.view.charts.size()}" oncomplete="if (window.refreshAnalyticsAutoTableHeights) { window.refreshAnalyticsAutoTableHeights(document); }" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" global="true" />
+                                                    <p:menuitem title="add chart setting" icon="pi pi-plus" action="#{editor.addChartSetting(chartEditor.view, chartSetting)}" process="@this" update="container" rendered="#{editor.canAddChartSetting(chartEditor.view)}" oncomplete="if (window.refreshAnalyticsAutoTableHeights) { window.refreshAnalyticsAutoTableHeights(document); }" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" global="true" disabled="#{not security.hasManagePermission()}" />
+                                                    <p:menuitem title="remove chart setting" icon="pi pi-trash" action="#{editor.deleteChartSetting(chartSetting)}" process="@this" update="container" oncomplete="if (window.refreshAnalyticsAutoTableHeights) { window.refreshAnalyticsAutoTableHeights(document); }" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default delete" global="true" disabled="#{not security.hasManagePermission()}" />
+                                                </p:speedDial>
+                                            </span>
+                                            <!-- customer shell: the description is the kit's hint line under the caption, above the card (the
+                                                 bottom rows' own one while they are shown) -->
+                                            <ui:fragment rendered="#{pageTheme.shellActive and not empty chartSetting.shownDescription and not chartEditor.isKpiMode(chartSetting)}">
+                                                <div class="analytics-chart-description">#{chartSetting.shownDescription}</div>
+                                            </ui:fragment>
+                                        </div>
+                                    </f:facet>
+
+                                    <ui:fragment rendered="#{not pageTheme.shellActive and not empty chartSetting.shownDescription and not chartEditor.isKpiMode(chartSetting)}">
+                                        <div class="analytics-chart-description">
+                                            #{chartSetting.shownDescription}
+                                        </div>
+                                    </ui:fragment>
+
+                                    <h:panelGroup id="chartSettings">
+                                        <ui:fragment rendered="#{chartSetting.showChartProperties and not reportMode}">
+                                            <ui:include src="/KJUB/dashboard/elements/chartSettings.xhtml">
+                                                <ui:param name="editor" value="#{editor}" />
+                                                <ui:param name="chartEditor" value="#{chartEditor}" />
+                                                <ui:param name="chartSetting" value="#{chartSetting}" />
+                                                <ui:param name="chart" value="#{chart}" />
+                                                <ui:param name="treeId" value="#{treeId}" />
+                                            </ui:include>
+                                        </ui:fragment>
+                                    </h:panelGroup>
+
+                                    <!-- a read stopped by its time limit or a cancel (OlapReadRegistry): why, in place of the data; a
+                                         table widget shows it in its table (viewTable.xhtml) -->
+                                    <p:staticMessage rendered="#{not chartEditor.isTableMode(chartSetting) and not empty chartEditor.viewDetail.readStoppedMessage}" severity="warn" summary="Query stopped" detail="#{chartEditor.viewDetail.readStoppedMessage}" styleClass="olap-read-stopped" />
+
+                                    <!-- no data (Chart.isNoData: a chart without a value other than 0, an event list or a ranking without rows): a
+                                         placeholder at the widget's height in place of an empty plot; a chart with axes (Chart.isNoDataOverlay) keeps
+                                         its empty plot with the text over it (below). The wording is the widget's (No-Data Title, No-Data Text), else
+                                         the theme's (text.widget.noData) -->
+                                    <ui:param name="noDataTitle" value="#{empty chartSetting.noDataTitle ? pageTheme.text('widget.noData', 'No data for this selection.') : chartSetting.noDataTitle}" />
+                                    <ui:fragment rendered="#{((chartEditor.isChartMode(chartSetting) and not chart.noDataOverlay) or chartEditor.isEventListMode(chartSetting) or chartEditor.isRankingMode(chartSetting)) and empty chartEditor.viewDetail.readStoppedMessage and chart.noData}">
+                                        <div class="analytics-no-data" style="#{chartEditor.isChartMode(chartSetting) ? 'height:var(--viewHeight, auto);' : ''}width:var(--viewWidth,auto);max-width:100%;">
+                                            <span class="analytics-no-data-text">#{noDataTitle}</span>
+                                            <ui:fragment rendered="#{not empty chartSetting.noDataText}"><span class="analytics-no-data-subline">#{chartSetting.noDataText}</span></ui:fragment>
+                                        </div>
+                                    </ui:fragment>
+
+                                    <ui:fragment rendered="#{chartEditor.isChartMode(chartSetting) and chart.circularMultiChart and not chart.noData}">
+                                        <div style="#{chart.circularMultiContainerStyle}">
+                                            <ui:repeat value="#{chart.primeChartConfigs}" var="chartConfig">
+                                                <div style="#{chart.circularMultiItemStyle}">
+                                                    <p:chart value="#{chartConfig}" style="#{chart.circularMultiChartStyle}" />
+                                                </div>
+                                            </ui:repeat>
+                                        </div>
+                                    </ui:fragment>
+
+                                    <ui:fragment rendered="#{chartEditor.isChartMode(chartSetting) and not chart.circularMultiChart and (not chart.noData or chart.noDataOverlay)}">
+                                        <div class="analytics-chart-plot-host#{chart.noData ? ' analytics-no-data-host' : ''}">
+                                            <p:chart value="#{chart.primeChartConfig}" styleClass="analytics-chart-plot" style="height:var(--viewHeight, auto);width:var(--viewWidth,auto);" />
+                                            <ui:fragment rendered="#{chart.noData and empty chartEditor.viewDetail.readStoppedMessage}">
+                                                <div class="analytics-no-data-overlay">
+                                                    <span class="analytics-no-data-text">#{noDataTitle}</span>
+                                                    <ui:fragment rendered="#{not empty chartSetting.noDataText}"><span class="analytics-no-data-subline">#{chartSetting.noDataText}</span></ui:fragment>
+                                                </div>
+                                            </ui:fragment>
+                                        </div>
+                                    </ui:fragment>
+
+                                    <ui:fragment rendered="#{chartEditor.isEventListMode(chartSetting) and not chart.noData}">
+                                        <colibri:eventList>
+                                            <ui:repeat value="#{chart.eventRows}" var="event">
+                                                <colibri:eventRow name="#{event.name}" meta="#{event.meta}" value="#{event.value}" progressLabel="#{event.progressLabel}" />
+                                            </ui:repeat>
+                                        </colibri:eventList>
+                                    </ui:fragment>
+
+                                    <ui:fragment rendered="#{chartEditor.isRankingMode(chartSetting) and not chart.noData}">
+                                        <colibri:ranking colour="#{chart.rankingColour}" fill="#{chart.rankingFill}">
+                                            <ui:repeat value="#{chart.rankingRows}" var="row" varStatus="rowStatus">
+                                                <colibri:rankingItem rank="#{chart.rank(rowStatus.index)}" title="#{row.name}" meta="#{row.meta}" share="#{row.share}" value="#{row.valueText}" />
+                                            </ui:repeat>
+                                        </colibri:ranking>
+                                    </ui:fragment>
+
+                                    <ui:fragment rendered="#{chartEditor.isKpiMode(chartSetting)}">
+                                        <!-- the configured width (0: the available width), like a chart's and a table's; the cards per
+                                             line for the skin (widgets-default-skin.css, the customer theme's css/dashboard.css) -->
+                                        <div class="#{pageTheme.classPrefix}kpi-grid" style="width:var(--viewWidth,100%);max-width:100%;--kpi-columns:#{chart.kpiColumns};">
+                                            <ui:repeat value="#{chart.kpiCards}" var="card" varStatus="cardStatus">
+                                                <colibri:kpiCard id="kpi-card-info-#{widgetKey}-#{chartStatus.index}-#{cardStatus.index}" label="#{card.label}" value="#{card.value}" trend="#{card.trend}" trendText="#{card.trendText}" info="#{card.info}" note="#{widgetSupport.dataState(editor.dataState, editor.liveData)}" />
+                                            </ui:repeat>
+                                        </div>
+                                    </ui:fragment>
+
+                                </p:panel>
+                            </h:form>
+                            <ui:fragment rendered="#{chartEditor.isTableMode(chartSetting)}">
+                                <h:panelGroup layout="block" styleClass="analytics-panel-external-content #{chartEditor.isPdfMode(chartSetting) ? 'analytics-pdf-layout' : ''}">
+                                    <div class="#{chartEditor.isPdfMode(chartSetting) ? 'analytics-pdf-table-side' : ''}">
+                                        <ui:include src="/KJUB/view/elements/viewTable.xhtml">
+                                            <ui:param name="editor" value="#{chartEditor}" />
+                                            <ui:param name="styleClass" value="#{chartSetting.styleClass}" />
+                                            <ui:param name="chartFontSize" value="#{chartSetting.fontSize}" />
+                                            <!-- a dashboard table fills its widget; the configured column widths become proportions. Not next
+                                                 to a PDF viewer: that layout's table column takes the table's configured width, the viewer the rest -->
+                                            <ui:param name="fitWidth" value="#{not chartEditor.isPdfMode(chartSetting)}" />
+                                            <!-- a SELECTION and a PDF table keep their row selection in report mode: it is how such a dashboard is read -->
+                                            <ui:param name="selectionMode" value="#{chartEditor.isPdfMode(chartSetting) ? 'single' : (chartEditor.isSelectionMode(chartSetting) ? chartSetting.selectionMode : 'none')}" />
+                                            <ui:param name="reportMode" value="#{reportMode}" />
+                                            <ui:param name="drillable" value="#{chartSetting.drillable}" />
+                                            <!-- the widget's own text for a table without rows (No-Data Title, No-Data Text) -->
+                                            <ui:param name="emptyTitle" value="#{chartSetting.noDataTitle}" />
+                                            <ui:param name="emptyText" value="#{chartSetting.noDataText}" />
+                                        </ui:include>
+                                    </div>
+                                    <ui:fragment rendered="#{chartEditor.isPdfMode(chartSetting)}">
+                                        <h:panelGroup id="pdfViewer" layout="block" styleClass="analytics-pdf-viewer-host">
+                                            <div class="analytics-pdf-viewer analytics-pdfjs-viewer" data-worker-src="/js/pdf.worker.min.js" data-pdf-src="/js/pdf.min.js" data-renderer-src="/js/pdfjs-renderer.js" data-pdf-filename="#{chartEditor.viewDetail.selectedFileName}">
+                                                <ui:fragment rendered="#{not empty chartEditor.viewDetail.selectedPDF64}">
+                                                    <textarea class="analytics-pdf-base64" style="display:none;">#{chartEditor.viewDetail.selectedPDF64}</textarea>
+                                                    <div class="analytics-pdf-toolbar">
+                                                        <button type="button" class="analytics-pdf-tool-btn" data-action="zoom-out" title="Zoom out">-</button>
+                                                        <span class="analytics-pdf-zoom-info">100%</span>
+                                                        <button type="button" class="analytics-pdf-tool-btn" data-action="zoom-in" title="Zoom in">+</button>
+                                                        <span class="analytics-pdf-divider" />
+                                                        <span class="analytics-pdf-page-label">Page</span>
+                                                        <input type="number" class="analytics-pdf-page-input" min="1" value="1" />
+                                                        <span class="analytics-pdf-page-total">/ 1</span>
+                                                        <button type="button" class="analytics-pdf-tool-btn" data-action="go-page" title="Go to page">Go</button>
+                                                        <span class="analytics-pdf-toolbar-spacer" />
+                                                        <button type="button" class="analytics-pdf-tool-btn" data-action="download" title="Download PDF">Download</button>
+                                                        <button type="button" class="analytics-pdf-tool-btn" data-action="print" title="Print PDF">Print</button>
+                                                    </div>
+                                                    <div class="analytics-pdf-pages"></div>
+                                                </ui:fragment>
+                                                <ui:fragment rendered="#{empty chartEditor.viewDetail.selectedPDF64}">
+                                                    <div class="analytics-pdf-placeholder">#{pageTheme.text('pdf.noneSelected', 'No PDF selected.')}</div>
+                                                </ui:fragment>
+                                            </div>
+                                        </h:panelGroup>
+                                    </ui:fragment>
+                                </h:panelGroup>
+                            </ui:fragment>
+                        </h:panelGroup>
+                    </ui:repeat>
+                </div>
+                <div style="margin-bottom:20px;"></div>
+            </h:panelGroup>
+        </ui:repeat>
+    </h:panelGroup>
+
+</ui:composition>

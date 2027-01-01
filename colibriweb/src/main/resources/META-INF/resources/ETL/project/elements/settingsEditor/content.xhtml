@@ -1,0 +1,127 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:s="http://jboss.org/schema/seam/taglib" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:pe="http://primefaces.org/ui/extensions" xmlns:o="http://omnifaces.org/ui">
+
+	<ui:fragment rendered="#{not editor.xmlMode}">
+		<div style="max-height:calc(100vh - 180px - #{editor.getHistoryHeight()});overflow-y:auto;width:100%;box-sizing:border-box;padding:0px;display:grid;grid-gap:var(--grid-gap);grid-template-columns: 1fr;grid-template-rows:repeat(1,max-content) fit-content(100%) fit-content(100%);grid-template-areas:'settings' 'access' 'content';">
+
+			<h:panelGroup id="config" styleClass="inlinePanel" style="grid-area:settings;display:grid;">
+
+				<div class="editorHead">
+
+					<div class="labelGrid">
+
+						<span class="label">Name</span>
+						<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml">
+							<p:inputText value="#{entity.name}" validator="#{module.validateName}" styleClass="gma-input input" style="width:100%" required="true">
+								<f:validateLength minimum="2" />
+								<p:ajax global="false" process="@this" update="@this @next :settingsPanel:save" event="change" />
+							</p:inputText>
+						</ui:decorate>
+
+						<span class="label">Tags</span>
+						<ui:include src="/resources/templates/common/tags/tagsInput.xhtml">
+							<ui:param name="tags" value="#{editor.tagSelection}" />
+							<ui:param name="editable" value="#{security.hasManagePermission()}" />
+						</ui:include>
+
+						<span class="label">Owner</span>
+						<p:selectOneMenu value="#{editor.entity.creator}" required="true" filter="true" filterMatchMode="contains">
+							<p:ajax process="@this" update="@this :settingPanel" />
+							<f:selectItems value="#{editor.ownerDescriptor.selectionRoot}" var="selitem" itemLabel="#{selitem.completeName}" itemValue="#{selitem}" />
+							<o:selectItemsIndexConverter />
+						</p:selectOneMenu>
+
+						<span class="label">Responsible</span>
+						<h:inputText value="#{entity.contactPerson}" styleClass="gma-input input" style="width:100%" required="false">
+							<p:ajax global="false" process="@this" event="change" />
+						</h:inputText>
+
+						<span class="label">Mail</span>
+						<h:inputText value="#{entity.contactOnError}" styleClass="gma-input input" style="width:100%" required="false">
+							<p:ajax global="false" process="@this" event="change" />
+						</h:inputText>
+
+					</div>
+
+					<!-- description and guide for AI models share the space the description had alone: a section of its own
+						below made the panel scroll -->
+					<div class="projectTexts">
+
+						<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" style="display:grid;">
+							<p:inputTextarea value="#{entity.description}" rows="3" autoResize="false" styleClass="gma-input input projectHeadText" placeholder="Description..." required="false">
+								<p:ajax global="false" process="@this" event="change" />
+							</p:inputTextarea>
+						</ui:decorate>
+
+						<h:panelGroup id="guide" layout="block" styleClass="projectGuide">
+							<p:inputTextarea value="#{entity.guide}" rows="3" autoResize="false" styleClass="gma-input input projectHeadText" placeholder="Guide for AI models: what a model needs to know to interpret this project's data, beyond names and types: abbreviations, which measure answers which question, sign conventions, how current the data are. Markdown, kept short: AI clients read it with the project's cubes (MCP)." title="Guide for AI models (Markdown): AI clients read it with the project's cubes (MCP)" required="false">
+								<p:ajax global="false" process="@this" event="change" />
+							</p:inputTextarea>
+						</h:panelGroup>
+					</div>
+
+				</div>
+
+			</h:panelGroup>
+
+			<p:divider align="center" styleClass="topDivider">
+				<span class="ui-tag">Access</span>
+			</p:divider>
+
+			<div style="height:250px;overflow:hidden;">
+
+				<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+					<ui:param name="module" value="#{editor.groupList}" />
+					<ui:param name="label" value="Access" />
+					<ui:param name="labels" value="Access" />
+					<ui:param name="embedded" value="Access" />
+					<ui:param name="readOnly" value="#{not security.hasAdminPermission()}" />
+					<ui:define name="link">
+						<h:outputText value="#{col.eval(result)}" />
+					</ui:define>
+					<ui:param name="filterGroup" value="#{editor.groupList.config.getFilterGroup('Display')}" />
+					<ui:param name="style" value="overflow-x:hidden;" />
+					<ui:define name="specificPanel" />
+				</ui:decorate>
+			</div>
+
+			<p:divider align="center">
+				<span class="ui-tag">Variables</span>
+			</p:divider>
+
+			<h:panelGroup style="display:contents;" rendered="#{renderVars}">
+
+				<!-- Variables -->
+				<ui:include src="/ETL/project/elements/settingsEditor/itemTree.xhtml">
+					<ui:param name="rendered" value="true" />
+					<ui:param name="editComponent" value="#{editor.parameterEditComponent}" />
+					<ui:param name="headline" value="" />
+					<ui:param name="label" value="Variable" />
+				</ui:include>
+
+			</h:panelGroup>
+
+
+		</div>
+	</ui:fragment>
+
+	<ui:fragment rendered="#{editor.xmlMode}">
+		<h:panelGroup style="display:block;width:100%">
+			<pe:monacoEditor id="xmlEditor" widgetVar="xmlProjectEditor" value="#{editor.xml}" placeholder="enter your code... (inline)" editorOptions="#{editor.editorOptions}" width="100%" height="calc(100vh - 182px - #{editor.getHistoryHeight()})" autoResize="true">
+				<p:ajax event="blur" process="@this" update="@none" global="false" />
+			</pe:monacoEditor>
+			<!--	
+							<p:ajax event="blur" process="@this" update="@none" /> 
+
+			<script type="module">
+				import { initXmlCompletion } from '/js/monaco-xml-completion.js';
+				// Pass the widget variable name and the context path (needed for REST URL)
+				initXmlCompletion('xmlProjectEditor');
+			</script>
+			-->
+		</h:panelGroup>
+	</ui:fragment>
+
+
+
+</ui:composition>

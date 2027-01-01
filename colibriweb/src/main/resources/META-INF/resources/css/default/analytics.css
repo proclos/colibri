@@ -1,0 +1,835 @@
+.analytics-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content minmax(0, 1fr);
+    align-content: start;
+    gap: var(--grid-gap);
+    max-height: calc(100vh - 130px);
+}
+
+.analytics-canvas {
+    background: var(--bg-panel);
+    border-radius: 6px;
+    padding: 0px;
+    box-sizing: border-box;
+    overflow: auto;
+    height: auto;
+}
+
+.analytics-chart-split-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grid-gap);
+    min-height: 0;
+}
+
+.analytics-selection-canvas {
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 50%;
+    min-width: 220px;
+    padding-right: 40px;
+}
+
+.analytics-main-canvas {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.analytics-common-filter-panel {
+    background: var(--bg-panel);
+    border-radius: 6px;
+    padding: var(--padding);
+}
+
+.analytics-common-filter-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grid-gap);
+}
+
+.analytics-common-filter-row .analytics-common-filter-panel {
+    flex: 1 1 auto;
+}
+
+.analytics-common-filter-actions {
+    flex: 0 0 auto;
+}
+
+.analytics-common-filter-grid {
+    display: grid;
+    gap: var(--grid-gap);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 226px));
+    justify-content: start;
+    align-items: start;
+}
+
+.analytics-common-filter-item {
+    display: grid;
+    gap: 6px;
+    align-items: start;
+    max-width: 226px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgb(from var(--filter-color) r g b / 0.1);
+    box-sizing: border-box;
+}
+
+/* a filter's value: the element selection and, for time dimensions, the calendar toggle and the time selector below */
+.analytics-common-filter-value {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 6px;
+}
+
+.analytics-common-filter-input {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-items: center;
+}
+
+/* a selected label longer than the control: its start and an ellipsis (while editing, the browser's scrolling) */
+.analytics-common-filter-input input[type="text"]:not(:focus) {
+    text-overflow: ellipsis;
+}
+
+.analytics-common-filter-input.time {
+    grid-template-columns: auto 1fr;
+}
+
+.analytics-common-filter-item .label {
+    margin-right: auto;
+    font-size: 12px;
+    padding-left: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.analytics-chart-panel {
+    margin-bottom: var(--grid-gap);
+    padding: 3px;
+}
+
+.analytics-chart-panel.ui-panel .ui-panel-content {
+    min-height: 0;
+    padding: 0px;
+    margin: 0 !important;
+}
+
+.analytics-chart-settings-row .analytics-chart-panel.ui-panel .ui-panel-content {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.analytics-chart-panel .ui-panel-content>ui-fragment-placeholder {
+    display: block;
+}
+
+.analytics-chart-panel .ui-panel-content>.chart-view-id {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+}
+
+.analytics-chart-panel .ui-panel-content>div[class*="dragg"],
+.analytics-chart-panel .ui-panel-content>div[class*="drop"] {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.analytics-chart-panel>.ui-panel-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.analytics-chart-panel>.ui-panel-titlebar .ui-panel-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: auto;
+    font-size: 1.5rem;
+}
+
+.analytics-chart-panel>.ui-panel-titlebar .ui-panel-titlebar-icon {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+}
+
+.analytics-chart-header {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    white-space: nowrap;
+}
+
+.analytics-chart-actions {
+    display: inline-grid;
+    grid-auto-flow: column;
+    gap: 6px;
+    align-items: center;
+    width: auto;
+}
+
+.analytics-chart-actions .ui-speeddial {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.analytics-chart-actions .ui-speeddial-opened {
+    background: white;
+}
+
+.analytics-chart-actions .ui-speeddial-button,
+.analytics-chart-actions .ui-speeddial-action {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: transparent !important;
+    color: inherit !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.analytics-chart-actions .ui-speeddial-button .pi,
+.analytics-chart-actions .ui-speeddial-action .pi {
+    font-size: 1.1rem;
+}
+
+.analytics-chart-actions .ui-speeddial-button:hover,
+.analytics-chart-actions .ui-speeddial-action:hover {
+    background: var(--scope-color) !important;
+    color: white !important;
+}
+
+.analytics-chart-actions .ui-speeddial-item:last-child .ui-speeddial-action:hover {
+    background: darkred !important;
+    color: white !important;
+}
+
+.analytics-chart-title {
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.analytics-chart-props {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px;
+}
+
+.analytics-chart-props-group {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: 4px 8px;
+    border: 1px solid var(--scope-bg-gray, #ccc);
+    border-radius: 4px;
+    padding: 8px;
+    margin: 0;
+}
+
+.analytics-chart-props-group legend {
+    font-weight: 600;
+    font-size: 12px;
+    color: #555;
+    padding: 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.analytics-chart-props-group .label {
+    align-self: center;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.analytics-chart-props .label {
+    white-space: nowrap;
+}
+
+.analytics-panel-container {
+    border-radius: 6px;
+    min-width: 0;
+    width: 100%;
+}
+
+.analytics-chart-tree-root {
+    min-width: 0;
+    width: 100%;
+}
+
+.analytics-chart-settings-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
+    gap: var(--grid-gap);
+    /* widgets side by side (designer and portal): the customer theme's gap between them (its page gutter; the
+       theme's css/dashboard.css), so their content, tables filling their width, doesn't touch */
+    column-gap: 32px;
+    width: 100%;
+    min-width: 0;
+}
+
+.analytics-chart-setting-item {
+    min-width: 0;
+}
+
+.analytics-chart-setting-item.analytics-chart-setting-auto-height {
+    align-self: start;
+    height: auto !important;
+    min-height: 0;
+}
+
+.analytics-chart-setting-item.analytics-chart-setting-auto-height .inlinePanel,
+.analytics-chart-setting-item.analytics-chart-setting-auto-height .ui-panel.inlinePanel,
+.analytics-chart-setting-item.analytics-chart-setting-auto-height .ui-panel.inlinePanel>.ui-panel-content,
+.analytics-chart-setting-item.analytics-chart-setting-auto-height .ui-panel.inlinePanel>.ui-panel-content>form,
+.analytics-chart-setting-item.analytics-chart-setting-auto-height .viewTable {
+    height: auto !important;
+    min-height: 0;
+}
+
+/* an inactive widget: only the designer shows it (analyticsChartTree.xhtml), dimmed and marked "(inactive)" */
+.analytics-chart-setting-item.analytics-chart-inactive {
+    opacity: 0.5;
+}
+
+.analytics-chart-inactive-mark {
+    font-weight: normal;
+    font-style: italic;
+}
+
+
+.analytics-drop-active {
+    box-shadow: inset 0 0 0 3px rgba(34, 139, 230, 0.65) !important;
+    outline: 3px solid rgba(34, 139, 230, 0.65) !important;
+    outline-offset: -1px;
+    background: rgba(34, 139, 230, 0.06) !important;
+}
+
+.analytics-drop-hover {
+    box-shadow: inset 0 0 0 4px #1c7ed6 !important;
+    outline: 4px solid #1c7ed6 !important;
+    outline-offset: -1px;
+    background: rgba(28, 126, 214, 0.12) !important;
+}
+
+.analytics-panels-dragging .analytics-chart-panel canvas,
+.analytics-panels-dragging .analytics-chart-panel .chartjs-render-monitor {
+    pointer-events: none !important;
+}
+
+/* a widget's table below its panel goes with the panel: hidden while the panel is collapsed (PrimeFaces sets
+   ui-panel-collapsed when the panel has slid up and removes it when it starts to slide down) */
+.analytics-chart-setting-item:has(> form > .analytics-chart-panel.ui-panel-collapsed) > .analytics-panel-external-content {
+    display: none;
+}
+
+.analytics-panel-external-content {
+    padding: 3px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.analytics-panel-external-content>div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.analytics-panel-external-content .inlinePanel,
+.analytics-panel-external-content .ui-panel.inlinePanel,
+.analytics-panel-external-content .ui-panel.inlinePanel>.ui-panel-content,
+.analytics-panel-external-content .ui-panel.inlinePanel>.ui-panel-content>form {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.analytics-panel-external-content .viewTable .ui-datatable-scrollable-header,
+.analytics-panel-external-content .viewTable .ui-datatable-scrollable-body,
+.analytics-panel-external-content .viewTable .ui-datatable-scrollable-footer {
+    max-width: 100%;
+}
+
+/* Firefox-only backstop: suppress scrollbars on the body until JS can compute
+   real overflow. Without this Firefox reserves physical scrollbar space even
+   when content fits, which cascades into dual phantom scrollbars. */
+@-moz-document url-prefix() {
+    .analytics-panel-external-content .viewTable .ui-datatable-scrollable-body {
+        overflow: hidden;
+    }
+
+    .analytics-panel-external-content .viewTable .ui-datatable-scrollable-body.has-overflow-x {
+        overflow-x: auto;
+    }
+
+    .analytics-panel-external-content .viewTable .ui-datatable-scrollable-body.has-overflow-y {
+        overflow-y: auto;
+    }
+}
+
+.analytics-panel-external-content.analytics-pdf-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    s gap: var(--grid-gap);
+    padding: 0px;
+}
+
+.analytics-pdf-table-side {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.analytics-panel-external-content.analytics-pdf-layout .analytics-pdf-viewer {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.analytics-panel-external-content.analytics-pdf-layout .analytics-pdf-viewer-host {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 20px;
+}
+
+.ui-panel.analytics-chart-panel .ui-panel-titlebar .ui-panel-titlebar-icon:hover {
+    background: yellowgreen;
+    color: var(--scope-color);
+}
+
+.ui-panel.analytics-chart-panel .ui-panel-titlebar .delete.ui-panel-titlebar-icon:hover {
+    background: darkred;
+    color: white;
+}
+
+body .ui-speeddial .ui-button.ui-button-icon-only .ui-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -0.5rem;
+    margin-left: -0.5rem
+}
+
+body .ui-panel.analytics-chart-panel .ui-panel-titlebar .ui-panel-titlebar-icon {
+    margin-top: -0.5rem;
+    margin-left: 0px;
+}
+
+.analytics-pdf-layout .viewTable {
+    height: var(--viewHeight, calc(100vh - 240px));
+    min-width: 300px;
+}
+
+.analytics-pdf-viewer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--scope-bg-gray);
+    border-radius: 5px;
+    overflow: hidden;
+    background: white;
+    height: var(--viewHeight, calc(100vh - 276px));
+}
+
+.analytics-pdf-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--scope-bg-gray);
+    background: #fafafa;
+}
+
+.analytics-pdf-tool-btn {
+    border: 1px solid var(--scope-bg-gray);
+    background: #fff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #222;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.analytics-pdf-tool-btn:hover {
+    background: #f0f0f0;
+}
+
+.analytics-pdf-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--scope-bg-gray);
+}
+
+.analytics-pdf-page-label,
+.analytics-pdf-zoom-info,
+.analytics-pdf-page-total {
+    color: #444;
+    font-size: 13px;
+}
+
+.analytics-pdf-page-input {
+    width: 58px;
+    border: 1px solid var(--scope-bg-gray);
+    border-radius: 4px;
+    padding: 3px 5px;
+}
+
+.analytics-pdf-toolbar-spacer {
+    margin-left: auto;
+}
+
+.analytics-pdf-pages {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #f5f5f5;
+}
+
+.analytics-pdf-page-canvas {
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0 auto 10px auto;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.analytics-pdf-loading,
+.analytics-pdf-error {
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.analytics-pdf-placeholder {
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* A widget without data (Chart.isNoData): the placeholder in place of the empty plot, centred at the widget's height. */
+.analytics-no-data {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    min-height: 120px;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px dashed #d0d0d0;
+    border-radius: 4px;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+}
+
+/* The no-data text itself, larger than the line below it. */
+.analytics-no-data-text {
+    font-size: 1.2em;
+}
+
+/* The no-data text's second line, the widget's own No-Data Text. */
+.analytics-no-data-subline {
+    font-size: 0.9em;
+    font-style: normal;
+}
+
+.ui-datatable-empty-message .analytics-no-data-subline {
+    display: block;
+}
+
+/* A chart with axes without data (Chart.isNoDataOverlay): its empty plot stays, the text lies centred over it. */
+.analytics-chart-plot-host {
+    position: relative;
+}
+
+.analytics-no-data-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    pointer-events: none;
+}
+
+.analytics-no-data-overlay > span {
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+/* The reader's switch between the top and the bottom rows: its own column in the widget's header, between the
+   title and the designer's actions. */
+.analytics-chart-header:has(> .analytics-order-switch) {
+    grid-template-columns: 1fr max-content max-content;
+}
+
+.analytics-order-switch > a {
+    text-decoration: none;
+}
+
+/* --- Power BI Theme for PrimeFaces DataTable --- */
+
+/* 1. Container: Making the table look like a 'Visual Card' */
+.inlinePanel .powerbi.viewTable.ui-datatable {
+    border: none !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    overflow: hidden;
+    /* Ensures rounded corners clip the header/footer */
+}
+
+/* 2. Header: Clean, subtle, and professional */
+.inlinePanel .powerbi.viewTable thead>tr>th {
+    background: #f8f9fa !important;
+    /* Very light grey background */
+    color: #495057 !important;
+    /* Dark grey text, not pure black */
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    /* Slightly smaller for density */
+    letter-spacing: 0.05em;
+    padding-top: 12px;
+    padding-bottom: 6px;
+    border: none !important;
+    border-bottom: 1px solid #dee2e6;
+    /* Subtle separator */
+}
+
+/* 3. Body: High readability and zebra striping */
+.inlinePanel .powerbi.viewTable tbody>tr {
+    background-color: #ffffff !important;
+    transition: background-color 0.2s ease;
+}
+
+/* Zebra Striping (Even rows) */
+.inlinePanel .powerbi.viewTable tbody>tr:nth-child(even) {
+    background-color: #fcfcfc !important;
+}
+
+/* Hover Effect: Subtle highlight when scanning data */
+.inlinePanel .powerbi.viewTable tbody>tr:hover {
+    background-color: #f1f3f5 !important;
+    /* Light blue/grey highlight */
+}
+
+/* Cell Padding and Borders */
+.inlinePanel .powerbi.viewTable tbody>tr>td {
+    border: none !important;
+    border-bottom: 1px solid #f1f3f5;
+    /* Very light horizontal lines */
+    color: #212529 !important;
+}
+
+/* Remove bottom border from the last row to prevent double lines with footer */
+.inlinePanel .powerbi.viewTable tbody>tr:last-child>td {
+    border-bottom: none !important;
+}
+
+/* Clean up PrimeFaces pagination/sorter icons to match the clean look */
+.inlinePanel .powerbi.viewTable .ui-column-title {
+    font-weight: 600 !important;
+}
+
+.inlinePanel .powerbi.viewTable .ui-sortable-column:hover {
+    background: #e9ecef !important;
+}
+
+.inlinePanel .powerbi.viewTable .columnDimension .data.sum {
+    background: #f8f9fa !important;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+/* a widget's description line above its chart or table (was an inline style in analyticsChartTree.xhtml) */
+.analytics-chart-description {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--scope-bg-gray);
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* the dashboard's name at the top of the editor's left panel */
+.dashboardTitle {
+    font-size: 1.15em;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* portal pages: back from the remembered filters to the dashboard's own (analyticsPanel.xhtml) */
+.analytics-common-filter-reset {
+	align-self: center;
+	margin-left: 8px;
+	font-size: 12px;
+	text-decoration: underline;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* a multiple-selection table's "3 selected x": back to its default selection (viewTable.xhtml), styled like the link above */
+.selectionResetSlot .selectionReset {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 12px;
+	text-decoration: underline;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.selectionResetSlot .selectionReset .pi {
+	font-size: 10px;
+}
+
+/* --- A building block with one height (ChartViewSetting.isBlockAligned) ---------------------------------------
+   The leftmost widget has a height: every widget of the block draws its content with it (inline --viewHeight), and
+   the widgets' boxes are equally high, the highest one's -- titles, descriptions, a table's search field differ per
+   widget. A chart fills what its box has left; cards, lists and a table shorter than the box stand at its top. */
+.analytics-chart-settings-row.analytics-chart-row-aligned {
+    align-items: stretch;
+}
+
+.analytics-chart-row-aligned > .analytics-chart-setting-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/* a table is drawn below its widget's panel: the panel is the title only, the table the rest */
+.analytics-chart-row-aligned > .analytics-chart-setting-item > form {
+    flex: 0 0 auto;
+}
+
+.analytics-chart-row-aligned > .analytics-chart-setting-item:not(:has(> .analytics-panel-external-content)) > form,
+.analytics-chart-row-aligned > .analytics-chart-setting-item:not(:has(> .analytics-panel-external-content)) > form > .analytics-chart-panel,
+.analytics-chart-row-aligned > .analytics-chart-setting-item:not(:has(> .analytics-panel-external-content)) > form > .analytics-chart-panel > .ui-panel-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* the chart: at least the block's height, more if the box is higher. The canvas is taken out of the flow, so the
+   chart can get lower again when the box does (a canvas in the flow keeps its last height) */
+.analytics-chart-row-aligned .analytics-chart-plot {
+    position: relative;
+    flex: 1 1 var(--viewHeight, auto);
+    height: auto !important;
+    min-height: var(--viewHeight, 160px);
+}
+
+.analytics-chart-row-aligned .analytics-chart-plot > canvas {
+    position: absolute;
+    inset: 0;
+}
+
+/* the table: the same -- at least the block's height, more if the box is higher. Its wrappers are taken out of the
+   flow and given the box's height, which PrimeFaces (scrollHeight="100%") derives the scroll body's height from;
+   in the flow the table's own height would decide the box's. Not the PDF layout (table beside a viewer). */
+.analytics-chart-row-aligned > .analytics-chart-setting-item > .analytics-panel-external-content:not(.analytics-pdf-layout) {
+    position: relative;
+    flex: 1 1 var(--viewHeight, auto);
+    min-height: var(--viewHeight, 160px);
+}
+
+.analytics-chart-row-aligned > .analytics-chart-setting-item > .analytics-panel-external-content:not(.analytics-pdf-layout) > div {
+    position: absolute;
+    inset: 3px;
+}
+
+.analytics-chart-row-aligned .analytics-panel-external-content:not(.analytics-pdf-layout) > div > div,
+.analytics-chart-row-aligned .analytics-panel-external-content:not(.analytics-pdf-layout) form,
+.analytics-chart-row-aligned .analytics-panel-external-content:not(.analytics-pdf-layout) .ui-panel.inlinePanel,
+.analytics-chart-row-aligned .analytics-panel-external-content:not(.analytics-pdf-layout) .ui-panel.inlinePanel > .ui-panel-content {
+    height: 100%;
+}
+
+.analytics-chart-row-aligned .analytics-panel-external-content:not(.analytics-pdf-layout) .viewTable {
+    max-height: 100%;
+}
+
+/* --- A building block without a height on its leftmost widget -------------------------------------------------
+   Every widget has its own height (or the automatic one); only the boxes are made equally high, the highest one's,
+   with each widget's content at the top of its box. So a frame around the boxes ends on one line here too. */
+.analytics-chart-settings-row.analytics-chart-row-stretched {
+    align-items: stretch;
+}
+
+.analytics-chart-row-stretched > .analytics-chart-setting-item.analytics-chart-setting-auto-height {
+    align-self: stretch;
+}
+
+/* a selection table's row with a selected element below it that a collapse hid (LazyOlapViewModel.selectionMarker): a
+   lighter mark than the selection itself */
+.viewTable tr.selection-below > td {
+    background: rgb(from var(--primary-color) r g b / 0.12);
+}
+
+/* Ranking widget (colibri:ranking, chart type "ranking"): one line per row with rank, name and attribute line, the bar
+   and the value. A line is one grid row, so a bar always sits beside its name (before 2026-11-26 the bars were a
+   Chart.js chart beside the list, aligned by a script). The bars take the series colour (--ranking-bar-color, its
+   light fill --ranking-bar-fill, set by the widget); the portal's theme draws them flat and thin like its bar charts. */
+.colibri-ranking {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.colibri-ranking__row {
+	display: grid;
+	grid-template-columns: auto minmax(120px, 30%) minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 8px;
+	min-height: 36px;
+	border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.colibri-ranking__bar {
+	min-width: 0;
+}
+
+.colibri-ranking__fill {
+	display: block;
+	height: 22px;
+	box-sizing: border-box;
+	background: var(--ranking-bar-fill);
+	border: 2px solid var(--ranking-bar-color);
+}
+
+.colibri-ranking__value {
+	text-align: right;
+	white-space: nowrap;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+

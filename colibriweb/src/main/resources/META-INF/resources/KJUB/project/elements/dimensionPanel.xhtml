@@ -1,0 +1,127 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns:colibri="http://proclos.com/colibri" xmlns="http://www.w3.org/1999/xhtml" xmlns:c="http://java.sun.com/jsp/jstl/core" xmlns:ui="jakarta.faces.facelets" xmlns:f="jakarta.faces.core" xmlns:h="jakarta.faces.html" xmlns:p="primefaces" xmlns:o="http://omnifaces.org/ui">
+
+
+	<h:form id="dimensionPanel" enctype="multipart/form-data">
+		<p:panel rendered="#{editor.selectedDimension.managed}" header="Dimension" visible="#{editor.dimensionPanel.expanded}" widgetVar="#{editor.dimensionPanel.clientWidgetVar}" styleClass="settingsPanel rightEditor tabsPanel dimensionEditor" closable="false" style="height:calc(100vh - 120px);overflow-y:auto;overflow-x:hidden;" closeSpeed="500" toggleSpeed="500">
+
+
+			<ui:param name="dimension" value="#{editor.selectedDimension}" />
+
+			<f:facet name="actions">
+						<p:commandLink type="submit" title="close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" style="" process="@this" update="@none" actionListener="#{editor.dimensionPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">close</span>
+				</p:commandLink>
+				<p:commandLink type="submit" title="save and close" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default save" style="" process="@form" update="@form" actionListener="#{dimension.persist()}" action="#{editor.dimensionPanel.setPanelExpanded(false)}">
+					<span class="material-symbols-outlined">save</span>
+				</p:commandLink>
+				<colibri:helpLink topic="project-dimension" styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default" />
+			</f:facet>
+
+
+			<div class="editorHead">
+				<div style="box-sizing:border-box;display:grid;grid-gap:10px;grid-template-columns: max-content 1fr;grid-template-rows:1fr;align-items:baseline;">
+
+					<h:outputText value="Name" styleClass="label" />
+					<ui:decorate id="name" styleClass="fieldvalidation" template="/layout/fieldvalidation.xhtml">
+						<p:inputText id="nameField" styleClass="gma-input input name" style="width:100%;" value="#{dimension.entity.friendlyName}" placeholder="enter friendly name.." required="true">
+							<p:ajax global="false" process="@this" update="@this @next" event="change" />
+						</p:inputText>
+					</ui:decorate>
+
+					<h:outputText value="Type" styleClass="label" />
+					<ui:decorate styleClass="fieldvalidation" template="/layout/fieldvalidation.xhtml">
+						<p:inputText styleClass="gma-input input" style="width:100%;" value="#{dimension.entity.getDisplayType()}" required="false" readonly="true">
+						</p:inputText>
+					</ui:decorate>
+
+				</div>
+				<div style="display:grid;">
+					<ui:decorate styleClass="inputwrapper" template="/layout/fieldvalidation.xhtml" style="grid-area:2/1/-1/-1;display:grid;height:100%;">
+						<p:inputTextarea value="#{dimension.entity.description}" rows="3" styleClass="gma-input input" style="width:100%;min-height:61px;max-height:61px;resize:none;overflow:auto">
+							<p:ajax global="false" process="@this" event="change" placeholder="enter description.." />
+						</p:inputTextarea>
+					</ui:decorate>
+				</div>
+			</div>
+
+			<p:divider align="center" styleClass="topDivider" style="margin-bottom: 2px;">
+				<span class="ui-tag">Manage</span>
+			</p:divider>
+
+			<ui:repeat value="#{dimension.areas}" var="area">
+				<p:commandLink style="display:inline-block;text-align:center;" action="#{dimension.setActiveArea(area)}" process="@this" update="@form">
+					<h:outputText styleClass="ellipsis tabs #{dimension.activeArea == area ? 'active' : ''}" value="#{area}" />
+				</p:commandLink>
+			</ui:repeat>
+
+			<p:importConstants type="com.proclos.colibriweb.editors.olap.ManagedDimensionUI" var="Areas" />
+			<c:if test="#{dimension.activeArea == Areas.DIMENSION}">
+				<ui:fragment rendered="#{dimension.treeModel != null}">
+					<div class="previewPanel dimension" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;">
+						<ui:include src="/ETL/panels/previewTree.xhtml">
+							<ui:param name="treeModel" value="#{dimension.treeModel}" />
+						</ui:include>
+					</div>
+				</ui:fragment>
+			</c:if>
+			<c:if test="#{dimension.activeArea == Areas.ATTRIBUTES}">
+				<div class="previewPanel dimension">
+					<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+						<ui:param name="module" value="#{dimension.getAttributeList()}" />
+						<ui:param name="label" value="Attributes" />
+						<ui:param name="labels" value="Attributes" />
+						<ui:param name="style" value="overflow-x:hidden;" />
+						<ui:define name="link">
+							<h:outputText value="#{col.eval(result)}" />
+						</ui:define>
+						<ui:define name="specificPanel">
+							<p:commandButton icon="pi pi-pen-to-square" action="#{editor.openAttribute(null)}" process="@this" title="create #{label}" rendered="#{editor.allowCreation()}" value="create">
+							</p:commandButton>
+						</ui:define>
+					</ui:decorate>
+				</div>
+			</c:if>
+			<c:if test="#{dimension.activeArea == Areas.DYNAMICS}">
+				<div class="previewPanel dimension">
+					<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+						<ui:param name="module" value="#{dimension.getDynamicElementList()}" />
+						<ui:param name="label" value="Dynamic Elements" />
+						<ui:param name="labels" value="Dynamic Elements" />
+						<ui:param name="style" value="overflow-x:hidden;" />
+						<ui:define name="link">
+							<h:outputText value="#{col.eval(result)}" />
+						</ui:define>
+						<ui:define name="specificPanel">
+							<p:commandButton icon="pi pi-pen-to-square" action="#{editor.editDynamicElement(null)}" process="@this" title="create #{label}" rendered="#{editor.allowCreation()}" value="create">
+							</p:commandButton>
+						</ui:define>
+					</ui:decorate>
+				</div>
+			</c:if>
+			<c:if test="#{dimension.activeArea == Areas.ACCESS}">
+				<div class="previewPanel dimension">
+					<ui:decorate id="moduleListWrapper" template="/resources/templates/common/moduleList/moduleList.xhtml" style="display:contents;">
+						<ui:param name="module" value="#{dimension.getDynamicAccessList()}" />
+						<ui:param name="label" value="Access Restriction" />
+						<ui:param name="labels" value="Access Restriction" />
+						<ui:param name="style" value="overflow-x:hidden;" />
+						<ui:define name="link">
+							<h:outputText value="#{col.eval(result)}" />
+						</ui:define>
+						<ui:define name="specificPanel">
+							<p:commandButton icon="pi pi-pen-to-square" action="#{editor.editDimensionAccess(null)}" process="@this" title="create #{label}" rendered="#{editor.allowCreation()}" value="create">
+							</p:commandButton>
+						</ui:define>
+					</ui:decorate>
+				</div>
+			</c:if>
+			<p:focus for="nameField" />
+		</p:panel>
+	</h:form>
+
+
+
+
+
+</ui:composition>

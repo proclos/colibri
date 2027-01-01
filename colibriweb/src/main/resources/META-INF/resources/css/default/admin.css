@@ -1,0 +1,313 @@
+/* ETL > Admin > System (ETL/admin/elements/info.xhtml): the state of the server, actions, settings, links, active
+   users. The scope's colours come from default.css (--scope-color, --scope-bg-gray, --scope-textcolor). */
+
+.systemPage {
+  font-family: var(--font-family, RobotoCondensed), sans-serif;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1200px;
+  padding: 0 12px 24px;
+  color: var(--scope-textcolor);
+}
+
+.systemPage__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.systemPage__time {
+  font-size: 0.85rem;
+}
+
+/* overview cards */
+.systemCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.systemCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--scope-bg-gray);
+  border-top: 3px solid var(--scope-color);
+  background: var(--background);
+}
+
+.systemCard__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--scope-color);
+}
+
+.systemCard__title .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.systemCard__list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.systemCard__list dt {
+  color: #888;
+}
+
+.systemCard__list dd {
+  margin: 0;
+}
+
+.systemCard__hint {
+  color: #888;
+}
+
+/* the heap bar: a full-width row of the list */
+.systemCard__list dd.systemCard__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  background: var(--scope-bg-gray);
+}
+
+.systemCard__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--scope-color);
+}
+
+.systemCard__bar > span.high {
+  background: #c62828;
+}
+
+.systemCard__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+  color: var(--scope-color);
+}
+
+.systemCard__link .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* sections */
+.systemSection {
+  margin: 16px 0 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--scope-bg-gray);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.systemActions {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.systemActions .ui-button {
+  justify-content: flex-start;
+}
+
+.systemActions__text {
+  font-size: 0.9rem;
+}
+
+.systemSettings {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.systemSettings .label {
+  font-size: 0.95rem;
+}
+
+.systemSettings__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.systemSettings__toggle .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.systemLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.systemLinks__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--scope-color);
+}
+
+.systemUsers {
+  max-width: 800px;
+}
+
+.systemUsers__sessions {
+  margin: 0;
+  padding: 4px 0 4px 3rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+/* the scope's icon links size every span like an icon: the toggle's text stays text */
+.systemPage .systemSettings .systemSettings__toggle > span:not(.material-symbols-outlined) {
+  font-size: 0.95rem;
+}
+
+/* ETL > Admin > Olap: the engine's statistics in the explorer's detail panel (olapMonitor.xhtml and olapEditor.xhtml's
+   liveStats block) */
+.olapLive {
+  font-family: var(--font-family, RobotoCondensed), sans-serif;
+  color: var(--scope-textcolor);
+}
+
+.olapPanels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* auto-fit: no empty tracks, the boxes span the table's width */
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.olapPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--scope-bg-gray);
+  border-top: 3px solid var(--scope-color);
+}
+
+.olapPanel__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--scope-color);
+}
+
+.olapPanel__title--table {
+  margin-top: 16px;
+}
+
+.olapLive__list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.olapLive__list dt {
+  color: #888;
+}
+
+.olapLive__list dd {
+  margin: 0;
+}
+
+/* the parts of the process memory, indented below it (cells one step further, as part of native) */
+.olapLive__list dt.olapLive__sub {
+  padding-left: 12px;
+}
+
+.olapLive__list dt.olapLive__sub--2 {
+  padding-left: 24px;
+}
+
+.olapLive__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #888;
+}
+
+/* trend lines: the first series in the scope colour, the second grey; at the panel's bottom, so the panels' lines
+   align however long the figures above them are */
+.olapSpark {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: auto;
+  border-bottom: 1px solid var(--scope-bg-gray);
+}
+
+.olapSpark__line {
+  fill: none;
+  stroke: var(--scope-color);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.olapSpark__line--second,
+.olapSpark__key {
+  stroke: #999;
+  color: #999;
+}
+
+.olapRates {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.olapRates th,
+.olapRates td {
+  padding: 2px 10px 2px 0;
+  text-align: right;
+  font-weight: 400;
+}
+
+.olapRates thead th {
+  color: #888;
+}
+
+.olapRates tbody th {
+  text-align: left;
+  color: #888;
+}
+
+.olapDatabases__unloaded {
+  color: #aaa;
+}
+
+.olapDatabases__more {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--scope-color);
+}
+
+/* a database's or cube's live figures continue the detail's own fields above (same grid, same label look) */
+.olapLive > .olapLive__list {
+  grid-template-columns: max-content 1fr;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: inherit;
+}
+
+.olapLive > .olapLive__list dt {
+  color: inherit;
+}
