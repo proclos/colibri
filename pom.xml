@@ -39,7 +39,7 @@
 		<quarkus.version>3.40.1.1</quarkus.version>
 
 		<log4jVersion>2.26.1</log4jVersion>
-		<mysqlJdbcVersion>9.5.0</mysqlJdbcVersion>
+		<mysqlJdbcVersion>26.10.0</mysqlJdbcVersion>
 		<maven.maven.licenseFile>COPYING.txt</maven.maven.licenseFile>
 		<jsr250-api.version>1.0</jsr250-api.version>
 		<javax.el.version>2.2.1-b04</javax.el.version>
